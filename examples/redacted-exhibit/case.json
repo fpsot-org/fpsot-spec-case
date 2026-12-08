@@ -35,7 +35,10 @@
       "decisionTypes": [
         {
           "code": "plainte-exemple",
-          "version": "1.0.0"
+          "version": "1.0.0",
+          "fullGrantOutcomes": [
+            "complaint-upheld"
+          ]
         }
       ],
       "redactionBases": [
@@ -43,7 +46,10 @@
       ],
       "confidentialityLevel": "agency",
       "retentionClass": "plainte",
-      "retentionScheduleRef": "calendrier-exemple-2026-regle-210"
+      "retentionScheduleRef": "calendrier-exemple-2026-regle-210",
+      "restrictedRoles": [
+        "handler"
+      ]
     }
   ],
   "cases": [
@@ -279,7 +285,8 @@
               },
               "at": "2026-11-17T14:00:00Z"
             }
-          ]
+          ],
+          "visibility": "parties"
         }
       ],
       "disclosures": [
@@ -295,7 +302,8 @@
             "assurance": "verified",
             "actingPartyId": "019d2a06-0200-7000-8000-000000000004",
             "authorityCheckedAt": "2026-11-16T14:00:00Z"
-          }
+          },
+          "allowedByDecisionRecordId": "019d2a06-0dec-7000-8000-000000000001"
         }
       ]
     },

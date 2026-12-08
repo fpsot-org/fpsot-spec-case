@@ -9,9 +9,13 @@
   "dataschema": "https://fpsot.org/schemas/case/events/org.fpsot.case.clock.changed.schema.json",
   "data": {
     "caseId": "019d2a02-0300-7000-8000-000000000001",
-    "clockCode": "decision-standard",
+    "clockCode": "case-assessment",
     "change": "resumed",
     "at": "2026-10-29T15:00:00Z",
-    "deadline": "2026-12-18"
+    "deadline": "2026-12-18",
+    "actor": {
+      "actorId": "svc-case",
+      "role": "service"
+    }
   }
 }

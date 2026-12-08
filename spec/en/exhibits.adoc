@@ -43,6 +43,17 @@ Each disclosure to a participant MUST be an entry of the exhibit.
 It holds the participant, the instant, the channel and the actor.
 A disclosure of a rendition MUST name that rendition.
 
+A disclosure MUST NOT give a participant an exhibit whose class does not reach the role of that participant.
+The class `public` reaches anyone.
+The class `parties` reaches the applicant, the respondent, each interested party, each intervener, those who act for them, and staff.
+The class `agency` reaches staff, and the class `restricted` reaches only the roles that the case type names.
+
+A rendition MAY carry a wider class than its exhibit, such as a redacted copy.
+Its disclosure then follows that class.
+A decision on record MAY also let a rendition reach a participant beyond its class.
+A decision on an access request is an example, and the disclosure MUST then name the decision.
+A service MUST record each change of the class of an exhibit, under CAS-112.
+
 The log answers the first question of a party: what did the body hold, and when did I see it?
 
 [[CAS-074]]
@@ -59,7 +70,18 @@ The Québec access act gives access after the body removes only the protected in
 *CAS-075.* An exhibit that a decision relies on MUST reach each affected party before the decision links to the case.
 The affected parties are the applicant, the respondent and each interested party.
 The exhibit reaches a party through a disclosure on record, or because that party or its representative supplied it.
-Only a recorded confidentiality order of CAS-094 that covers the exhibit MAY withhold it.
+An exhibit MUST NOT be withheld from an affected party unless a recorded confidentiality order of CAS-094 covers it.
+
+The list of exhibits relied on MUST come from the input facts of the decision record, under DEC-042.
+It MUST NOT come from a choice made when someone links the decision.
+
+When a notice of intent precedes the decision, the exhibit MUST also reach each addressee in time to answer it.
+The same holds for each affected party when the regime rule lets the parties comment on the evidence.
+A time to respond counts here when the party owes it and it ended before the decision.
+An exhibit reaches the party in time when it arrives before such a time to respond starts.
+It also arrives in time when it arrives before a hearing session of the case that took place.
+
+A disclosure one minute before the decision gives a party no chance to comment.
 
 [[CAS-076]]
 *CAS-076.* Each submission and set of observations from a participant MUST be an exhibit, with its instant of receipt.
@@ -72,7 +94,7 @@ A reviewer can then rebuild what was before the person who decided.
 
 [[CAS-077]]
 *CAS-077.* A working note of staff SHOULD be a `WorkingNote`, and not an exhibit.
-A note MUST NOT reach a participant unless someone promotes it to an exhibit.
+A note MUST NOT reach a participant outside the staff of the body unless someone promotes it to an exhibit.
 A promotion MUST be an event, with its instant, and the exhibit MUST name the note.
 
 Access law in Québec does not cover personal notes and drafts, and France keeps preparatory documents closed until the decision.
@@ -94,8 +116,8 @@ Whether software should keep such evidence in the record is a question for couns
 * link:https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Unprecedented injustice, report of the parliamentary inquiry into childcare benefits], House of Representatives of the Netherlands, 2020-12-17. link:https://web.archive.org/web/20261118002331/https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Archived copy]
 * link:https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/18078/index.do[Canada (Minister of Citizenship and Immigration) v. Vavilov, 2019 SCC 65], Supreme Court of Canada, 2019-12-19, paragraph 94. link:https://web.archive.org/web/20261102165922/https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/18078/index.do[Archived copy]
 * link:https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html[Access to Information Act, R.S.C. 1985, c. A-1], section 25, current to 2026-11-12. link:https://web.archive.org/web/20261202161843/https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html[Archived copy]
-* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Loi sur l’accès aux documents des organismes publics et sur la protection des renseignements personnels, RLRQ, c. A-2.1], articles 9 and 14, current to 2026-10-15. link:https://web.archive.org/web/20261007185511/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Archived copy]
-* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Loi sur la justice administrative, RLRQ, c. J-3], articles 11 and 142, current to 2026-10-15. link:https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Archived copy]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Loi sur l’accès aux documents des organismes publics et sur la protection des renseignements personnels, RLRQ, c. A-2.1], articles 9 and 14, current to 2026-10-15. link:https://web.archive.org/web/20261007185511/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Archived copy of 2026-10-07, older than the text read]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Loi sur la justice administrative, RLRQ, c. J-3], articles 11 and 142, current to 2026-10-15. link:https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Archived copy of 2025-11-07, older than the text read]
 * link:https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000031366350/[Code des relations entre le public et l’administration], article L311-2, to be verified. link:https://web.archive.org/web/20251226184302/https://codes.droit.org/PDF/Code%20des%20relations%20entre%20le%20public%20et%20l%27administration.pdf[Archived copy of a reproduction]
 
 == Document history

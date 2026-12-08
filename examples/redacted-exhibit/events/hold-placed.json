@@ -12,6 +12,10 @@
     "holdId": "019d2a06-0b10-7000-8000-000000000001",
     "kind": "access-request",
     "action": "placed",
-    "at": "2026-11-15T14:00:00Z"
+    "at": "2026-11-15T14:00:00Z",
+    "actor": {
+      "actorId": "agent-plaintes-0311",
+      "role": "staff"
+    }
   }
 }

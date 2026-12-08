@@ -28,20 +28,32 @@ Le `subject` de chaque événement DOIT être l’identifiant de l’affaire.
 Les données DOIVENT contenir seulement des identifiants, des codes et des instants.
 Elles NE DOIVENT PAS contenir d’identifiant de partie, de numéro de référence, de nom ou d’adresse.
 Elles NE DOIVENT PAS contenir de nom d’employé ni l’issue d’une décision.
+
+Les données de chaque événement DOIVENT nommer son auteur par un identifiant opaque selon OBS-092.
+Elles DOIVENT aussi donner le rôle de l’auteur, selon APP-071.
 Chaque événement DOIT aussi être un événement d’affaires selon OBS-070, dont l’objet principal est l’affaire, selon OBS-079.
+L’événement d’affaires DOIT porter le même auteur dans `org.fpsot.actor.id` et `org.fpsot.actor.role`, les attributs d’OBS-027.
 
 [cols="2,3",options="header"]
 |===
 |Type |Quand
-|`org.fpsot.case.case.changed` |Une affaire s’ouvre ou passe à un autre état, selon CAS-032.
+|`org.fpsot.case.case.changed` |Une affaire s’ouvre, passe à un autre état ou passe à une autre version de son type d’affaire, selon CAS-023 et CAS-032.
 |`org.fpsot.case.case.flagged` |Un signalement est posé ou levé, selon CAS-038.
 |`org.fpsot.case.owner.changed` |Le titulaire de l’affaire change, selon CAS-037.
+|`org.fpsot.case.participant.changed` |Un participant se joint à l’affaire, ou son rôle change ou prend fin, selon CAS-050 à CAS-053.
+|`org.fpsot.case.assignment.refused` |Le service refuse de donner un rôle dans l’affaire à une personne, selon CAS-055 et CAS-056.
+|`org.fpsot.case.recusal.changed` |Une récusation est déclarée, demandée ou tranchée, selon CAS-054.
+|`org.fpsot.case.accommodation.changed` |Un accommodement est demandé ou tranché, selon CAS-057.
 |`org.fpsot.case.clock.changed` |Un décompte commence, s’arrête, est suspendu, reprend ou reçoit une nouvelle date, selon CAS-060 à CAS-064.
 |`org.fpsot.case.clock.expired` |Un décompte expire, avec l’effet de son profil, selon CAS-065.
+|`org.fpsot.case.notice-of-intent.changed` |Un préavis est envoyé, reçoit une réponse ou fait l’objet d’une renonciation, selon CAS-066.
 |`org.fpsot.case.exhibit.changed` |Une pièce est ajoutée, reçoit une version ou une version dérivée, ou quelqu’un la communique, l’écarte ou la promeut.
 |`org.fpsot.case.task.changed` |Une tâche s’ouvre ou change d’état, selon CAS-080.
 |`org.fpsot.case.hearing.changed` |Une audience ou une de ses séances change de statut, selon CAS-090 et CAS-097.
+|`org.fpsot.case.order.changed` |Une ordonnance de confidentialité est rendue, modifiée ou levée, selon CAS-094.
 |`org.fpsot.case.case-link.created` |Un lien vers une autre affaire apparaît, selon CAS-100.
+|`org.fpsot.case.case-link.ended` |Un lien ultérieur met fin à un lien, qui reste consigné, selon CAS-100.
+|`org.fpsot.case.batch-review.opened` |Une révision en lot trouve l’affaire et ouvre sa tâche de révision, selon CAS-106.
 |`org.fpsot.case.decision.linked` |Un enregistrement de décision est lié à l’affaire, selon CAS-033.
 |`org.fpsot.case.hold.changed` |Une préservation est placée ou levée, selon CAS-115.
 |===
@@ -108,7 +120,7 @@ Un organisme peut alors changer de fournisseur sans modifier ses affaires.
 
 === Références informatives
 
-* link:https://www.sst-tss.gc.ca/en/our-work-our-people/service-standards-results[Service standards results], Tribunal de la sécurité sociale du Canada, lu le 2026-12-07. link:https://web.archive.org/web/20260713151712/https://www.sst-tss.gc.ca/en/our-work-our-people/service-standards-results[Copie archivée]
+* link:https://www.sst-tss.gc.ca/en/our-work-our-people/service-standards-results[Service standards results], Tribunal de la sécurité sociale du Canada, lu le 2026-12-07. link:https://web.archive.org/web/20260713151712/https://www.sst-tss.gc.ca/en/our-work-our-people/service-standards-results[Copie archivée du 2026-07-13, antérieure au texte lu]
 * link:https://civilresolutionbc.ca/blog/crt-key-statistics-october-2025/[CRT key statistics, October 2025], Civil Resolution Tribunal de la Colombie-Britannique. link:https://web.archive.org/web/20260412054002/https://civilresolutionbc.ca/blog/crt-key-statistics-october-2025/[Copie archivée]
 
 == Historique du document

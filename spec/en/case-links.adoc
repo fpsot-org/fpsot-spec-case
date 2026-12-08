@@ -41,7 +41,7 @@ A case that takes over part of the matter of another MUST link to it with the ki
 *CAS-104.* A service SHOULD flag a second open case of the same case type for the same party and subject.
 The party comes from DMO-040.
 The service MUST NOT merge, close or refuse that case on its own.
-Only a person MAY merge two cases, as APP-095 sets for files.
+A service MUST NOT merge two cases unless a person decides the merge, as APP-095 sets for files.
 
 == Groups and batch reviews
 
@@ -51,13 +51,20 @@ An action on many cases MUST create one event, one record and one notice per cas
 
 [[CAS-106]]
 *CAS-106.* A service SHOULD find every case that a faulty rule version, a decision type or a defect touched.
-It SHOULD then open one review task on each case found.
-A `BatchReview` names each case and each task.
-A batch review that needs a closed case MUST reopen it under CAS-035.
+It SHOULD then open one review task for each case found.
+A `BatchReview` names each case found, each new review case and each task.
+
+A batch review MUST NOT reopen a case that a decision record decided.
+For such a case, it MUST open a new case of a review kind under CAS-101.
+That case MUST link to the decided case and to the decision record under challenge.
+The review task then goes on that new case.
+For a case that no decision record decided, the review task MUST go on the case itself.
+A closed case of that kind reopens under CAS-035.
 
 The review of each case stays individual, so each party gets its own record and its own notice.
-The Robodebt scheme in Australia and the Post Office in England both needed such a reversal at scale.
-The Robodebt report is _to be verified_, since the research did not read it at its source.
+A decided case keeps its decision, its closure and its status.
+The party sees a new case that names the decision under review.
+The Post Office in England needed such a reversal at scale.
 
 == References
 

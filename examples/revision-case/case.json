@@ -35,11 +35,14 @@
       "code": "recours-exemple",
       "version": "1.0.0",
       "regime": "adjudicative",
-      "regimeRule": "lja-adjudicative",
+      "regimeRule": "taq-recourse",
       "decisionTypes": [
         {
           "code": "recours-exemple",
-          "version": "1.0.0"
+          "version": "1.0.0",
+          "fullGrantOutcomes": [
+            "allowed"
+          ]
         }
       ]
     },
@@ -107,7 +110,10 @@
       "decisionTypes": [
         {
           "code": "revision-exemple",
-          "version": "1.0.0"
+          "version": "1.0.0",
+          "fullGrantOutcomes": [
+            "revision-granted"
+          ]
         }
       ]
     }
@@ -237,8 +243,7 @@
             "authorityCheckedAt": "2026-09-15T14:00:00Z"
           },
           "resultKind": "decided",
-          "outcome": "dismissed",
-          "adverse": true
+          "outcome": "dismissed"
         }
       ],
       "retention": {
@@ -620,7 +625,11 @@
         "subjectPartyId": "019d2a04-0200-7000-8000-000000000001",
         "assurance": "verified"
       },
-      "updatedAt": "2026-11-19T20:00:00Z"
+      "updatedAt": "2026-11-19T20:00:00Z",
+      "challengedDecisionActorIds": [
+        "membre-0158",
+        "membre-0377"
+      ]
     },
     {
       "id": "019d2a04-0a00-7000-8000-000000000002",

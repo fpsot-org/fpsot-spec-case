@@ -11,6 +11,10 @@
     "caseId": "019d2a08-0300-7000-8000-000000000001",
     "flag": "stalled",
     "action": "raised",
-    "at": "2026-09-11T14:00:00Z"
+    "at": "2026-09-11T14:00:00Z",
+    "actor": {
+      "actorId": "svc-case",
+      "role": "service"
+    }
   }
 }

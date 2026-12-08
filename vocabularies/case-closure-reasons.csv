@@ -1,0 +1,8 @@
+uri,code,labelEn,labelFr,definitionEn,definitionFr,broader,deprecated,replacedBy
+https://fpsot.org/vocabularies/case-closure-reasons/concepts/abandoned,abandoned,Abandoned,Abandonnée,"The party stopped taking part, and the body closed the case under its rules.","La partie a cessé de participer, et l’organisme a fermé l’affaire selon ses règles.",,false,
+https://fpsot.org/vocabularies/case-closure-reasons/concepts/agreement,agreement,Agreement,Entente,The parties settled the matter.,Les parties ont réglé l’affaire.,,false,
+https://fpsot.org/vocabularies/case-closure-reasons/concepts/decided,decided,Decided,Décidée,A decision record ended the matter.,Un enregistrement de décision a réglé l’affaire.,,false,
+https://fpsot.org/vocabularies/case-closure-reasons/concepts/entered-in-error,entered-in-error,Entered in error,Créée par erreur,Staff opened the case by mistake.,Le personnel a ouvert l’affaire par erreur.,,false,
+https://fpsot.org/vocabularies/case-closure-reasons/concepts/merged,merged,Merged,Jointe,"Another case took over the matter, under a merged-into link.","Une autre affaire a repris l’affaire, selon un lien merged-into.",,false,
+https://fpsot.org/vocabularies/case-closure-reasons/concepts/no-further-action,no-further-action,No further action,Sans suite,The body closed the matter without a decision on it.,L’organisme a fermé l’affaire sans décision sur le fond.,,false,
+https://fpsot.org/vocabularies/case-closure-reasons/concepts/withdrawn,withdrawn,Withdrawn,Retirée,The party who started the matter withdrew it.,La partie qui a lancé l’affaire l’a retirée.,,false,

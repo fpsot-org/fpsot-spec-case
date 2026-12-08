@@ -61,7 +61,8 @@ The history keeps who moved the case and why, including a supplier or a back off
 In the Post Office appeals in England, the court found that a supplier could change branch data in secret.
 
 [[CAS-033]]
-*CAS-033.* Only a decision record under DEC-040 MAY move a case to `decided`, as APP-032 does for a file.
+*CAS-033.* A case MUST NOT move to `decided` except on a decision record under DEC-040.
+APP-032 sets the same for a file.
 The move MUST name that record, and copy its result kind and its outcome, under DEC-024.
 A `referred` result MUST NOT move a case to `decided`, since a person still has to decide, under DEC-061.
 The case MUST link each record in `decisionLinks`, and MUST NOT hold its result beyond these codes, nor its reasons.
@@ -113,14 +114,25 @@ The Auditor General found workloads given to offices without a check of their ca
 A recorded owner lets a body report its backlog by unit.
 
 [[CAS-038]]
-*CAS-038.* A case that is not closed MUST carry the flag `stalled` when it has no open task.
-The same holds only when no clock of the case runs or stands suspended.
+*CAS-038.* A case that is not closed MUST carry the flag `stalled` when nothing moves it.
+Nothing moves a case in each of these situations.
+
+* It has no open task, and no clock of the case runs or stands suspended.
+* No act on the case has occurred for longer than the time that its case type sets.
+* Each of its open tasks is past the deadline of its due clock.
+* One of its clocks stays suspended for a request or a task whose time to respond has ended.
+
+An act is a move of the case or a task, a clock change, or a new exhibit.
+
 Raising and clearing the flag MUST each be an event under CAS-121.
-The service MUST clear the flag when a task opens or a clock starts.
+The service MUST clear the flag when none of these situations holds any longer.
 A case MAY also carry the flag `urgent`, with a reason.
 
 A stalled case is not an error of the data.
 It is a case that nothing moves, and the flag makes it visible to its owner and to the body.
+A case can also look busy while nobody touches it.
+A task stays open for months, or the party never answers a request.
+The last three situations catch such a case.
 
 [[CAS-039]]
 *CAS-039.* A case SHOULD record its milestones as dated facts, apart from its states, such as `file-complete` or `hearing-held`.
@@ -137,11 +149,19 @@ The case MUST name the file and its reference.
 The file MUST record the case as a handoff of the kind `case`.
 Applications v0.2.0 adds that kind to APP-101.
 Until its decision, the application remains the status channel of the person, under APP-080 to APP-083.
-Case events MUST feed that projection, such as an expected date from a clock of the case.
+Case events MUST feed that projection, such as a hearing that the body scheduled.
+
+A clock that the file holds MUST stay on the file as the record, under APP-054.
+The case MUST reference it by the file and the clock code, and MUST NOT hold a copy of it.
+A clock that only the case has, such as a time to answer a notice, belongs to the case.
+The case type marks each clock that the file holds.
 
 A request for information inside such a case MUST be an `InformationRequest` of APP-050 to APP-053 on the file.
+In a case that no application opened, a request for information is a task under CAS-083.
 
 The person then sees one status for one matter, from the first draft to the decision.
+Two records of one time limit would drift apart.
+The projection derives its expected date from the file, under APP-083.
 
 [[CAS-041]]
 *CAS-041.* A case that no application opened MUST have its own status projection for its parties.
@@ -167,8 +187,12 @@ It MUST show the case reference and the body that handles the case.
 The decision reaches the party in its notice, under DEC-057.
 
 [[CAS-042]]
-*CAS-042.* A party MUST be able to add an exhibit to an open case through any channel of the case.
-It MUST also be able to change its contact data that way.
+*CAS-042.* A party MUST be able to submit an exhibit to an open case through any channel of the case.
+The party MUST also be able to change its contact data that way.
+The service MUST record the receipt of each exhibit, with its instant, under CAS-076.
+Admission to the record is a separate act.
+A body that closed its record for deliberation MAY exclude the exhibit under CAS-078.
+
 A front end SHOULD show the party the steps of its case, its deadlines and the exhibits disclosed to it.
 A service SHOULD export the data of a party on its own case, in a documented and structured format.
 The export leaves out what CAS-073 withholds from that party.

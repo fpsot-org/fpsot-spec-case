@@ -1,4 +1,5 @@
 {
+  "exportedAt": "2026-12-01T14:00:00Z",
   "caseTypes": [
     {
       "code": "renouvellement-exemple",
@@ -43,12 +44,101 @@
       "decisionTypes": [
         {
           "code": "renouvellement-exemple",
-          "version": "1.0.0"
+          "version": "1.0.0",
+          "fullGrantOutcomes": [
+            "renewed"
+          ]
         }
       ],
       "confidentialityLevel": "parties",
       "retentionClass": "renouvellement",
-      "retentionScheduleRef": "calendrier-exemple-2026-regle-131"
+      "retentionScheduleRef": "calendrier-exemple-2026-regle-131",
+      "stallAfter": "P60D"
+    },
+    {
+      "code": "inspection-exemple",
+      "version": "1.0.0",
+      "status": "active",
+      "title": {
+        "en": "Example inspection follow-up",
+        "fr": "Suivi d’inspection d’exemple"
+      },
+      "deployingBodyPartyId": "019d2a08-0100-7000-8000-000000000001",
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-qc",
+          "version": "0.1.0"
+        }
+      ],
+      "regime": "administrative",
+      "regimeRule": "lja-administrative",
+      "roles": [
+        "respondent",
+        "handler",
+        "decision-maker"
+      ],
+      "exhibitKinds": [
+        "request",
+        "reply",
+        "notice"
+      ],
+      "taskTypes": [
+        {
+          "code": "request-information",
+          "discretionary": true,
+          "informationRequest": true
+        },
+        {
+          "code": "assess-file",
+          "discretionary": false
+        }
+      ],
+      "clocks": [
+        {
+          "code": "inspection-standard",
+          "kind": "service-standard",
+          "scope": "case",
+          "owedBy": "body",
+          "periodDays": 60,
+          "startEvent": "case-opened",
+          "stopEvent": "decision-linked",
+          "calendar": "ca-qc",
+          "expiryEffectRule": "no-deemed-decision",
+          "suspensionAllowed": true,
+          "extensionAllowed": false,
+          "suspensionEffect": "pause"
+        },
+        {
+          "code": "information-response",
+          "kind": "service-standard",
+          "scope": "task",
+          "owedBy": "participant",
+          "owedByRole": "respondent",
+          "periodDays": 15,
+          "startEvent": "request-sent",
+          "stopEvent": "reply-received",
+          "calendar": "ca-qc",
+          "expiryEffectRule": "no-deemed-decision",
+          "suspensionAllowed": false,
+          "extensionAllowed": false
+        }
+      ],
+      "decisionTypes": [
+        {
+          "code": "inspection-exemple",
+          "version": "1.0.0",
+          "fullGrantOutcomes": [
+            "no-action"
+          ]
+        }
+      ],
+      "confidentialityLevel": "parties",
+      "retentionClass": "inspection",
+      "retentionScheduleRef": "calendrier-exemple-2026-regle-142"
     }
   ],
   "cases": [
@@ -219,6 +309,191 @@
           "clearedAt": "2026-11-25T14:05:00Z"
         }
       ]
+    },
+    {
+      "id": "019d2a08-0300-7000-8000-000000000003",
+      "reference": "N3KD-7WQ2-W",
+      "caseType": "inspection-exemple",
+      "caseTypeVersion": "1.0.0",
+      "handlingBodyPartyId": "019d2a08-0100-7000-8000-000000000001",
+      "subjectPartyIds": [
+        "019d2a08-0200-7000-8000-000000000003"
+      ],
+      "openingCause": "own-motion",
+      "openedAt": "2026-10-13T13:00:00Z",
+      "state": "suspended",
+      "stateHistory": [
+        {
+          "state": "open",
+          "at": "2026-10-13T13:00:00Z",
+          "actor": {
+            "actorId": "agent-inspection-0520",
+            "role": "staff",
+            "subjectPartyId": "019d2a08-0200-7000-8000-000000000003",
+            "assurance": "verified",
+            "actingPartyId": "019d2a08-0210-7000-8000-000000000005",
+            "authorityCheckedAt": "2026-10-13T13:00:00Z"
+          },
+          "reason": "inspection-report"
+        },
+        {
+          "state": "in-progress",
+          "at": "2026-10-14T13:00:00Z",
+          "actor": {
+            "actorId": "agent-inspection-0520",
+            "role": "staff",
+            "subjectPartyId": "019d2a08-0200-7000-8000-000000000003",
+            "assurance": "verified",
+            "actingPartyId": "019d2a08-0210-7000-8000-000000000005",
+            "authorityCheckedAt": "2026-10-14T13:00:00Z"
+          },
+          "reason": "handling-started"
+        },
+        {
+          "state": "suspended",
+          "at": "2026-10-16T14:00:00Z",
+          "actor": {
+            "actorId": "agent-inspection-0520",
+            "role": "staff",
+            "subjectPartyId": "019d2a08-0200-7000-8000-000000000003",
+            "assurance": "verified",
+            "actingPartyId": "019d2a08-0210-7000-8000-000000000005",
+            "authorityCheckedAt": "2026-10-16T14:00:00Z"
+          },
+          "reason": "information-requested",
+          "noticeExhibitId": "019d2a08-0700-7000-8000-000000000002",
+          "suspensionIds": [
+            "019d2a08-0650-7000-8000-000000000001"
+          ]
+        }
+      ],
+      "owner": {
+        "kind": "person",
+        "actorId": "agent-inspection-0520"
+      },
+      "ownerHistory": [
+        {
+          "owner": {
+            "kind": "person",
+            "actorId": "agent-inspection-0520"
+          },
+          "at": "2026-10-13T13:00:00Z",
+          "actor": {
+            "actorId": "agent-inspection-0520",
+            "role": "staff",
+            "subjectPartyId": "019d2a08-0200-7000-8000-000000000003",
+            "assurance": "verified",
+            "actingPartyId": "019d2a08-0210-7000-8000-000000000005",
+            "authorityCheckedAt": "2026-10-13T13:00:00Z"
+          },
+          "reason": "assigned-by-rule"
+        }
+      ],
+      "flags": [
+        {
+          "kind": "stalled",
+          "raisedAt": "2026-11-03T05:00:00Z"
+        }
+      ],
+      "firstActionAt": "2026-10-14T13:00:00Z",
+      "confidentialityLevel": "parties",
+      "clocks": [
+        {
+          "code": "inspection-standard",
+          "scope": "case",
+          "owedBy": "body",
+          "expiryEffect": "none",
+          "history": {
+            "code": "inspection-standard",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-10-13T13:00:00Z"
+              },
+              {
+                "change": "suspended",
+                "at": "2026-10-16T14:00:00Z"
+              }
+            ]
+          },
+          "deadline": {
+            "date": "2026-12-14",
+            "recordedAt": "2026-10-13T13:00:00Z",
+            "computation": {
+              "calendar": "ca-qc",
+              "calendarVersion": "0.1.0",
+              "startDate": "2026-10-13",
+              "periodDays": 60,
+              "rawDate": "2026-12-12",
+              "date": "2026-12-14"
+            }
+          },
+          "suspensions": [
+            {
+              "id": "019d2a08-0650-7000-8000-000000000001",
+              "reason": "information-requested",
+              "cause": "request",
+              "causeId": "019d2a08-0800-7000-8000-000000000004",
+              "startedAt": "2026-10-16T14:00:00Z",
+              "actor": {
+                "actorId": "agent-inspection-0520",
+                "role": "staff",
+                "subjectPartyId": "019d2a08-0200-7000-8000-000000000003",
+                "assurance": "verified",
+                "actingPartyId": "019d2a08-0210-7000-8000-000000000005",
+                "authorityCheckedAt": "2026-10-16T14:00:00Z"
+              },
+              "noticeExhibitId": "019d2a08-0700-7000-8000-000000000002",
+              "noticeSentAt": "2026-10-16T14:00:00Z"
+            }
+          ]
+        },
+        {
+          "code": "information-response",
+          "scope": "task",
+          "scopeId": "019d2a08-0800-7000-8000-000000000004",
+          "owedBy": "participant",
+          "owedByParticipantId": "019d2a08-0500-7000-8000-000000000004",
+          "expiryEffect": "none",
+          "history": {
+            "code": "information-response",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-10-16T14:00:00Z"
+              },
+              {
+                "change": "stopped",
+                "at": "2026-11-03T05:00:00Z"
+              }
+            ]
+          },
+          "deadline": {
+            "date": "2026-11-02",
+            "recordedAt": "2026-10-16T14:00:00Z",
+            "computation": {
+              "calendar": "ca-qc",
+              "calendarVersion": "0.1.0",
+              "startDate": "2026-10-16",
+              "periodDays": 15,
+              "rawDate": "2026-10-31",
+              "date": "2026-11-02"
+            }
+          },
+          "expiry": {
+            "at": "2026-11-03T05:00:00Z",
+            "effect": "none",
+            "eventId": "019d2a08-0e00-7000-8000-000000000010"
+          }
+        }
+      ],
+      "retention": {
+        "retentionClass": "inspection",
+        "scheduleRef": "calendrier-exemple-2026-regle-142",
+        "lastDocumentDate": "2026-10-16"
+      },
+      "createdAt": "2026-10-13T13:00:00Z",
+      "updatedAt": "2026-11-03T05:00:00Z"
     }
   ],
   "participants": [
@@ -254,6 +529,31 @@
       },
       "createdAt": "2026-09-12T13:00:00Z",
       "updatedAt": "2026-09-12T13:00:00Z"
+    },
+    {
+      "id": "019d2a08-0500-7000-8000-000000000004",
+      "caseId": "019d2a08-0300-7000-8000-000000000003",
+      "role": "respondent",
+      "partyId": "019d2a08-0200-7000-8000-000000000003",
+      "validity": {
+        "start": "2026-10-13T13:00:00Z"
+      },
+      "assurance": "verified",
+      "language": "fr",
+      "contactPreference": "post",
+      "createdAt": "2026-10-13T13:00:00Z",
+      "updatedAt": "2026-10-13T13:00:00Z"
+    },
+    {
+      "id": "019d2a08-0500-7000-8000-000000000005",
+      "caseId": "019d2a08-0300-7000-8000-000000000003",
+      "role": "handler",
+      "actorId": "agent-inspection-0520",
+      "validity": {
+        "start": "2026-10-13T13:00:00Z"
+      },
+      "createdAt": "2026-10-13T13:00:00Z",
+      "updatedAt": "2026-10-13T13:00:00Z"
     }
   ],
   "tasks": [
@@ -369,6 +669,150 @@
       },
       "createdAt": "2026-11-25T14:05:00Z",
       "updatedAt": "2026-11-25T14:05:00Z"
+    },
+    {
+      "id": "019d2a08-0800-7000-8000-000000000004",
+      "caseId": "019d2a08-0300-7000-8000-000000000003",
+      "type": "request-information",
+      "assigneeRole": "respondent",
+      "dueClockCode": "information-response",
+      "state": "open",
+      "stateHistory": [
+        {
+          "state": "open",
+          "at": "2026-10-16T14:00:00Z",
+          "actor": {
+            "actorId": "agent-inspection-0520",
+            "role": "staff",
+            "subjectPartyId": "019d2a08-0200-7000-8000-000000000003",
+            "assurance": "verified",
+            "actingPartyId": "019d2a08-0210-7000-8000-000000000005",
+            "authorityCheckedAt": "2026-10-16T14:00:00Z"
+          },
+          "reason": "documents-missing"
+        }
+      ],
+      "requestExhibitId": "019d2a08-0700-7000-8000-000000000001",
+      "addedBy": {
+        "actorId": "agent-inspection-0520",
+        "role": "staff",
+        "subjectPartyId": "019d2a08-0200-7000-8000-000000000003",
+        "assurance": "verified",
+        "actingPartyId": "019d2a08-0210-7000-8000-000000000005",
+        "authorityCheckedAt": "2026-10-16T14:00:00Z"
+      },
+      "createdAt": "2026-10-16T14:00:00Z",
+      "updatedAt": "2026-10-16T14:00:00Z"
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "019d2a08-0700-7000-8000-000000000001",
+      "caseId": "019d2a08-0300-7000-8000-000000000003",
+      "number": "I-1",
+      "kind": "request",
+      "versions": [
+        {
+          "version": 1,
+          "documentUri": "https://documents.example.org/store/019d2a08-07c0-7000-8000-000000000001",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "587ca3f8eea8005ecc0aafd3d39111b5115804598611bf0275d304e24770abb6"
+          },
+          "mediaType": "application/pdf",
+          "registeredAt": "2026-10-16T14:00:00Z"
+        }
+      ],
+      "provenance": {
+        "producedBy": "person",
+        "suppliedBy": {
+          "actorId": "agent-inspection-0520",
+          "role": "staff",
+          "subjectPartyId": "019d2a08-0200-7000-8000-000000000003",
+          "assurance": "verified",
+          "actingPartyId": "019d2a08-0210-7000-8000-000000000005",
+          "authorityCheckedAt": "2026-10-16T14:00:00Z"
+        },
+        "channel": "paper",
+        "receivedAt": "2026-10-16T14:00:00Z"
+      },
+      "visibility": "parties",
+      "disclosures": [
+        {
+          "participantId": "019d2a08-0500-7000-8000-000000000004",
+          "at": "2026-10-16T14:00:00Z",
+          "channel": "paper",
+          "by": {
+            "actorId": "agent-inspection-0520",
+            "role": "staff",
+            "subjectPartyId": "019d2a08-0200-7000-8000-000000000003",
+            "assurance": "verified",
+            "actingPartyId": "019d2a08-0210-7000-8000-000000000005",
+            "authorityCheckedAt": "2026-10-16T14:00:00Z"
+          }
+        }
+      ],
+      "createdAt": "2026-10-16T14:00:00Z",
+      "updatedAt": "2026-10-16T14:00:00Z"
+    },
+    {
+      "id": "019d2a08-0700-7000-8000-000000000002",
+      "caseId": "019d2a08-0300-7000-8000-000000000003",
+      "number": "I-2",
+      "kind": "notice",
+      "versions": [
+        {
+          "version": 1,
+          "documentUri": "https://documents.example.org/store/019d2a08-07c0-7000-8000-000000000002",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "d13825f59d11d745e4c55a9ec88c74eef419ea8908181100900f68157b7e27db"
+          },
+          "mediaType": "application/pdf",
+          "registeredAt": "2026-10-16T14:00:00Z"
+        }
+      ],
+      "provenance": {
+        "producedBy": "person",
+        "suppliedBy": {
+          "actorId": "agent-inspection-0520",
+          "role": "staff",
+          "subjectPartyId": "019d2a08-0200-7000-8000-000000000003",
+          "assurance": "verified",
+          "actingPartyId": "019d2a08-0210-7000-8000-000000000005",
+          "authorityCheckedAt": "2026-10-16T14:00:00Z"
+        },
+        "channel": "paper",
+        "receivedAt": "2026-10-16T14:00:00Z"
+      },
+      "visibility": "parties",
+      "disclosures": [
+        {
+          "participantId": "019d2a08-0500-7000-8000-000000000004",
+          "at": "2026-10-16T14:00:00Z",
+          "channel": "paper",
+          "by": {
+            "actorId": "agent-inspection-0520",
+            "role": "staff",
+            "subjectPartyId": "019d2a08-0200-7000-8000-000000000003",
+            "assurance": "verified",
+            "actingPartyId": "019d2a08-0210-7000-8000-000000000005",
+            "authorityCheckedAt": "2026-10-16T14:00:00Z"
+          }
+        }
+      ],
+      "createdAt": "2026-10-16T14:00:00Z",
+      "updatedAt": "2026-10-16T14:00:00Z"
+    }
+  ],
+  "statusProjections": [
+    {
+      "caseId": "019d2a08-0300-7000-8000-000000000003",
+      "reference": "N3KD-7WQ2-W",
+      "label": "on-hold",
+      "since": "2026-10-16T14:00:00Z",
+      "handlingBodyPartyId": "019d2a08-0100-7000-8000-000000000001",
+      "updatedAt": "2026-10-16T14:00:00Z"
     }
   ]
 }

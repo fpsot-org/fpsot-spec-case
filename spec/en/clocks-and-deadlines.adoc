@@ -4,7 +4,7 @@ include::_fpsot-terms.adoc[]
 The Dutch case interfaces record a suspension as a flag and a reason, with no dates.
 The Dutch inquiry found allowances that stopped in the middle of the year, sometimes without warning.
 France turns the silence of a body into an acceptance after two months.
-Canada never turns silence into a decision.
+No general Canadian statute turns silence into a decision, though some program acts do, such as the federal access acts.
 
 The applications specification already holds a strong clock, with a history and a deadline from a calendar of a profile.
 This page reuses that clock.
@@ -15,15 +15,21 @@ image::../../diagrams/case-clock-en.svg["State diagram of a clock of a case: it 
 == Clocks
 
 [[CAS-060]]
-*CAS-060.* Each clock of a case MUST follow APP-054, with the classes of the applications model as they are.
-Its history MUST be a `ClockState`, and each change a `ClockChange`: `started`, `suspended`, `resumed` or `stopped`.
-The case type MUST declare each clock, with its code, its kind, its period, and its start and stop events.
+*CAS-060.* Each clock of a case MUST follow APP-054.
+Its history MUST be a `ClockState` of the applications model, and each change a `ClockChange`: `started`, `suspended`, `resumed` or `stopped`.
+The case type MUST declare each clock in a `CaseClockDefinition` of `model/case.yaml`.
+The definition holds its code, its kind, its period, and its start and stop events.
 Each clock MUST also state these values.
 
 * Its scope: the case, a task or a hearing.
 * Who owes it: the body, or a participant in a role of the case type.
 * Its legal source under DEC-031, for a statutory clock.
 * The rule of its profiles that sets the effect of its expiry, under CAS-065.
+* The type of the deemed decision, when that effect is a deemed decision, under CAS-065.
+
+The definition does not reuse the `ClockDefinition` of the applications model.
+That class starts a clock only on a submission or a complete file.
+A case clock starts on any event of its case type.
 
 A case can run several clocks at once, such as the time to decide and the time to answer.
 Each one has its own history, so each one can stop for its own reason.
@@ -51,13 +57,17 @@ The suspension MUST name its id.
 The suspension MUST also name the notice sent to the participants, as an exhibit, and its instant.
 
 Each change `suspended` and `resumed` of the clock MUST match a suspension on record.
-No clock MAY stop in silence, and a clock MAY stop only when its case type allows suspension.
+A clock MUST NOT stop in silence.
+A service MUST NOT suspend a clock unless its case type allows suspension.
+A suspension with the cause `request` MUST name its request.
+That request is a request of APP-050 on the file, under CAS-040, or a request task under CAS-083.
 
 A request for information is the usual cause, as in the example `examples/application-case/`.
 A move of the case to `suspended` MUST name the suspensions that it records.
 
 [[CAS-063]]
-*CAS-063.* Each extension of a clock MUST be an `Extension`, only when its case type allows extension.
+*CAS-063.* Each extension of a clock MUST be an `Extension`.
+A service MUST NOT extend a clock unless its case type allows extension.
 It holds its legal source under DEC-031, a reason code, and who decided it and when.
 It also holds the previous date and the new date.
 The new date MUST NOT pass the cap of the case type.
@@ -72,9 +82,16 @@ The Québec access act gives ten more days, with a written notice.
 [[CAS-064]]
 *CAS-064.* A clock MUST NOT run during a suspension on record.
 The case type MUST state whether a suspension pauses the clock or restarts it.
-When a suspension that pauses the clock ends, the service MUST record a new deadline.
+When a suspension that pauses the clock ends and the clock resumes, the service MUST record a new deadline.
 That deadline counts the suspended days, and names each suspension that it accounts for.
-A clock MUST NOT start, stop or expire during a suspension.
+
+A clock MUST NOT start or expire during a suspension.
+It MUST NOT stop during a suspension, except at the instant when the suspension ends.
+Each suspension that ends MUST say how it ended: the clock resumed, or it stopped with a cause.
+A service MUST NOT record a resume that did not happen, only to stop a clock.
+
+A case that closes while a party never answered a request is the usual such stop.
+The clock stops when the case closes, the suspension ends at that instant, and no new deadline follows.
 
 France pauses the clock of an implicit rejection while it waits for missing documents.
 It starts the clock of an implicit acceptance only once the documents arrive.
@@ -86,22 +103,36 @@ The text is _to be verified_, and the effect is data of the case type, never cod
 *CAS-065.* On expiry, a service MUST record a `ClockExpiry` and emit the event `org.fpsot.case.clock.expired`.
 The event states the effect that the rule of the profile gives.
 The effects are `none`, `deemed-acceptance`, `deemed-rejection`, `opens-recourse` and `judicial-remedy`.
-A case service MUST NOT create, link or infer a decision record on expiry.
-Where the profile gives a deemed decision, the {term-deploying-body} records it under DEC-040, through a person.
+
+A case service MUST NOT create or infer a decision record because a clock expired.
+It MUST NOT link one on its own for that reason, at the expiry or later.
+Where the profile gives a deemed decision, the clock MUST name the type of that decision.
+The {term-deploying-body} MUST record a deemed decision under DEC-040, and the case service MUST NOT record it.
+The case service MUST NOT link a decision of that type on its own, whatever the instant.
 
 A case service MUST read each deadline of a recourse from the notice of the decision, under DEC-057.
 It MUST NOT compute that deadline.
 
-A deemed acceptance under French law may need an attestation that a person signs.
-Whether software may record it alone is a question for counsel.
-In Canada, no expiry decides: the remedy is an order of the Federal Court to act.
-A service therefore emits no signal on a risk of such an order.
+Whether a body may record a deemed decision by software alone is a question for counsel.
+A deemed acceptance under French law, for example, may need an attestation.
+
+In Canada, no general statute turns silence into a decision.
+The federal access acts deem a refusal when an institution misses the time to answer.
+The requester may then complain to a commissioner.
+Elsewhere, the remedy is an order of the Federal Court to act.
+A service emits no signal on a risk of such an order.
 
 == Notice of intent
 
 [[CAS-066]]
 *CAS-066.* A case MUST record a `NoticeOfIntent` before an adverse decision when its regime rule asks for one.
-It holds the addressees, the grounds, the notice as an exhibit, the complaints disclosed and the instant of sending.
+A decision link is adverse unless its result kind is `decided` and its outcome is a full grant.
+APP-032 sets the same test for a file.
+The case type lists the full-grant outcomes of each decision type.
+The service MUST derive adversity from these codes.
+It MUST NOT take adversity from a value that the person who links the decision sets.
+
+The record holds the addressees, the grounds, the notice as an exhibit, the complaints disclosed and the instant of sending.
 It also names a clock of the case that the addressee owes, and the responses received.
 The service MUST disclose the notice and each complaint to each addressee when it sends the notice.
 An adverse decision MUST NOT link to the case before that clock ends.
@@ -124,10 +155,11 @@ The clock of one case then depends on an event of another.
 
 * link:https://raw.githubusercontent.com/VNG-Realisatie/gemma-zaken/ab62b315fc901a04b5806b47131757de3cf74ea7/docs/standaard/zaken/zrc/1.8.x/1.8.0/openapi.yaml[Zaken API 1.8.0, openapi.yaml], VNG Realisatie, commit ab62b31, 2026-11-23.
 * link:https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Unprecedented injustice, report of the parliamentary inquiry into childcare benefits], House of Representatives of the Netherlands, 2020-12-17, page 15. link:https://web.archive.org/web/20261118002331/https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Archived copy]
-* link:https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html[Access to Information Act, R.S.C. 1985, c. A-1], section 9, current to 2026-11-12. link:https://web.archive.org/web/20261202161843/https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html[Archived copy]
-* link:https://laws-lois.justice.gc.ca/eng/acts/F-7/FullText.html[Federal Courts Act, R.S.C. 1985, c. F-7], section 18.1, current to 2026-11-12. link:https://web.archive.org/web/20261014154333/https://laws-lois.justice.gc.ca/eng/acts/f-7/FullText.html[Archived copy]
-* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Loi sur l’accès aux documents des organismes publics et sur la protection des renseignements personnels, RLRQ, c. A-2.1], articles 47 and 52, current to 2026-10-15. link:https://web.archive.org/web/20261007185511/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Archived copy]
-* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Loi sur la justice administrative, RLRQ, c. J-3], articles 5 and 146, current to 2026-10-15. link:https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Archived copy]
+* link:https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html[Access to Information Act, R.S.C. 1985, c. A-1], sections 9 and 10, current to 2026-11-12. link:https://web.archive.org/web/20261202161843/https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html[Archived copy]
+* link:https://laws-lois.justice.gc.ca/eng/acts/P-21/FullText.html[Privacy Act, R.S.C. 1985, c. P-21], section 16, current to 2026-11-12. link:https://web.archive.org/web/20261109115451/https://laws-lois.justice.gc.ca/eng/acts/P-21/FullText.html[Archived copy of 2026-11-09, older than the text read]
+* link:https://laws-lois.justice.gc.ca/eng/acts/F-7/FullText.html[Federal Courts Act, R.S.C. 1985, c. F-7], section 18.1, current to 2026-11-12. link:https://web.archive.org/web/20261014154333/https://laws-lois.justice.gc.ca/eng/acts/f-7/FullText.html[Archived copy of 2026-10-14, older than the text read]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Loi sur l’accès aux documents des organismes publics et sur la protection des renseignements personnels, RLRQ, c. A-2.1], articles 47 and 52, current to 2026-10-15. link:https://web.archive.org/web/20261007185511/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Archived copy of 2026-10-07, older than the text read]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Loi sur la justice administrative, RLRQ, c. J-3], articles 5 and 146, current to 2026-10-15. link:https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Archived copy of 2025-11-07, older than the text read]
 * link:https://gazette.gc.ca/rp-pr/p2/2025/2025-12-31/html/sor-dors272-eng.html[Regulations Amending the Small Vessel Regulations, SOR/2025-272], Canada Gazette, Part II, 2025-12-31, section 107 of the amended regulations. link:https://web.archive.org/web/20260412123703/https://gazette.gc.ca/rp-pr/p2/2025/2025-12-31/html/sor-dors272-eng.html[Archived copy]
 * link:https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000031366350/[Code des relations entre le public et l’administration], articles L114-5, L121-1, L231-1, L232-3 and L411-2, to be verified. link:https://web.archive.org/web/20251226184302/https://codes.droit.org/PDF/Code%20des%20relations%20entre%20le%20public%20et%20l%27administration.pdf[Archived copy of a reproduction]
 

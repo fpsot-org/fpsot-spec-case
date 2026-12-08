@@ -1,0 +1,21 @@
+{
+  "specversion": "1.0",
+  "id": "019d2a07-0e00-7000-8000-000000000011",
+  "source": "/v1/cases",
+  "type": "org.fpsot.case.batch-review.opened",
+  "time": "2026-12-01T14:00:00Z",
+  "datacontenttype": "application/json",
+  "subject": "019d2a07-0300-7000-8000-000000000002",
+  "dataschema": "https://fpsot.org/schemas/case/events/org.fpsot.case.batch-review.opened.schema.json",
+  "data": {
+    "caseId": "019d2a07-0300-7000-8000-000000000002",
+    "batchReviewId": "019d2a07-0bb0-7000-8000-000000000001",
+    "reviewCaseId": "019d2a07-0300-7000-8000-000000000005",
+    "taskId": "019d2a07-0800-7000-8000-000000000002",
+    "at": "2026-12-01T14:00:00Z",
+    "actor": {
+      "actorId": "staff-quality-0019",
+      "role": "staff"
+    }
+  }
+}

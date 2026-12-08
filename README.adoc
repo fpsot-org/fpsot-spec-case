@@ -57,7 +57,7 @@ This specification is not legal advice.
 | The jurisdiction profiles, each released apart from the core rules.
 
 | `vocabularies/`
-| The concept schemes of participant roles, closure reasons, suspension reasons, link kinds, expiry effects, hearing formats, kinds of confidentiality orders and redaction bases.
+| The concept schemes of participant roles, closure reasons, suspension reasons, link kinds, expiry effects, hearing formats, kinds of confidentiality orders and redaction bases, in Turtle, JSON-LD and CSV.
 
 | `registry/`
 | The JSON Schemas of the data of each event type.

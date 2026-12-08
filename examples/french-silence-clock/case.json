@@ -43,13 +43,17 @@
           },
           "expiryEffectRule": "silence-means-acceptance",
           "suspensionAllowed": false,
-          "extensionAllowed": false
+          "extensionAllowed": false,
+          "deemedDecisionType": "demande-exemple-fr"
         }
       ],
       "decisionTypes": [
         {
           "code": "demande-exemple-fr",
-          "version": "1.0.0"
+          "version": "1.0.0",
+          "fullGrantOutcomes": [
+            "granted"
+          ]
         }
       ],
       "confidentialityLevel": "parties",
@@ -223,8 +227,7 @@
             "authorityCheckedAt": "2026-11-10T09:00:00Z"
           },
           "resultKind": "decided",
-          "outcome": "granted",
-          "adverse": false
+          "outcome": "granted"
         }
       ],
       "retention": {

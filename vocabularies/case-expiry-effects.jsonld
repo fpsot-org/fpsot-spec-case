@@ -1,41 +1,36 @@
 {
   "@context": {
-    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "dct": "http://purl.org/dc/terms/",
     "owl": "http://www.w3.org/2002/07/owl#",
-    "dct": "http://purl.org/dc/terms/"
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
   },
   "@graph": [
     {
       "@id": "https://fpsot.org/vocabularies/case-expiry-effects",
       "@type": "skos:ConceptScheme",
-      "owl:versionInfo": "0.1.0",
       "dct:license": {
         "@id": "https://spdx.org/licenses/Community-Spec-1.0"
       },
-      "skos:prefLabel": [
-        {
-          "@value": "Expiry effects of a clock",
-          "@language": "en"
-        },
-        {
-          "@value": "Effets de l’expiration d’un décompte",
-          "@language": "fr"
-        }
-      ],
+      "dct:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-08"
+      },
+      "dct:publisher": {
+        "@id": "https://fpsot.org/"
+      },
+      "owl:versionInfo": "0.1.0",
       "skos:definition": [
         {
-          "@value": "What the law of a profile says follows when a clock expires; a case service only states it (CAS-065).",
-          "@language": "en"
+          "@language": "en",
+          "@value": "What the law of a profile says follows when a clock expires; a case service only states it (CAS-065)."
         },
         {
-          "@value": "Ce que la loi d’un profil prévoit à l’expiration d’un décompte; un service de traitement des affaires ne fait que l’indiquer (CAS-065).",
-          "@language": "fr"
+          "@language": "fr",
+          "@value": "Ce que la loi d’un profil prévoit à l’expiration d’un décompte; un service de traitement des affaires ne fait que l’indiquer (CAS-065)."
         }
       ],
       "skos:hasTopConcept": [
-        {
-          "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/none"
-        },
         {
           "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/deemed-acceptance"
         },
@@ -43,167 +38,190 @@
           "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/deemed-rejection"
         },
         {
-          "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/opens-recourse"
-        },
-        {
           "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/judicial-remedy"
-        }
-      ]
-    },
-    {
-      "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/none",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
-      },
-      "skos:topConceptOf": {
-        "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
-      },
-      "skos:notation": "none",
-      "skos:prefLabel": [
-        {
-          "@value": "None",
-          "@language": "en"
         },
         {
-          "@value": "Aucun",
-          "@language": "fr"
+          "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/none"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/opens-recourse"
         }
       ],
-      "skos:definition": [
+      "skos:prefLabel": [
         {
-          "@value": "The expiry has no legal effect of its own.",
-          "@language": "en"
+          "@language": "en",
+          "@value": "Expiry effects of a clock"
         },
         {
-          "@value": "L’expiration n’a pas d’effet juridique propre.",
-          "@language": "fr"
+          "@language": "fr",
+          "@value": "Effets de l’expiration d’un décompte"
+        }
+      ],
+      "skos:scopeNote": [
+        {
+          "@language": "en",
+          "@value": "Closed list: a minor release cannot add concepts, since the rules of the case specification name each one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur le traitement des affaires nomment chacun d’eux."
         }
       ]
     },
     {
       "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/deemed-acceptance",
       "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The law deems the request accepted."
+        },
+        {
+          "@language": "fr",
+          "@value": "La loi considère la demande comme acceptée."
+        }
+      ],
       "skos:inScheme": {
-        "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
-      },
-      "skos:topConceptOf": {
         "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
       },
       "skos:notation": "deemed-acceptance",
       "skos:prefLabel": [
         {
-          "@value": "Deemed acceptance",
-          "@language": "en"
+          "@language": "en",
+          "@value": "Deemed acceptance"
         },
         {
-          "@value": "Acceptation implicite",
-          "@language": "fr"
+          "@language": "fr",
+          "@value": "Acceptation implicite"
         }
       ],
-      "skos:definition": [
-        {
-          "@value": "The law deems the request accepted.",
-          "@language": "en"
-        },
-        {
-          "@value": "La loi considère la demande comme acceptée.",
-          "@language": "fr"
-        }
-      ]
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
+      }
     },
     {
       "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/deemed-rejection",
       "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The law deems the request rejected."
+        },
+        {
+          "@language": "fr",
+          "@value": "La loi considère la demande comme rejetée."
+        }
+      ],
       "skos:inScheme": {
-        "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
-      },
-      "skos:topConceptOf": {
         "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
       },
       "skos:notation": "deemed-rejection",
       "skos:prefLabel": [
         {
-          "@value": "Deemed rejection",
-          "@language": "en"
+          "@language": "en",
+          "@value": "Deemed rejection"
         },
         {
-          "@value": "Rejet implicite",
-          "@language": "fr"
+          "@language": "fr",
+          "@value": "Rejet implicite"
         }
       ],
-      "skos:definition": [
-        {
-          "@value": "The law deems the request rejected.",
-          "@language": "en"
-        },
-        {
-          "@value": "La loi considère la demande comme rejetée.",
-          "@language": "fr"
-        }
-      ]
-    },
-    {
-      "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/opens-recourse",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
-      },
       "skos:topConceptOf": {
         "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
-      },
-      "skos:notation": "opens-recourse",
-      "skos:prefLabel": [
-        {
-          "@value": "Opens recourse",
-          "@language": "en"
-        },
-        {
-          "@value": "Ouvre un recours",
-          "@language": "fr"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@value": "The expiry opens a recourse to another body.",
-          "@language": "en"
-        },
-        {
-          "@value": "L’expiration ouvre un recours devant un autre organisme.",
-          "@language": "fr"
-        }
-      ]
+      }
     },
     {
       "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/judicial-remedy",
       "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Only a court can order the body to act."
+        },
+        {
+          "@language": "fr",
+          "@value": "Seul un tribunal judiciaire peut ordonner à l’organisme d’agir."
+        }
+      ],
       "skos:inScheme": {
-        "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
-      },
-      "skos:topConceptOf": {
         "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
       },
       "skos:notation": "judicial-remedy",
       "skos:prefLabel": [
         {
-          "@value": "Judicial remedy",
-          "@language": "en"
+          "@language": "en",
+          "@value": "Judicial remedy"
         },
         {
-          "@value": "Recours judiciaire",
-          "@language": "fr"
+          "@language": "fr",
+          "@value": "Recours judiciaire"
         }
       ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/none",
+      "@type": "skos:Concept",
       "skos:definition": [
         {
-          "@value": "Only a court can order the body to act.",
-          "@language": "en"
+          "@language": "en",
+          "@value": "The expiry has no legal effect of its own."
         },
         {
-          "@value": "Seul un tribunal judiciaire peut ordonner à l’organisme d’agir.",
-          "@language": "fr"
+          "@language": "fr",
+          "@value": "L’expiration n’a pas d’effet juridique propre."
         }
-      ]
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
+      },
+      "skos:notation": "none",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "None"
+        },
+        {
+          "@language": "fr",
+          "@value": "Aucun"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/opens-recourse",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The expiry opens a recourse to another body."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’expiration ouvre un recours devant un autre organisme."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
+      },
+      "skos:notation": "opens-recourse",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Opens recourse"
+        },
+        {
+          "@language": "fr",
+          "@value": "Ouvre un recours"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
+      }
     }
   ]
 }

@@ -7,6 +7,7 @@ skinparam monochrome true
 [*] --> running : started on its start event, deadline from a calendar of a profile or set by a person
 running --> suspended : Suspension with a reason, a cause and a notice
 suspended --> running : resumed, new deadline that counts the suspended days
+suspended --> stopped : the suspension ends with the stop and its cause, such as the closure of the case
 running --> running : Extension with a legal source, a new date and a notice when the profile asks
 running --> stopped : stop event
 running --> expired : deadline passed

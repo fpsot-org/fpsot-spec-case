@@ -1,617 +1,635 @@
 {
   "@context": {
-    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "dct": "http://purl.org/dc/terms/",
     "owl": "http://www.w3.org/2002/07/owl#",
-    "dct": "http://purl.org/dc/terms/"
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
   },
   "@graph": [
     {
       "@id": "https://fpsot.org/vocabularies/case-participant-roles",
       "@type": "skos:ConceptScheme",
-      "owl:versionInfo": "0.1.0",
       "dct:license": {
         "@id": "https://spdx.org/licenses/Community-Spec-1.0"
       },
-      "skos:prefLabel": [
-        {
-          "@value": "Participant roles of a case",
-          "@language": "en"
-        },
-        {
-          "@value": "Rôles des participants à une affaire",
-          "@language": "fr"
-        }
-      ],
+      "dct:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-08"
+      },
+      "dct:publisher": {
+        "@id": "https://fpsot.org/"
+      },
+      "owl:versionInfo": "0.1.0",
       "skos:definition": [
         {
-          "@value": "The roles that a party or a staff member holds in one case of the FPSOT case specification (CAS-051).",
-          "@language": "en"
+          "@language": "en",
+          "@value": "The roles that a party or a staff member holds in one case of the FPSOT case specification (CAS-051)."
         },
         {
-          "@value": "Rôles qu’une partie ou un membre du personnel tient dans une affaire de la spécification FPSOT sur le traitement des affaires (CAS-051).",
-          "@language": "fr"
+          "@language": "fr",
+          "@value": "Rôles qu’une partie ou un membre du personnel tient dans une affaire de la spécification FPSOT sur le traitement des affaires (CAS-051)."
         }
       ],
       "skos:hasTopConcept": [
         {
+          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/adviser"
+        },
+        {
           "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/applicant"
-        },
-        {
-          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/respondent"
-        },
-        {
-          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/interested-party"
-        },
-        {
-          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/third-party"
-        },
-        {
-          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/intervener"
-        },
-        {
-          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/representative"
-        },
-        {
-          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/designated-representative"
-        },
-        {
-          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/handler"
-        },
-        {
-          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/recommending-officer"
         },
         {
           "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/decision-maker"
         },
         {
-          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/reviewer"
-        },
-        {
-          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/adviser"
-        },
-        {
-          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/member"
-        },
-        {
-          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/interpreter"
-        },
-        {
-          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/witness"
+          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/designated-representative"
         },
         {
           "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/expert"
         },
         {
+          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/handler"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/interested-party"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/interpreter"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/intervener"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/member"
+        },
+        {
           "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/observer"
-        }
-      ]
-    },
-    {
-      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/applicant",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:topConceptOf": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:notation": "applicant",
-      "skos:prefLabel": [
-        {
-          "@value": "Applicant",
-          "@language": "en"
         },
         {
-          "@value": "Personne demanderesse",
-          "@language": "fr"
+          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/recommending-officer"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/representative"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/respondent"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/reviewer"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/third-party"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/witness"
         }
       ],
-      "skos:definition": [
-        {
-          "@value": "The party who asked for the matter that the case handles.",
-          "@language": "en"
-        },
-        {
-          "@value": "Partie qui a demandé ce que traite l’affaire.",
-          "@language": "fr"
-        }
-      ]
-    },
-    {
-      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/respondent",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:topConceptOf": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:notation": "respondent",
       "skos:prefLabel": [
         {
-          "@value": "Respondent",
-          "@language": "en"
+          "@language": "en",
+          "@value": "Participant roles of a case"
         },
         {
-          "@value": "Partie intimée",
-          "@language": "fr"
+          "@language": "fr",
+          "@value": "Rôles des participants à une affaire"
         }
       ],
-      "skos:definition": [
+      "skos:scopeNote": [
         {
-          "@value": "The party who answers a matter that the body or another party raises against it.",
-          "@language": "en"
+          "@language": "en",
+          "@value": "Open list: a minor release can add concepts."
         },
         {
-          "@value": "Partie qui répond à ce que l’organisme ou une autre partie soulève contre elle.",
-          "@language": "fr"
-        }
-      ]
-    },
-    {
-      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/interested-party",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:topConceptOf": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:notation": "interested-party",
-      "skos:prefLabel": [
-        {
-          "@value": "Interested party",
-          "@language": "en"
-        },
-        {
-          "@value": "Partie intéressée",
-          "@language": "fr"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@value": "A party whose own interest the outcome affects, without being the applicant or the respondent.",
-          "@language": "en"
-        },
-        {
-          "@value": "Partie dont l’issue touche l’intérêt propre, sans être la personne demanderesse ni la partie intimée.",
-          "@language": "fr"
-        }
-      ]
-    },
-    {
-      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/third-party",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:topConceptOf": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:notation": "third-party",
-      "skos:prefLabel": [
-        {
-          "@value": "Third party",
-          "@language": "en"
-        },
-        {
-          "@value": "Tiers",
-          "@language": "fr"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@value": "A person or a body whose information or rights the case touches, and who is not a party to it.",
-          "@language": "en"
-        },
-        {
-          "@value": "Personne ou organisme dont l’affaire touche les renseignements ou les droits, et qui n’y est pas partie.",
-          "@language": "fr"
-        }
-      ]
-    },
-    {
-      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/intervener",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:topConceptOf": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:notation": "intervener",
-      "skos:prefLabel": [
-        {
-          "@value": "Intervener",
-          "@language": "en"
-        },
-        {
-          "@value": "Intervenant",
-          "@language": "fr"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@value": "A person or a body that the body lets take part in the case to give its view.",
-          "@language": "en"
-        },
-        {
-          "@value": "Personne ou organisme que l’organisme autorise à prendre part à l’affaire pour donner son point de vue.",
-          "@language": "fr"
-        }
-      ]
-    },
-    {
-      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/representative",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:topConceptOf": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:notation": "representative",
-      "skos:prefLabel": [
-        {
-          "@value": "Representative",
-          "@language": "en"
-        },
-        {
-          "@value": "Représentant",
-          "@language": "fr"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@value": "A person who acts for a party under a representation, a mandate or a statutory basis.",
-          "@language": "en"
-        },
-        {
-          "@value": "Personne qui agit pour une partie en vertu d’une représentation, d’un mandat ou d’un fondement légal.",
-          "@language": "fr"
-        }
-      ]
-    },
-    {
-      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/designated-representative",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:topConceptOf": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:notation": "designated-representative",
-      "skos:prefLabel": [
-        {
-          "@value": "Designated representative",
-          "@language": "en"
-        },
-        {
-          "@value": "Représentant désigné",
-          "@language": "fr"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@value": "A person whom the body designates to act for a party who cannot take part alone, such as a minor.",
-          "@language": "en"
-        },
-        {
-          "@value": "Personne que l’organisme désigne pour agir pour une partie qui ne peut participer seule, comme une personne mineure.",
-          "@language": "fr"
-        }
-      ]
-    },
-    {
-      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/handler",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:topConceptOf": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:notation": "handler",
-      "skos:prefLabel": [
-        {
-          "@value": "Handler",
-          "@language": "en"
-        },
-        {
-          "@value": "Agent de traitement",
-          "@language": "fr"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@value": "A staff member who handles the substance of the case.",
-          "@language": "en"
-        },
-        {
-          "@value": "Membre du personnel qui traite le fond de l’affaire.",
-          "@language": "fr"
-        }
-      ]
-    },
-    {
-      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/recommending-officer",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:topConceptOf": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:notation": "recommending-officer",
-      "skos:prefLabel": [
-        {
-          "@value": "Recommending officer",
-          "@language": "en"
-        },
-        {
-          "@value": "Agent de recommandation",
-          "@language": "fr"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@value": "A staff member who drafts or recommends the decision without making it.",
-          "@language": "en"
-        },
-        {
-          "@value": "Membre du personnel qui prépare ou recommande la décision sans la prendre.",
-          "@language": "fr"
-        }
-      ]
-    },
-    {
-      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/decision-maker",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:topConceptOf": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:notation": "decision-maker",
-      "skos:prefLabel": [
-        {
-          "@value": "Decision-maker",
-          "@language": "en"
-        },
-        {
-          "@value": "Décideur",
-          "@language": "fr"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@value": "The staff member or the office holder who makes the decision that ends the matter.",
-          "@language": "en"
-        },
-        {
-          "@value": "Membre du personnel ou titulaire de charge qui prend la décision qui règle l’affaire.",
-          "@language": "fr"
-        }
-      ]
-    },
-    {
-      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/reviewer",
-      "@type": "skos:Concept",
-      "skos:inScheme": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:topConceptOf": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:notation": "reviewer",
-      "skos:prefLabel": [
-        {
-          "@value": "Reviewer",
-          "@language": "en"
-        },
-        {
-          "@value": "Réviseur",
-          "@language": "fr"
-        }
-      ],
-      "skos:definition": [
-        {
-          "@value": "A staff member who reviews a decision or a recommendation.",
-          "@language": "en"
-        },
-        {
-          "@value": "Membre du personnel qui révise une décision ou une recommandation.",
-          "@language": "fr"
+          "@language": "fr",
+          "@value": "Liste ouverte : une version mineure peut ajouter des concepts."
         }
       ]
     },
     {
       "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/adviser",
       "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A staff member or an expert of the body who gives an opinion to the handling."
+        },
+        {
+          "@language": "fr",
+          "@value": "Membre du personnel ou expert de l’organisme qui donne un avis au traitement."
+        }
+      ],
       "skos:inScheme": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:topConceptOf": {
         "@id": "https://fpsot.org/vocabularies/case-participant-roles"
       },
       "skos:notation": "adviser",
       "skos:prefLabel": [
         {
-          "@value": "Adviser",
-          "@language": "en"
+          "@language": "en",
+          "@value": "Adviser"
         },
         {
-          "@value": "Conseiller",
-          "@language": "fr"
+          "@language": "fr",
+          "@value": "Conseiller"
         }
       ],
-      "skos:definition": [
-        {
-          "@value": "A staff member or an expert of the body who gives an opinion to the handling.",
-          "@language": "en"
-        },
-        {
-          "@value": "Membre du personnel ou expert de l’organisme qui donne un avis au traitement.",
-          "@language": "fr"
-        }
-      ]
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      }
     },
     {
-      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/member",
+      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/applicant",
       "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The party who asked for the matter that the case handles."
+        },
+        {
+          "@language": "fr",
+          "@value": "Partie qui a demandé ce que traite l’affaire."
+        }
+      ],
       "skos:inScheme": {
         "@id": "https://fpsot.org/vocabularies/case-participant-roles"
       },
-      "skos:topConceptOf": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:notation": "member",
+      "skos:notation": "applicant",
       "skos:prefLabel": [
         {
-          "@value": "Member",
-          "@language": "en"
+          "@language": "en",
+          "@value": "Applicant"
         },
         {
-          "@value": "Membre",
-          "@language": "fr"
+          "@language": "fr",
+          "@value": "Personne demanderesse"
         }
       ],
-      "skos:definition": [
-        {
-          "@value": "A member of a tribunal or a panel who hears and decides the case.",
-          "@language": "en"
-        },
-        {
-          "@value": "Membre d’un tribunal ou d’une formation qui entend et tranche l’affaire.",
-          "@language": "fr"
-        }
-      ]
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      }
     },
     {
-      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/interpreter",
+      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/decision-maker",
       "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The staff member or the office holder who makes the decision that ends the matter."
+        },
+        {
+          "@language": "fr",
+          "@value": "Membre du personnel ou titulaire de charge qui prend la décision qui règle l’affaire."
+        }
+      ],
       "skos:inScheme": {
         "@id": "https://fpsot.org/vocabularies/case-participant-roles"
       },
-      "skos:topConceptOf": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:notation": "interpreter",
+      "skos:notation": "decision-maker",
       "skos:prefLabel": [
         {
-          "@value": "Interpreter",
-          "@language": "en"
+          "@language": "en",
+          "@value": "Decision-maker"
         },
         {
-          "@value": "Interprète",
-          "@language": "fr"
+          "@language": "fr",
+          "@value": "Décideur"
         }
       ],
-      "skos:definition": [
-        {
-          "@value": "A person who interprets for a participant during the case.",
-          "@language": "en"
-        },
-        {
-          "@value": "Personne qui interprète pour un participant pendant l’affaire.",
-          "@language": "fr"
-        }
-      ]
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      }
     },
     {
-      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/witness",
+      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/designated-representative",
       "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A person whom the body designates to act for a party who cannot take part alone, such as a minor."
+        },
+        {
+          "@language": "fr",
+          "@value": "Personne que l’organisme désigne pour agir pour une partie qui ne peut participer seule, comme une personne mineure."
+        }
+      ],
       "skos:inScheme": {
         "@id": "https://fpsot.org/vocabularies/case-participant-roles"
       },
-      "skos:topConceptOf": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:notation": "witness",
+      "skos:notation": "designated-representative",
       "skos:prefLabel": [
         {
-          "@value": "Witness",
-          "@language": "en"
+          "@language": "en",
+          "@value": "Designated representative"
         },
         {
-          "@value": "Témoin",
-          "@language": "fr"
+          "@language": "fr",
+          "@value": "Représentant désigné"
         }
       ],
-      "skos:definition": [
-        {
-          "@value": "A person who gives evidence of facts in the case.",
-          "@language": "en"
-        },
-        {
-          "@value": "Personne qui témoigne de faits dans l’affaire.",
-          "@language": "fr"
-        }
-      ]
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      }
     },
     {
       "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/expert",
       "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A person who gives an expert opinion in the case."
+        },
+        {
+          "@language": "fr",
+          "@value": "Personne qui donne un avis d’expert dans l’affaire."
+        }
+      ],
       "skos:inScheme": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:topConceptOf": {
         "@id": "https://fpsot.org/vocabularies/case-participant-roles"
       },
       "skos:notation": "expert",
       "skos:prefLabel": [
         {
-          "@value": "Expert",
-          "@language": "en"
+          "@language": "en",
+          "@value": "Expert"
         },
         {
-          "@value": "Expert",
-          "@language": "fr"
+          "@language": "fr",
+          "@value": "Expert"
         }
       ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/handler",
+      "@type": "skos:Concept",
       "skos:definition": [
         {
-          "@value": "A person who gives an expert opinion in the case.",
-          "@language": "en"
+          "@language": "en",
+          "@value": "A staff member who handles the substance of the case."
         },
         {
-          "@value": "Personne qui donne un avis d’expert dans l’affaire.",
-          "@language": "fr"
+          "@language": "fr",
+          "@value": "Membre du personnel qui traite le fond de l’affaire."
         }
-      ]
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      },
+      "skos:notation": "handler",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Handler"
+        },
+        {
+          "@language": "fr",
+          "@value": "Agent de traitement"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/interested-party",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A party whose own interest the outcome affects, without being the applicant or the respondent."
+        },
+        {
+          "@language": "fr",
+          "@value": "Partie dont l’issue touche l’intérêt propre, sans être la personne demanderesse ni la partie intimée."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      },
+      "skos:notation": "interested-party",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Interested party"
+        },
+        {
+          "@language": "fr",
+          "@value": "Partie intéressée"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/interpreter",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A person who interprets for a participant during the case."
+        },
+        {
+          "@language": "fr",
+          "@value": "Personne qui interprète pour un participant pendant l’affaire."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      },
+      "skos:notation": "interpreter",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Interpreter"
+        },
+        {
+          "@language": "fr",
+          "@value": "Interprète"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/intervener",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A person or a body that the body lets take part in the case to give its view."
+        },
+        {
+          "@language": "fr",
+          "@value": "Personne ou organisme que l’organisme autorise à prendre part à l’affaire pour donner son point de vue."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      },
+      "skos:notation": "intervener",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Intervener"
+        },
+        {
+          "@language": "fr",
+          "@value": "Intervenant"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/member",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A member of a tribunal or a panel who hears and decides the case."
+        },
+        {
+          "@language": "fr",
+          "@value": "Membre d’un tribunal ou d’une formation qui entend et tranche l’affaire."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      },
+      "skos:notation": "member",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Member"
+        },
+        {
+          "@language": "fr",
+          "@value": "Membre"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      }
     },
     {
       "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/observer",
       "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A person whom the law or the body lets attend without taking part."
+        },
+        {
+          "@language": "fr",
+          "@value": "Personne que la loi ou l’organisme autorise à assister sans prendre part."
+        }
+      ],
       "skos:inScheme": {
-        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
-      },
-      "skos:topConceptOf": {
         "@id": "https://fpsot.org/vocabularies/case-participant-roles"
       },
       "skos:notation": "observer",
       "skos:prefLabel": [
         {
-          "@value": "Observer",
-          "@language": "en"
+          "@language": "en",
+          "@value": "Observer"
         },
         {
-          "@value": "Observateur",
-          "@language": "fr"
+          "@language": "fr",
+          "@value": "Observateur"
         }
       ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/recommending-officer",
+      "@type": "skos:Concept",
       "skos:definition": [
         {
-          "@value": "A person whom the law or the body lets attend without taking part.",
-          "@language": "en"
+          "@language": "en",
+          "@value": "A staff member who drafts or recommends the decision without making it."
         },
         {
-          "@value": "Personne que la loi ou l’organisme autorise à assister sans prendre part.",
-          "@language": "fr"
+          "@language": "fr",
+          "@value": "Membre du personnel qui prépare ou recommande la décision sans la prendre."
         }
-      ]
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      },
+      "skos:notation": "recommending-officer",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Recommending officer"
+        },
+        {
+          "@language": "fr",
+          "@value": "Agent de recommandation"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/representative",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A person who acts for a party under a representation, a mandate or a statutory basis."
+        },
+        {
+          "@language": "fr",
+          "@value": "Personne qui agit pour une partie en vertu d’une représentation, d’un mandat ou d’un fondement légal."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      },
+      "skos:notation": "representative",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Representative"
+        },
+        {
+          "@language": "fr",
+          "@value": "Représentant"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/respondent",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The party who answers a matter that the body or another party raises against it."
+        },
+        {
+          "@language": "fr",
+          "@value": "Partie qui répond à ce que l’organisme ou une autre partie soulève contre elle."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      },
+      "skos:notation": "respondent",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Respondent"
+        },
+        {
+          "@language": "fr",
+          "@value": "Partie intimée"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/reviewer",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A staff member who reviews a decision or a recommendation."
+        },
+        {
+          "@language": "fr",
+          "@value": "Membre du personnel qui révise une décision ou une recommandation."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      },
+      "skos:notation": "reviewer",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Reviewer"
+        },
+        {
+          "@language": "fr",
+          "@value": "Réviseur"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/third-party",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A person or a body whose information or rights the case touches, and who is not a party to it."
+        },
+        {
+          "@language": "fr",
+          "@value": "Personne ou organisme dont l’affaire touche les renseignements ou les droits, et qui n’y est pas partie."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      },
+      "skos:notation": "third-party",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Third party"
+        },
+        {
+          "@language": "fr",
+          "@value": "Tiers"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-participant-roles/concepts/witness",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A person who gives evidence of facts in the case."
+        },
+        {
+          "@language": "fr",
+          "@value": "Personne qui témoigne de faits dans l’affaire."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      },
+      "skos:notation": "witness",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Witness"
+        },
+        {
+          "@language": "fr",
+          "@value": "Témoin"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-participant-roles"
+      }
     }
   ]
 }

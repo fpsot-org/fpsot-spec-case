@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme case-hearing-formats of the FPSOT case specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; case-hearing-formats.jsonld and case-hearing-formats.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/case-hearing-formats/concepts/hybrid> a skos:Concept ;
+    skos:definition "Some participants meet in one place and others join remotely."@en,
+        "Certains participants se réunissent en un lieu et d’autres se joignent à distance."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-hearing-formats> ;
+    skos:notation "hybrid" ;
+    skos:prefLabel "Hybrid"@en,
+        "Hybride"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-hearing-formats> .
+
+<https://fpsot.org/vocabularies/case-hearing-formats/concepts/in-person> a skos:Concept ;
+    skos:definition "The participants meet in one place."@en,
+        "Les participants se réunissent en un même lieu."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-hearing-formats> ;
+    skos:notation "in-person" ;
+    skos:prefLabel "In person"@en,
+        "En personne"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-hearing-formats> .
+
+<https://fpsot.org/vocabularies/case-hearing-formats/concepts/telephone> a skos:Concept ;
+    skos:definition "The participants meet by telephone."@en,
+        "Les participants se réunissent par téléphone."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-hearing-formats> ;
+    skos:notation "telephone" ;
+    skos:prefLabel "Telephone"@en,
+        "Par téléphone"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-hearing-formats> .
+
+<https://fpsot.org/vocabularies/case-hearing-formats/concepts/video> a skos:Concept ;
+    skos:definition "The participants meet by videoconference."@en,
+        "Les participants se réunissent par vidéoconférence."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-hearing-formats> ;
+    skos:notation "video" ;
+    skos:prefLabel "Video"@en,
+        "Par vidéoconférence"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-hearing-formats> .
+
+<https://fpsot.org/vocabularies/case-hearing-formats/concepts/written> a skos:Concept ;
+    skos:definition "The participants make their case in writing, without a meeting."@en,
+        "Les participants font valoir leurs arguments par écrit, sans réunion."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-hearing-formats> ;
+    skos:notation "written" ;
+    skos:prefLabel "Written"@en,
+        "Par écrit"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-hearing-formats> .
+
+<https://fpsot.org/vocabularies/case-hearing-formats> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-08"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "How a hearing or a session takes place (CAS-092)."@en,
+        "Comment se tient une audience ou une séance (CAS-092)."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/case-hearing-formats/concepts/hybrid>,
+        <https://fpsot.org/vocabularies/case-hearing-formats/concepts/in-person>,
+        <https://fpsot.org/vocabularies/case-hearing-formats/concepts/telephone>,
+        <https://fpsot.org/vocabularies/case-hearing-formats/concepts/video>,
+        <https://fpsot.org/vocabularies/case-hearing-formats/concepts/written> ;
+    skos:prefLabel "Hearing formats"@en,
+        "Modes d’audience"@fr ;
+    skos:scopeNote "Open list: a minor release can add concepts."@en,
+        "Liste ouverte : une version mineure peut ajouter des concepts."@fr .
+

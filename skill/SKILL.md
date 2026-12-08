@@ -26,12 +26,12 @@ Other specs own dates and identifiers (DAT), parties and roles (DMO), reference 
 - Every value cites a source of its profile; profiles have their own SemVer (CAS-011).
 - Take calendars, counting rules, regimes, expiry effects, extension rules, representation rules, designated representatives, hearing policies, confidentiality schemes, order grounds and redaction bases from a profile; point to calendars of the applications profiles by pinned reference, never copy holidays (CAS-012).
 - When a value is missing, such as an incomplete calendar or a period in months, do not compute: refer the deadline to a person, who sets it (CAS-013).
-- `core` defaults: no expiry effect, exhibits visible to the agency, REG-070 classes as the confidentiality scheme, warn on duplicates, working notes are not exhibits; every case type names `core` (CAS-014).
+- `core` defaults: no expiry effect, exhibits in the class `agency` until a recorded change widens it, REG-070 classes as the confidentiality scheme, warn on duplicates, working notes are not exhibits; every case type names `core` (CAS-014).
 
 ## Case types
 
 - A `CaseType` per kind of case of each body: code, SemVer, `draft`/`active`/`retired`, its profiles; only `active` opens a case (CAS-020).
-- It states its regime, sub-states, allowed moves, roles, exhibit kinds, task types, clocks, decision types, confidentiality level and retention as data, plus its hearing policy, redaction bases and order grounds when used (CAS-021).
+- It states its regime, sub-states, allowed moves, roles, exhibit kinds, task types, clocks, decision types with their full-grant outcomes, confidentiality level and retention as data, plus its hearing policy, redaction bases, order grounds and the roles that `restricted` reaches when used; should state the time without acts before a stall (CAS-021).
 - Regime `administrative` or `adjudicative`, with the regime rule of a profile that sets the notice of intent and independent review (CAS-022).
 - A case keeps the version it opened on; a move to another version is a recorded migration (CAS-023).
 - Should declare service standards as start event, stop event, target and share (CAS-024).
@@ -41,16 +41,16 @@ Other specs own dates and identifiers (DAT), parties and roles (DMO), reference 
 - A `Case` holds its id, type and version, reference, handling body, named parties, opening cause, opened instant, state and history (CAS-030).
 - States `open`, `in-progress`, `suspended`, `awaiting-decision`, `decided`, `closed`, with sub-states under them (CAS-031).
 - Move only along the table of CAS-032, each move with instant, acting party and reason code (CAS-032).
-- Only a decision record moves a case to `decided`, never a `referred` result; link records in `decisionLinks`, never hold reasons (CAS-033).
+- Never move a case to `decided` except on a decision record, never on a `referred` result; link records in `decisionLinks`, never hold reasons (CAS-033).
 - Close with a coded reason and a notice exhibit; `decided` follows a decided move; a closed case is read-only; keep each closure (CAS-034).
 - Reopen only from `closed` to `in-progress` with actor and reason, keeping the closure; never edit a decision record (CAS-035).
 - Own reference under APP-045 and APP-046, no prefix; keep the application reference as a link, never replace it (CAS-036).
 - Every case that is not closed has one owner: a person or a queue of a unit; each change is recorded (CAS-037).
-- Flag `stalled` when no task is open and no clock runs or stands suspended; clear it when one starts (CAS-038).
+- Flag `stalled` when nothing moves the case: no open task and no running or suspended clock; no act for the time of the case type; every open task past its due clock; or a suspension past the time to respond of its request or task. Clear it when none holds (CAS-038).
 - Should record milestones as dated facts; must record the first act of staff (CAS-039).
-- One case per submitted file; handoff kind `case`; the application stays the status channel until its decision, fed by case events; in-case requests for information are `InformationRequest` of the file (CAS-040).
+- One case per submitted file; handoff kind `case`; the application stays the status channel until its decision, fed by case events; a clock that the file holds stays on the file, and the case references it by file and code, never copies it; in-case requests for information are `InformationRequest` of the file (CAS-040).
 - A case that no application opened has a `CaseStatusProjection` with a closed label list, `action-needed` when the party owes an act, no queue, sub-state, flag, owner, staff name or outcome (CAS-041).
-- A party can add exhibits and change contact data through any channel; should see its steps, deadlines and disclosed exhibits, and export its data (CAS-042).
+- A party can submit exhibits and change contact data through any channel; record each receipt, while admission may be refused under CAS-078; should see its steps, deadlines and disclosed exhibits, and export its data (CAS-042).
 
 ## Participants
 
@@ -60,18 +60,18 @@ Other specs own dates and identifiers (DAT), parties and roles (DMO), reference 
 - When a rule of the profile requires it, a designated representative holds the role before each hearing session or decision that the rule names (CAS-053).
 - Record each recusal with person, ground, kind, instant and outcome (CAS-054).
 - Deny every act by a person whose recusal took effect; refuse and record the assignment (CAS-055).
-- When the regime asks, block the assignment of anyone who took part in the decision under review, and record the refusal (CAS-056).
+- When the regime asks, block the assignment of anyone who took part in the decision under review: every staff role of the earlier case and each person on the decision record and its review steps, which the link names; deny their acts on the review case through the authorization policy; record each refusal (CAS-056).
 - Record accommodation requests with need category, measure, outcome and affected clocks, never a diagnosis; should respect them in notices and tasks (CAS-057).
 
 ## Clocks and deadlines
 
-- Each clock is the APP-054 clock with scope, debtor, legal source and expiry effect rule, declared in the case type (CAS-060).
+- Each clock follows APP-054, declared in a `CaseClockDefinition` with scope, debtor, legal source, expiry effect rule and, for a deemed effect, the deemed decision type (CAS-060).
 - Compute deadlines from a calendar that a profile of the case type names, under APP-055; never in code; keep earlier deadlines (CAS-061).
-- Each stop is a `Suspension` with reason, cause, cause id and notice; every `suspended` and `resumed` change matches one; only when allowed (CAS-062).
+- Each stop is a `Suspension` with reason, cause, cause id and notice; every `suspended` and `resumed` change matches one; only when allowed; a `request` cause names the APP request of the file or the request task (CAS-062).
 - Each `Extension` has legal source, reason, decider, previous and new date, within the cap, with notice or decision record when the profile asks (CAS-063).
-- No clock runs, starts, stops or expires during a suspension; after a pause, record a new deadline that counts the suspended days (CAS-064).
-- On expiry, record a `ClockExpiry` and emit `clock.expired` with the effect of the profile; never create or link a decision; read recourse deadlines from the notice (CAS-065).
-- When the regime asks, record a `NoticeOfIntent` with grounds, complaints and a response clock, disclose them, and link no adverse decision before that clock ends (CAS-066).
+- No clock runs, starts or expires during a suspension, nor stops except at its end; each ending says resumed, or stopped with its cause, never a fake resume; after a pause, record a new deadline that counts the suspended days (CAS-064).
+- On expiry, record a `ClockExpiry` and emit `clock.expired` with the effect of the profile; never create a decision, nor link one on your own, at expiry or later; the body records a deemed decision under DEC; read recourse deadlines from the notice (CAS-065).
+- Derive adversity from the result kind and the full-grant outcomes of the decision type, never from a flag; when the regime asks, record a `NoticeOfIntent` with grounds, complaints and a response clock, disclose them, and link no adverse decision before that clock ends (CAS-066).
 - A clock may depend on an event of a linked case, naming the link and the event (CAS-067).
 
 ## Exhibits
@@ -79,11 +79,11 @@ Other specs own dates and identifiers (DAT), parties and roles (DMO), reference 
 - An `Exhibit` is a reference: number, kind of the case type, versions with address, SHA-256 digest and media type that never change (CAS-070).
 - Record provenance; machine output names its system and version, and should link its known defects (CAS-071).
 - An application attachment becomes an exhibit by reference to its attachment, version and digest, never a copy (CAS-072).
-- One REG-070 visibility class per exhibit, and a log of each disclosure (CAS-073).
+- One REG-070 visibility class per exhibit, and a log of each disclosure; disclose only to roles that the class reaches, or a rendition with its own class or a decision that allows it (CAS-073).
 - A redaction is a new rendition with its own digest; the original stays; each redaction has place, author, instant and an allowed basis; never send the original to a third party or observer when a redacted rendition exists (CAS-074).
-- An exhibit that a decision relies on reached each affected party first, unless a recorded order withholds it (CAS-075).
+- An exhibit that a decision relies on, read from the input facts of the record, reached each affected party first, unless a recorded order withholds it; after a notice of intent, or when the regime gives the chance to comment, it reached them before a time to respond or a held session (CAS-075).
 - Submissions are exhibits with their receipt instant (CAS-076).
-- Working notes should stay `WorkingNote`, never reach a participant unless promoted (CAS-077).
+- Working notes should stay `WorkingNote`, never reach anyone outside staff unless promoted (CAS-077).
 - An excluded exhibit stays in the record, and no decision relies on it (CAS-078).
 
 ## Tasks
@@ -91,7 +91,7 @@ Other specs own dates and identifiers (DAT), parties and roles (DMO), reference 
 - A `CaseTask` has a type of the case type, an assignee, a state and an outcome code once completed (CAS-080).
 - A task never decides (CAS-081).
 - Staff may add discretionary task types any time, never unlisted types (CAS-082).
-- Consultations should be tasks that record the opinion as an exhibit; should record each request of documents once (CAS-083).
+- Consultations should be tasks that record the opinion as an exhibit; should record each request of documents once; in a case that no application opened, a request for information is a request task with its request and reply as exhibits and a due clock that the participant owes (CAS-083).
 - An engine may drive tasks; records stay complete without it (CAS-084).
 
 ## Hearings
@@ -112,15 +112,15 @@ Other specs own dates and identifiers (DAT), parties and roles (DMO), reference 
 - A review, reconsideration, appeal or revision is a new case linked to the earlier case and the decision under challenge; never reopen the source (CAS-101).
 - A case of another body is named by an external identifier and scheme (CAS-102).
 - A merged case closes as `merged`, links `merged-into` and stays retrievable (CAS-103).
-- Should flag possible duplicates; never merge on your own (CAS-104).
+- Should flag possible duplicates; never merge without a person who decides it (CAS-104).
 - No case stands for an unnamed group; one event, record and notice per case (CAS-105).
-- Should run batch reviews with one review task per case found (CAS-106).
+- Should run batch reviews with one review task per case found; never reopen a decided case: open a new linked review case for it; review an undecided case in itself (CAS-106).
 
 ## Access, confidentiality and retention
 
 - Ask the authorization engine on every request, deny by default, answer 404 for a hidden case (CAS-110).
-- Each staff read of a case or restricted exhibit is an access event with purpose and whether the reader holds a role (CAS-111).
-- Each change, by anyone, is an event with its actor (CAS-112).
+- Each read of a case or restricted exhibit by anyone but a party or its representative is an access event with purpose and whether the reader holds a role (CAS-111).
+- Each change, by anyone, is an event with its actor, by opaque id and role (CAS-112).
 - Each case carries a confidentiality level from the scheme of its profiles (CAS-113).
 - Record retention class, schedule rule, last closure, last document date and disposition; compute no schedule (CAS-114).
 - A `Hold` has kind, source, placer and dates, and blocks disposal of the case and its exhibits (CAS-115).
@@ -129,7 +129,7 @@ Other specs own dates and identifiers (DAT), parties and roles (DMO), reference 
 ## Interfaces, events and conformance
 
 - `POST` with `Idempotency-Key` for each create and move, `If-Match` on changes, no `DELETE` of records (CAS-120).
-- Send the eleven CloudEvents types with subject the case id and ids, codes and instants only (CAS-121).
+- Send the nineteen CloudEvents types with subject the case id, ids, codes and instants only, and the actor by opaque id and role; the business event carries the same actor (CAS-121).
 - Hand off decisions, fees, sessions and orders to their owners; never set their status (CAS-122).
 - Should publish inflow, closures by reason, open cases and their age, time to first action and share within each standard (CAS-123).
 - Suites hold case types, cases, participants, clocks, exhibits, tasks, hearings, links and scenarios in both languages (CAS-124); synthetic data only (CAS-125); adapters map each claimed rule (CAS-126); replacements pass the same suite (CAS-127).

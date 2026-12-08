@@ -1,0 +1,6 @@
+uri,code,labelEn,labelFr,definitionEn,definitionFr,broader,deprecated,replacedBy
+https://fpsot.org/vocabularies/case-expiry-effects/concepts/deemed-acceptance,deemed-acceptance,Deemed acceptance,Acceptation implicite,The law deems the request accepted.,La loi considère la demande comme acceptée.,,false,
+https://fpsot.org/vocabularies/case-expiry-effects/concepts/deemed-rejection,deemed-rejection,Deemed rejection,Rejet implicite,The law deems the request rejected.,La loi considère la demande comme rejetée.,,false,
+https://fpsot.org/vocabularies/case-expiry-effects/concepts/judicial-remedy,judicial-remedy,Judicial remedy,Recours judiciaire,Only a court can order the body to act.,Seul un tribunal judiciaire peut ordonner à l’organisme d’agir.,,false,
+https://fpsot.org/vocabularies/case-expiry-effects/concepts/none,none,None,Aucun,The expiry has no legal effect of its own.,L’expiration n’a pas d’effet juridique propre.,,false,
+https://fpsot.org/vocabularies/case-expiry-effects/concepts/opens-recourse,opens-recourse,Opens recourse,Ouvre un recours,The expiry opens a recourse to another body.,L’expiration ouvre un recours devant un autre organisme.,,false,

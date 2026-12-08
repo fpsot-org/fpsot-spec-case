@@ -45,8 +45,23 @@
           "scope": "case",
           "owedBy": "body",
           "periodDays": 60,
-          "startEvent": "case-opened",
+          "startEvent": "file-submitted",
           "stopEvent": "decision-linked",
+          "calendar": "ca-qc",
+          "expiryEffectRule": "no-deemed-decision",
+          "suspensionAllowed": true,
+          "suspensionEffect": "pause",
+          "extensionAllowed": false,
+          "onApplicationFile": true
+        },
+        {
+          "code": "case-assessment",
+          "kind": "service-standard",
+          "scope": "case",
+          "owedBy": "body",
+          "periodDays": 60,
+          "startEvent": "case-opened",
+          "stopEvent": "assessment-completed",
           "calendar": "ca-qc",
           "expiryEffectRule": "no-deemed-decision",
           "suspensionAllowed": true,
@@ -57,7 +72,10 @@
       "decisionTypes": [
         {
           "code": "permis-exemple",
-          "version": "1.0.0"
+          "version": "1.0.0",
+          "fullGrantOutcomes": [
+            "granted"
+          ]
         }
       ],
       "confidentialityLevel": "parties",
@@ -136,12 +154,12 @@
       "confidentialityLevel": "parties",
       "clocks": [
         {
-          "code": "decision-standard",
+          "code": "case-assessment",
           "scope": "case",
           "owedBy": "body",
           "expiryEffect": "none",
           "history": {
-            "code": "decision-standard",
+            "code": "case-assessment",
             "changes": [
               {
                 "change": "started",
@@ -205,7 +223,8 @@
                 "authorityCheckedAt": "2026-10-15T14:00:00Z"
               },
               "noticeExhibitId": "019d2a02-0700-7000-8000-000000000002",
-              "noticeSentAt": "2026-10-15T14:00:00Z"
+              "noticeSentAt": "2026-10-15T14:00:00Z",
+              "ending": "resumed"
             }
           ]
         }
@@ -216,7 +235,13 @@
         "lastDocumentDate": "2026-10-29"
       },
       "createdAt": "2026-10-05T13:00:00Z",
-      "updatedAt": "2026-10-29T15:00:00Z"
+      "updatedAt": "2026-10-29T15:00:00Z",
+      "fileClocks": [
+        {
+          "fileId": "019d2a02-0400-7000-8000-000000000001",
+          "clockCode": "decision-standard"
+        }
+      ]
     }
   ],
   "participants": [

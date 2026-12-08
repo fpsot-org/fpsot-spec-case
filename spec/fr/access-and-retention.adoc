@@ -21,7 +21,9 @@ Il DOIT répondre `404 Not Found` pour une affaire dont l’appelant ne peut con
 Une réponse `403` confirmerait l’existence d’une affaire, ce qui peut révéler qu’une personne fait affaire avec l’organisme.
 
 [[CAS-111]]
-*CAS-111.* Chaque lecture d’une affaire ou d’une pièce restreinte par le personnel DOIT être un événement d’accès selon OBS-042.
+*CAS-111.* Chaque lecture d’une affaire ou d’une pièce restreinte DOIT être un événement d’accès selon OBS-042.
+Cela vaut pour tout lecteur autre qu’une partie ou son représentant.
+Cela vise le personnel, un fournisseur, un service interne et un compte de service.
 L’événement DOIT garder son code de finalité, selon OBS-095.
 Il DOIT aussi indiquer si le lecteur tient un rôle dans l’affaire à cet instant, selon CAS-050.
 
@@ -31,6 +33,7 @@ Un outil de surveillance des accès en a besoin plus que de tout autre champ.
 [[CAS-112]]
 *CAS-112.* Chaque modification d’une affaire DOIT être un événement avec son auteur.
 Cela vaut pour le personnel, un fournisseur, un service interne et un service automatisé.
+L’événement DOIT nommer l’auteur par un identifiant opaque et un rôle, selon CAS-121.
 Un service NE DOIT PAS modifier une donnée d’une affaire sur place sans laisser de trace.
 
 == Confidentialité

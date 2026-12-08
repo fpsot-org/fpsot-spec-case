@@ -12,6 +12,10 @@
     "taskId": "019d2a07-0800-7000-8000-000000000003",
     "taskType": "review-decision",
     "to": "open",
-    "at": "2026-12-01T14:00:00Z"
+    "at": "2026-12-01T14:00:00Z",
+    "actor": {
+      "actorId": "staff-quality-0019",
+      "role": "staff"
+    }
   }
 }

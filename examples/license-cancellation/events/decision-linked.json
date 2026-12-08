@@ -11,6 +11,10 @@
     "caseId": "019d2a01-0300-7000-8000-000000000001",
     "decisionRecordId": "019d2a01-0dec-7000-8000-000000000001",
     "resultKind": "decided",
-    "linkedAt": "2026-12-04T15:00:00Z"
+    "linkedAt": "2026-12-04T15:00:00Z",
+    "actor": {
+      "actorId": "staff-licensing-0077",
+      "role": "staff"
+    }
   }
 }

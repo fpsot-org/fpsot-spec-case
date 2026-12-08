@@ -64,7 +64,7 @@ L’historique garde qui a changé l’état de l’affaire et pourquoi, y compr
 Dans les appels liés à la Poste anglaise, la cour a constaté qu’un fournisseur pouvait modifier en secret des données.
 
 [[CAS-033]]
-*CAS-033.* Seul un enregistrement de décision selon DEC-040 PEUT faire passer une affaire à `decided`.
+*CAS-033.* Une affaire NE DOIT PAS passer à `decided` autrement que sur un enregistrement de décision selon DEC-040.
 APP-032 fait de même pour un dossier.
 La transition DOIT nommer cet enregistrement, et copier son genre de résultat et son issue, selon DEC-024.
 Un résultat `referred` NE DOIT PAS faire passer une affaire à `decided`, car une personne doit encore trancher, selon DEC-061.
@@ -118,14 +118,25 @@ Le vérificateur général a relevé des charges de travail confiées à des bur
 Un titulaire consigné permet à un organisme de rendre compte de son arriéré par unité.
 
 [[CAS-038]]
-*CAS-038.* Une affaire qui n’est pas fermée DOIT porter le signalement `stalled` quand elle n’a aucune tâche ouverte.
-Cela ne vaut que si aucun décompte de l’affaire n’est en cours ni suspendu.
+*CAS-038.* Une affaire qui n’est pas fermée DOIT porter le signalement `stalled` quand rien ne la fait avancer.
+Rien ne fait avancer une affaire dans chacune de ces situations.
+
+* Elle n’a aucune tâche ouverte, et aucun décompte de l’affaire n’est en cours ni suspendu.
+* Aucun acte sur l’affaire n’a eu lieu pendant plus longtemps que la durée que fixe son type d’affaire.
+* Chacune de ses tâches ouvertes a dépassé l’échéance de son décompte.
+* Un de ses décomptes reste suspendu pour une demande ou une tâche dont le délai de réponse a pris fin.
+
+Un acte est un passage de l’affaire ou d’une tâche, un changement d’un décompte ou une nouvelle pièce.
+
 La pose et la levée du signalement DOIVENT chacune être un événement selon CAS-121.
-Le service DOIT lever le signalement quand une tâche s’ouvre ou qu’un décompte commence.
+Le service DOIT lever le signalement quand aucune de ces situations ne vaut plus.
 Une affaire PEUT aussi porter le signalement `urgent`, avec un motif.
 
 Une affaire en souffrance n’est pas une erreur de données.
 C’est une affaire que rien ne fait avancer, et le signalement la rend visible à son titulaire et à l’organisme.
+Une affaire peut aussi sembler active alors que personne n’y touche.
+Une tâche reste ouverte des mois, ou la partie ne répond jamais à une demande.
+Les trois dernières situations repèrent une telle affaire.
 
 [[CAS-039]]
 *CAS-039.* Une affaire DEVRAIT consigner ses jalons comme des faits datés, à part de ses états.
@@ -143,11 +154,19 @@ L’affaire DOIT nommer le dossier et son numéro de référence.
 Le dossier DOIT consigner l’affaire comme transmission du genre `case`.
 Demandes v0.2.0 ajoute ce genre à APP-101.
 Jusqu’à sa décision, la demande reste le canal d’état de la personne, selon APP-080 à APP-083.
-Les événements de l’affaire DOIVENT alimenter cette projection, comme une date prévue tirée d’un décompte de l’affaire.
+Les événements de l’affaire DOIVENT alimenter cette projection, comme une audience que l’organisme a fixée.
+
+Un décompte que le dossier contient DOIT rester sur le dossier comme donnée de référence, selon APP-054.
+L’affaire DOIT y renvoyer par le dossier et le code du décompte, et NE DOIT PAS en garder de copie.
+Un décompte que seule l’affaire a, comme un délai pour répondre à un préavis, appartient à l’affaire.
+Le type d’affaire marque chaque décompte que le dossier contient.
 
 Une demande de renseignements dans une telle affaire DOIT être un `InformationRequest` de APP-050 à APP-053 sur le dossier.
+Dans une affaire qu’aucune demande n’a ouverte, une demande de renseignements est une tâche selon CAS-083.
 
 La personne voit alors un seul état pour un seul objet, du premier brouillon jusqu’à la décision.
+Deux données pour un seul délai divergeraient.
+La projection tire sa date prévue du dossier, selon APP-083.
 
 [[CAS-041]]
 *CAS-041.* Une affaire qu’aucune demande n’a ouverte DOIT avoir sa propre projection d’état pour ses parties.
@@ -174,8 +193,12 @@ Elle DOIT afficher le numéro de l’affaire et l’organisme qui la traite.
 La décision parvient à la partie dans son avis, selon DEC-057.
 
 [[CAS-042]]
-*CAS-042.* Une partie DOIT pouvoir ajouter une pièce à une affaire ouverte par tout canal de l’affaire.
-Elle DOIT aussi pouvoir changer ainsi ses coordonnées.
+*CAS-042.* Une partie DOIT pouvoir soumettre une pièce à une affaire ouverte par tout canal de l’affaire.
+La partie DOIT aussi pouvoir changer ainsi ses coordonnées.
+Le service DOIT consigner la réception de chaque pièce, avec son instant, selon CAS-076.
+L’admission au dossier est un acte distinct.
+Un organisme qui a clos son dossier pour le délibéré PEUT écarter la pièce selon CAS-078.
+
 Une interface utilisateur DEVRAIT montrer à la partie les étapes de son affaire et ses échéances.
 Elle DEVRAIT aussi lui montrer les pièces qui lui sont communiquées.
 Un service DEVRAIT exporter les données d’une partie sur sa propre affaire, dans un format documenté et structuré.

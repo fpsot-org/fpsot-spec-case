@@ -11,6 +11,10 @@
     "caseId": "019d2a01-0300-7000-8000-000000000001",
     "clockCode": "representations",
     "expiryEffect": "none",
-    "expiredAt": "2026-12-03T05:00:00Z"
+    "expiredAt": "2026-12-03T05:00:00Z",
+    "actor": {
+      "actorId": "svc-case",
+      "role": "service"
+    }
   }
 }

@@ -11,6 +11,10 @@
     "caseId": "019d2a08-0300-7000-8000-000000000002",
     "flag": "stalled",
     "action": "cleared",
-    "at": "2026-11-25T14:05:00Z"
+    "at": "2026-11-25T14:05:00Z",
+    "actor": {
+      "actorId": "agent-renouvellement-0450",
+      "role": "staff"
+    }
   }
 }

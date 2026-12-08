@@ -28,20 +28,32 @@ The `subject` of each event MUST be the id of the case.
 The data MUST hold ids, codes and instants only.
 It MUST NOT hold a party id, a reference number, a name or an address.
 It MUST NOT hold a staff name or the outcome of a decision.
+
+The data of each event MUST name its actor by an opaque id under OBS-092.
+It MUST also give the role of the actor, under APP-071.
 Each event MUST also be a business event under OBS-070, whose main object is the case, under OBS-079.
+The business event MUST carry the same actor in `org.fpsot.actor.id` and `org.fpsot.actor.role`, the attributes of OBS-027.
 
 [cols="2,3",options="header"]
 |===
 |Type |When
-|`org.fpsot.case.case.changed` |A case opens or moves to another state, under CAS-032.
+|`org.fpsot.case.case.changed` |A case opens, moves to another state, or moves to another version of its case type, under CAS-023 and CAS-032.
 |`org.fpsot.case.case.flagged` |A flag is raised or cleared, under CAS-038.
 |`org.fpsot.case.owner.changed` |The owner changes, under CAS-037.
+|`org.fpsot.case.participant.changed` |A participant joins the case, or its role changes or ends, under CAS-050 to CAS-053.
+|`org.fpsot.case.assignment.refused` |The service refuses to give a person a role on the case, under CAS-055 and CAS-056.
+|`org.fpsot.case.recusal.changed` |A recusal is declared, requested or decided, under CAS-054.
+|`org.fpsot.case.accommodation.changed` |An accommodation is requested or decided, under CAS-057.
 |`org.fpsot.case.clock.changed` |A clock starts, stops, is suspended, resumes or gets a new date, under CAS-060 to CAS-064.
 |`org.fpsot.case.clock.expired` |A clock expires, with the effect of its profile, under CAS-065.
+|`org.fpsot.case.notice-of-intent.changed` |A notice of intent is sent, gets a response or is waived, under CAS-066.
 |`org.fpsot.case.exhibit.changed` |An exhibit is added, gets a version or a rendition, or someone discloses, excludes or promotes it.
 |`org.fpsot.case.task.changed` |A task opens or moves, under CAS-080.
 |`org.fpsot.case.hearing.changed` |A hearing or one of its sessions changes status, under CAS-090 and CAS-097.
+|`org.fpsot.case.order.changed` |A confidentiality order is made, changed or ended, under CAS-094.
 |`org.fpsot.case.case-link.created` |A link to another case appears, under CAS-100.
+|`org.fpsot.case.case-link.ended` |A later link ends a link, which stays on record, under CAS-100.
+|`org.fpsot.case.batch-review.opened` |A batch review finds the case and opens its review task, under CAS-106.
 |`org.fpsot.case.decision.linked` |A decision record links to the case, under CAS-033.
 |`org.fpsot.case.hold.changed` |A hold is placed or released, under CAS-115.
 |===
@@ -106,7 +118,7 @@ A body can then change its supplier without a change to its cases.
 
 === Informative
 
-* link:https://www.sst-tss.gc.ca/en/our-work-our-people/service-standards-results[Service standards results], Social Security Tribunal of Canada, read 2026-12-07. link:https://web.archive.org/web/20260713151712/https://www.sst-tss.gc.ca/en/our-work-our-people/service-standards-results[Archived copy]
+* link:https://www.sst-tss.gc.ca/en/our-work-our-people/service-standards-results[Service standards results], Social Security Tribunal of Canada, read 2026-12-07. link:https://web.archive.org/web/20260713151712/https://www.sst-tss.gc.ca/en/our-work-our-people/service-standards-results[Archived copy of 2026-07-13, older than the text read]
 * link:https://civilresolutionbc.ca/blog/crt-key-statistics-october-2025/[CRT key statistics, October 2025], Civil Resolution Tribunal of British Columbia. link:https://web.archive.org/web/20260412054002/https://civilresolutionbc.ca/blog/crt-key-statistics-october-2025/[Archived copy]
 
 == Document history

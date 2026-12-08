@@ -1,6 +1,7 @@
 # Comparison data. The format is defined by fpsot-spec-doc (model/jurisdiction.yaml).
 # The research read the French text of each act at LégisQuébec, current to 2026-10-15. The archived
-# copies are older and serve as copies only. This file is informational and not legal advice.
+# copies of J-3 (2025-11-07) and A-21.1 (2026-04-21) are older than the text read, and no later copy
+# exists, so they are not a proof of that text. This file is informational and not legal advice.
 code: CA-QC
 name: {en: Québec, fr: Québec}
 rows:
@@ -25,7 +26,7 @@ rows:
     source: {title: "Loi sur la justice administrative, RLRQ, c. J-3, articles 10 et 151", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3", archive: "https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3"}
     last_checked: "2026-12-07"
   - id: CAS-115
-    text: {en: "Nobody may dispose of an active or semi-active document of a public body except as its retention schedule provides.", fr: "Nul ne peut aliéner ou éliminer un document actif ou semi-actif d’un organisme public, sauf selon son calendrier de conservation."}
+    text: {en: "Nobody may dispose of an active or semi-active document of a public body except as its retention schedule provides.", fr: "Un organisme public ne se défait de ses documents actifs ou semi-actifs que de la façon que prévoit son calendrier de conservation."}
     status: same
     source: {title: "Loi sur les archives, RLRQ, c. A-21.1, article 13", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-21.1", archive: "https://web.archive.org/web/20260421034248/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-21.1"}
     last_checked: "2026-12-07"

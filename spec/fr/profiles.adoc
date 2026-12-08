@@ -26,7 +26,7 @@ Une source que la recherche a lue DOIT indiquer la date du texte en vigueur.
 |===
 |Profil |S’applique à |Contenu de cette version
 |`core` |Toute affaire |Les valeurs par défaut de CAS-014, et les quatre catégories de visibilité de REG-070 comme schéma de confidentialité.
-|`ca-federal` |Affaires des organismes fédéraux du Canada |Le calendrier national par référence, les régimes que la recherche a lus, aucune décision implicite, la représentation selon la loi sur l’immigration, les politiques d’audience et les catégories de sécurité fédérales.
+|`ca-federal` |Affaires des organismes fédéraux du Canada |Le calendrier national par référence, les régimes que la recherche a lus, le refus implicite d’une demande d’accès et le recours judiciaire dans les autres cas, la représentation selon la loi sur l’immigration, les politiques d’audience et les catégories de sécurité fédérales.
 |`ca-qc` |Affaires des organismes publics du Québec |Le calendrier par référence, les deux régimes de la Loi sur la justice administrative, la révision indépendante, le refus implicite d’une demande d’accès, la représentation et les audiences d’un tribunal.
 |===
 
@@ -84,6 +84,7 @@ Le service NE DOIT PAS présumer une valeur.
 
 Le calendrier fédéral de la spécification sur les demandes ne contient que les jours fériés nationaux.
 Une échéance sur ce calendrier est donc une valeur manquante, et une personne la fixe.
+Cette version ne calcule donc aucune échéance fédérale : une personne fixe chacune.
 L’exemple `examples/license-cancellation/` montre un tel renvoi.
 
 == Valeurs par défaut
@@ -93,7 +94,7 @@ L’exemple `examples/license-cancellation/` montre un tel renvoi.
 Chaque type d’affaire DOIT nommer `core` parmi ses profils.
 
 * L’expiration d’un décompte n’a pas d’effet propre, selon CAS-065.
-* Une pièce n’est visible que par l’organisme, jusqu’à ce que quelqu’un la communique, selon CAS-073.
+* Une pièce est dans la catégorie `agency`, jusqu’à ce qu’un changement consigné élargisse sa catégorie, selon CAS-073.
 * Le schéma de confidentialité est formé des quatre catégories de visibilité de REG-070, selon CAS-113.
 * Un doublon possible soulève un avertissement, et rien ne joint deux affaires de lui-même, selon CAS-104.
 * Une note de travail n’est pas une pièce, selon CAS-077.

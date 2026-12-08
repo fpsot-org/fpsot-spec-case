@@ -40,6 +40,21 @@ A service SHOULD record each request of documents from a party once, with its da
 The Dutch inquiry found that parents had to send the same documents again and again.
 One record per request makes a repeated request visible.
 
+In a case that no application opened, a request for information MUST be a `CaseTask`.
+Its type MUST be one that the case type marks as a request for information.
+The service MUST assign the task to the role of the participant asked.
+The task MUST name as its due clock a clock that this participant owes.
+
+The request MUST be an exhibit, disclosed to that participant when the task opens.
+The reply MUST be an exhibit, which the task names when it completes.
+The task MUST meet the duties of notice and of clocks of APP-050 to APP-053.
+A suspension with the cause `request` MUST name that task, under CAS-062.
+
+The request of APP-050 needs an application file.
+A case opened on the body's own motion or on appeal has none.
+Release v0.2.0 of the applications specification may let that request name a case.
+A later release of this specification would then reuse it.
+
 == Engines
 
 [[CAS-084]]

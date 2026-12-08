@@ -29,7 +29,8 @@
       ],
       "exhibitKinds": [
         "decision-notice",
-        "submission"
+        "submission",
+        "notice"
       ],
       "taskTypes": [
         {
@@ -44,7 +45,10 @@
       "decisionTypes": [
         {
           "code": "example-benefit-eligibility",
-          "version": "2.3.0"
+          "version": "2.3.0",
+          "fullGrantOutcomes": [
+            "granted"
+          ]
         }
       ],
       "confidentialityLevel": "protected-b",
@@ -66,7 +70,7 @@
       "applicationFileId": "019d2a07-0400-7000-8000-000000000001",
       "applicationReference": "4D3C-2B1A-2",
       "openedAt": "2026-03-21T13:00:00Z",
-      "state": "in-progress",
+      "state": "closed",
       "stateHistory": [
         {
           "state": "open",
@@ -118,26 +122,8 @@
           "reason": "decision-notified",
           "closureReason": "decided",
           "noticeExhibitId": "019d2a07-0700-7000-8000-000000000001"
-        },
-        {
-          "state": "in-progress",
-          "at": "2026-12-01T14:00:00Z",
-          "actor": {
-            "actorId": "staff-quality-0019",
-            "role": "staff",
-            "subjectPartyId": "019d2a07-0200-7000-8000-000000000001",
-            "assurance": "verified",
-            "actingPartyId": "019d2a07-0210-7000-8000-000000000001",
-            "authorityCheckedAt": "2026-12-01T14:00:00Z"
-          },
-          "reason": "batch-review"
         }
       ],
-      "owner": {
-        "kind": "queue",
-        "queueCode": "decision-review",
-        "unitPartyId": "019d2a07-0100-7000-8000-000000000002"
-      },
       "ownerHistory": [
         {
           "owner": {
@@ -153,23 +139,6 @@
             "assurance": "verified"
           },
           "reason": "new-case"
-        },
-        {
-          "owner": {
-            "kind": "queue",
-            "queueCode": "decision-review",
-            "unitPartyId": "019d2a07-0100-7000-8000-000000000002"
-          },
-          "at": "2026-12-01T14:00:00Z",
-          "actor": {
-            "actorId": "staff-quality-0019",
-            "role": "staff",
-            "subjectPartyId": "019d2a07-0200-7000-8000-000000000001",
-            "assurance": "verified",
-            "actingPartyId": "019d2a07-0210-7000-8000-000000000001",
-            "authorityCheckedAt": "2026-12-01T14:00:00Z"
-          },
-          "reason": "batch-review"
         }
       ],
       "closures": [
@@ -177,9 +146,7 @@
           "at": "2026-04-02T15:00:00Z",
           "reason": "decided",
           "noticeExhibitId": "019d2a07-0700-7000-8000-000000000001",
-          "decisionRecordId": "019d2a07-0dec-7000-8000-000000000001",
-          "reopenedAt": "2026-12-01T14:00:00Z",
-          "reopenReason": "batch-review"
+          "decisionRecordId": "019d2a07-0dec-7000-8000-000000000001"
         }
       ],
       "firstActionAt": "2026-03-21T13:00:00Z",
@@ -196,17 +163,17 @@
             "assurance": "verified"
           },
           "resultKind": "decided",
-          "outcome": "refused",
-          "adverse": true
+          "outcome": "refused"
         }
       ],
       "retention": {
         "retentionClass": "benefit-case",
         "scheduleRef": "example-disposition-authority-2026-014",
-        "lastDocumentDate": "2026-04-02"
+        "lastDocumentDate": "2026-04-02",
+        "closedAt": "2026-04-02T15:00:00Z"
       },
       "createdAt": "2026-03-21T13:00:00Z",
-      "updatedAt": "2026-12-01T14:00:00Z"
+      "updatedAt": "2026-04-02T15:00:00Z"
     },
     {
       "id": "019d2a07-0300-7000-8000-000000000002",
@@ -221,7 +188,7 @@
       "applicationFileId": "019d2a07-0400-7000-8000-000000000002",
       "applicationReference": "8H7G-6F5E-X",
       "openedAt": "2026-03-22T13:00:00Z",
-      "state": "in-progress",
+      "state": "closed",
       "stateHistory": [
         {
           "state": "open",
@@ -273,26 +240,8 @@
           "reason": "decision-notified",
           "closureReason": "decided",
           "noticeExhibitId": "019d2a07-0700-7000-8000-000000000002"
-        },
-        {
-          "state": "in-progress",
-          "at": "2026-12-01T14:00:00Z",
-          "actor": {
-            "actorId": "staff-quality-0019",
-            "role": "staff",
-            "subjectPartyId": "019d2a07-0200-7000-8000-000000000002",
-            "assurance": "verified",
-            "actingPartyId": "019d2a07-0210-7000-8000-000000000001",
-            "authorityCheckedAt": "2026-12-01T14:00:00Z"
-          },
-          "reason": "batch-review"
         }
       ],
-      "owner": {
-        "kind": "queue",
-        "queueCode": "decision-review",
-        "unitPartyId": "019d2a07-0100-7000-8000-000000000002"
-      },
       "ownerHistory": [
         {
           "owner": {
@@ -308,23 +257,6 @@
             "assurance": "verified"
           },
           "reason": "new-case"
-        },
-        {
-          "owner": {
-            "kind": "queue",
-            "queueCode": "decision-review",
-            "unitPartyId": "019d2a07-0100-7000-8000-000000000002"
-          },
-          "at": "2026-12-01T14:00:00Z",
-          "actor": {
-            "actorId": "staff-quality-0019",
-            "role": "staff",
-            "subjectPartyId": "019d2a07-0200-7000-8000-000000000002",
-            "assurance": "verified",
-            "actingPartyId": "019d2a07-0210-7000-8000-000000000001",
-            "authorityCheckedAt": "2026-12-01T14:00:00Z"
-          },
-          "reason": "batch-review"
         }
       ],
       "closures": [
@@ -332,9 +264,7 @@
           "at": "2026-04-03T15:00:00Z",
           "reason": "decided",
           "noticeExhibitId": "019d2a07-0700-7000-8000-000000000002",
-          "decisionRecordId": "019d2a07-0dec-7000-8000-000000000002",
-          "reopenedAt": "2026-12-01T14:00:00Z",
-          "reopenReason": "batch-review"
+          "decisionRecordId": "019d2a07-0dec-7000-8000-000000000002"
         }
       ],
       "firstActionAt": "2026-03-22T13:00:00Z",
@@ -351,17 +281,17 @@
             "assurance": "verified"
           },
           "resultKind": "decided",
-          "outcome": "refused",
-          "adverse": true
+          "outcome": "refused"
         }
       ],
       "retention": {
         "retentionClass": "benefit-case",
         "scheduleRef": "example-disposition-authority-2026-014",
-        "lastDocumentDate": "2026-04-03"
+        "lastDocumentDate": "2026-04-03",
+        "closedAt": "2026-04-03T15:00:00Z"
       },
       "createdAt": "2026-03-22T13:00:00Z",
-      "updatedAt": "2026-12-01T14:00:00Z"
+      "updatedAt": "2026-04-03T15:00:00Z"
     },
     {
       "id": "019d2a07-0300-7000-8000-000000000003",
@@ -390,7 +320,7 @@
           "reason": "application-handed-off"
         },
         {
-          "state": "awaiting-decision",
+          "state": "in-progress",
           "at": "2026-03-23T13:05:00Z",
           "actor": {
             "actorId": "svc-case",
@@ -398,21 +328,7 @@
             "subjectPartyId": "019d2a07-0200-7000-8000-000000000003",
             "assurance": "verified"
           },
-          "reason": "file-complete"
-        },
-        {
-          "state": "decided",
-          "at": "2026-04-04T14:00:00Z",
-          "actor": {
-            "actorId": "svc-decisions",
-            "role": "service",
-            "subjectPartyId": "019d2a07-0200-7000-8000-000000000003",
-            "assurance": "verified"
-          },
-          "reason": "decision-linked",
-          "decisionRecordId": "019d2a07-0dec-7000-8000-000000000003",
-          "resultKind": "decided",
-          "outcome": "refused"
+          "reason": "screening-started"
         },
         {
           "state": "closed",
@@ -425,8 +341,8 @@
             "actingPartyId": "019d2a07-0210-7000-8000-000000000001",
             "authorityCheckedAt": "2026-12-01T14:00:00Z"
           },
-          "reason": "decision-notified",
-          "closureReason": "decided",
+          "reason": "screened-out",
+          "closureReason": "no-further-action",
           "noticeExhibitId": "019d2a07-0700-7000-8000-000000000003"
         },
         {
@@ -485,37 +401,140 @@
       "closures": [
         {
           "at": "2026-04-04T15:00:00Z",
-          "reason": "decided",
+          "reason": "no-further-action",
           "noticeExhibitId": "019d2a07-0700-7000-8000-000000000003",
-          "decisionRecordId": "019d2a07-0dec-7000-8000-000000000003",
           "reopenedAt": "2026-12-01T14:00:00Z",
           "reopenReason": "batch-review"
         }
       ],
       "firstActionAt": "2026-03-23T13:00:00Z",
       "confidentialityLevel": "protected-b",
-      "decisionLinks": [
-        {
-          "decisionRecordId": "019d2a07-0dec-7000-8000-000000000003",
-          "decisionType": "example-benefit-eligibility",
-          "linkedAt": "2026-04-04T14:00:00Z",
-          "linkedBy": {
-            "actorId": "svc-decisions",
-            "role": "service",
-            "subjectPartyId": "019d2a07-0200-7000-8000-000000000003",
-            "assurance": "verified"
-          },
-          "resultKind": "decided",
-          "outcome": "refused",
-          "adverse": true
-        }
-      ],
       "retention": {
         "retentionClass": "benefit-case",
         "scheduleRef": "example-disposition-authority-2026-014",
         "lastDocumentDate": "2026-04-04"
       },
       "createdAt": "2026-03-23T13:00:00Z",
+      "updatedAt": "2026-12-01T14:00:00Z"
+    },
+    {
+      "id": "019d2a07-0300-7000-8000-000000000004",
+      "reference": "P8RW-4KDA-H",
+      "caseType": "example-benefit-claim",
+      "caseTypeVersion": "1.0.0",
+      "handlingBodyPartyId": "019d2a07-0100-7000-8000-000000000001",
+      "subjectPartyIds": [
+        "019d2a07-0200-7000-8000-000000000001"
+      ],
+      "openingCause": "own-motion",
+      "openedAt": "2026-12-01T14:00:00Z",
+      "state": "open",
+      "stateHistory": [
+        {
+          "state": "open",
+          "at": "2026-12-01T14:00:00Z",
+          "actor": {
+            "actorId": "staff-quality-0019",
+            "role": "staff",
+            "subjectPartyId": "019d2a07-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a07-0210-7000-8000-000000000001",
+            "authorityCheckedAt": "2026-12-01T14:00:00Z"
+          },
+          "reason": "batch-review"
+        }
+      ],
+      "owner": {
+        "kind": "queue",
+        "queueCode": "decision-review",
+        "unitPartyId": "019d2a07-0100-7000-8000-000000000002"
+      },
+      "ownerHistory": [
+        {
+          "owner": {
+            "kind": "queue",
+            "queueCode": "decision-review",
+            "unitPartyId": "019d2a07-0100-7000-8000-000000000002"
+          },
+          "at": "2026-12-01T14:00:00Z",
+          "actor": {
+            "actorId": "staff-quality-0019",
+            "role": "staff",
+            "subjectPartyId": "019d2a07-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a07-0210-7000-8000-000000000001",
+            "authorityCheckedAt": "2026-12-01T14:00:00Z"
+          },
+          "reason": "batch-review"
+        }
+      ],
+      "firstActionAt": "2026-12-01T14:00:00Z",
+      "confidentialityLevel": "protected-b",
+      "retention": {
+        "retentionClass": "benefit-case",
+        "scheduleRef": "example-disposition-authority-2026-014"
+      },
+      "createdAt": "2026-12-01T14:00:00Z",
+      "updatedAt": "2026-12-01T14:00:00Z"
+    },
+    {
+      "id": "019d2a07-0300-7000-8000-000000000005",
+      "reference": "T3MV-9QHX-W",
+      "caseType": "example-benefit-claim",
+      "caseTypeVersion": "1.0.0",
+      "handlingBodyPartyId": "019d2a07-0100-7000-8000-000000000001",
+      "subjectPartyIds": [
+        "019d2a07-0200-7000-8000-000000000002"
+      ],
+      "openingCause": "own-motion",
+      "openedAt": "2026-12-01T14:00:00Z",
+      "state": "open",
+      "stateHistory": [
+        {
+          "state": "open",
+          "at": "2026-12-01T14:00:00Z",
+          "actor": {
+            "actorId": "staff-quality-0019",
+            "role": "staff",
+            "subjectPartyId": "019d2a07-0200-7000-8000-000000000002",
+            "assurance": "verified",
+            "actingPartyId": "019d2a07-0210-7000-8000-000000000001",
+            "authorityCheckedAt": "2026-12-01T14:00:00Z"
+          },
+          "reason": "batch-review"
+        }
+      ],
+      "owner": {
+        "kind": "queue",
+        "queueCode": "decision-review",
+        "unitPartyId": "019d2a07-0100-7000-8000-000000000002"
+      },
+      "ownerHistory": [
+        {
+          "owner": {
+            "kind": "queue",
+            "queueCode": "decision-review",
+            "unitPartyId": "019d2a07-0100-7000-8000-000000000002"
+          },
+          "at": "2026-12-01T14:00:00Z",
+          "actor": {
+            "actorId": "staff-quality-0019",
+            "role": "staff",
+            "subjectPartyId": "019d2a07-0200-7000-8000-000000000002",
+            "assurance": "verified",
+            "actingPartyId": "019d2a07-0210-7000-8000-000000000001",
+            "authorityCheckedAt": "2026-12-01T14:00:00Z"
+          },
+          "reason": "batch-review"
+        }
+      ],
+      "firstActionAt": "2026-12-01T14:00:00Z",
+      "confidentialityLevel": "protected-b",
+      "retention": {
+        "retentionClass": "benefit-case",
+        "scheduleRef": "example-disposition-authority-2026-014"
+      },
+      "createdAt": "2026-12-01T14:00:00Z",
       "updatedAt": "2026-12-01T14:00:00Z"
     }
   ],
@@ -552,6 +571,28 @@
       },
       "createdAt": "2026-03-23T13:00:00Z",
       "updatedAt": "2026-03-23T13:00:00Z"
+    },
+    {
+      "id": "019d2a07-0500-7000-8000-000000000004",
+      "caseId": "019d2a07-0300-7000-8000-000000000004",
+      "role": "applicant",
+      "partyId": "019d2a07-0200-7000-8000-000000000001",
+      "validity": {
+        "start": "2026-12-01T14:00:00Z"
+      },
+      "createdAt": "2026-12-01T14:00:00Z",
+      "updatedAt": "2026-12-01T14:00:00Z"
+    },
+    {
+      "id": "019d2a07-0500-7000-8000-000000000005",
+      "caseId": "019d2a07-0300-7000-8000-000000000005",
+      "role": "applicant",
+      "partyId": "019d2a07-0200-7000-8000-000000000002",
+      "validity": {
+        "start": "2026-12-01T14:00:00Z"
+      },
+      "createdAt": "2026-12-01T14:00:00Z",
+      "updatedAt": "2026-12-01T14:00:00Z"
     }
   ],
   "exhibits": [
@@ -657,7 +698,7 @@
       "id": "019d2a07-0700-7000-8000-000000000003",
       "caseId": "019d2a07-0300-7000-8000-000000000003",
       "number": "E-1",
-      "kind": "decision-notice",
+      "kind": "notice",
       "versions": [
         {
           "version": 1,
@@ -706,7 +747,7 @@
   "tasks": [
     {
       "id": "019d2a07-0800-7000-8000-000000000001",
-      "caseId": "019d2a07-0300-7000-8000-000000000001",
+      "caseId": "019d2a07-0300-7000-8000-000000000004",
       "type": "review-decision",
       "assigneeRole": "reviewer",
       "state": "open",
@@ -739,7 +780,7 @@
     },
     {
       "id": "019d2a07-0800-7000-8000-000000000002",
-      "caseId": "019d2a07-0300-7000-8000-000000000002",
+      "caseId": "019d2a07-0300-7000-8000-000000000005",
       "type": "review-decision",
       "assigneeRole": "reviewer",
       "state": "open",
@@ -823,12 +864,72 @@
         "019d2a07-0300-7000-8000-000000000002",
         "019d2a07-0300-7000-8000-000000000003"
       ],
+      "reviewCaseIds": [
+        "019d2a07-0300-7000-8000-000000000004",
+        "019d2a07-0300-7000-8000-000000000005"
+      ],
       "taskIds": [
         "019d2a07-0800-7000-8000-000000000001",
         "019d2a07-0800-7000-8000-000000000002",
         "019d2a07-0800-7000-8000-000000000003"
       ],
       "createdAt": "2026-12-01T14:00:00Z",
+      "updatedAt": "2026-12-01T14:00:00Z"
+    }
+  ],
+  "caseLinks": [
+    {
+      "id": "019d2a07-0a00-7000-8000-000000000001",
+      "fromCaseId": "019d2a07-0300-7000-8000-000000000004",
+      "toCaseId": "019d2a07-0300-7000-8000-000000000001",
+      "kind": "reconsideration-of",
+      "decisionRecordId": "019d2a07-0dec-7000-8000-000000000001",
+      "reason": "batch-review",
+      "createdAt": "2026-12-01T14:00:00Z",
+      "createdBy": {
+        "actorId": "staff-quality-0019",
+        "role": "staff",
+        "subjectPartyId": "019d2a07-0200-7000-8000-000000000001",
+        "assurance": "verified",
+        "actingPartyId": "019d2a07-0210-7000-8000-000000000001",
+        "authorityCheckedAt": "2026-12-01T14:00:00Z"
+      },
+      "updatedAt": "2026-12-01T14:00:00Z"
+    },
+    {
+      "id": "019d2a07-0a00-7000-8000-000000000002",
+      "fromCaseId": "019d2a07-0300-7000-8000-000000000005",
+      "toCaseId": "019d2a07-0300-7000-8000-000000000002",
+      "kind": "reconsideration-of",
+      "decisionRecordId": "019d2a07-0dec-7000-8000-000000000002",
+      "reason": "batch-review",
+      "createdAt": "2026-12-01T14:00:00Z",
+      "createdBy": {
+        "actorId": "staff-quality-0019",
+        "role": "staff",
+        "subjectPartyId": "019d2a07-0200-7000-8000-000000000002",
+        "assurance": "verified",
+        "actingPartyId": "019d2a07-0210-7000-8000-000000000001",
+        "authorityCheckedAt": "2026-12-01T14:00:00Z"
+      },
+      "updatedAt": "2026-12-01T14:00:00Z"
+    }
+  ],
+  "statusProjections": [
+    {
+      "caseId": "019d2a07-0300-7000-8000-000000000004",
+      "reference": "P8RW-4KDA-H",
+      "label": "received",
+      "since": "2026-12-01T14:00:00Z",
+      "handlingBodyPartyId": "019d2a07-0100-7000-8000-000000000001",
+      "updatedAt": "2026-12-01T14:00:00Z"
+    },
+    {
+      "caseId": "019d2a07-0300-7000-8000-000000000005",
+      "reference": "T3MV-9QHX-W",
+      "label": "received",
+      "since": "2026-12-01T14:00:00Z",
+      "handlingBodyPartyId": "019d2a07-0100-7000-8000-000000000001",
       "updatedAt": "2026-12-01T14:00:00Z"
     }
   ]

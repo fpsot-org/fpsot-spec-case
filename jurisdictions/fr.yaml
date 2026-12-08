@@ -1,8 +1,10 @@
 # Comparison data. The format is defined by fpsot-spec-doc (model/jurisdiction.yaml).
 # Légifrance refuses automated readers. The research read the codes in reproductions of the data of
 # Légifrance, so every article below is to be verified; the archived copies are copies of those
-# reproductions. France has no normative profile in this release. This file is informational and
-# not legal advice.
+# reproductions. The archived copy of the reproduction of the code des relations entre le public et
+# l'administration dates from 2025-12-26, before the version of 2026-05-28 that the research read, so
+# it is not a copy of that version. France has no normative profile in this release. This file is
+# informational and not legal advice.
 code: FR
 name: {en: France, fr: France}
 rows:

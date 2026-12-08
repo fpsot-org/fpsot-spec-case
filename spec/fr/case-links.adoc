@@ -45,7 +45,8 @@ Une affaire qui reprend une partie de l’objet d’une autre DOIT y être liée
 *CAS-104.* Un service DEVRAIT signaler une deuxième affaire ouverte du même type pour la même partie et le même objet.
 La partie vient de DMO-040.
 Le service NE DOIT PAS joindre, fermer ou refuser cette affaire de lui-même.
-Seule une personne PEUT joindre deux affaires, comme APP-095 le fixe pour les dossiers.
+Un service NE DOIT PAS joindre deux affaires sans la décision d’une personne.
+APP-095 fixe la même règle pour les dossiers.
 
 == Groupes et révisions en lot
 
@@ -56,13 +57,20 @@ Une action sur plusieurs affaires DOIT créer un événement, une donnée et un 
 [[CAS-106]]
 *CAS-106.* Un service DEVRAIT trouver chaque affaire que touche une version de règles fautive.
 Il DEVRAIT faire de même pour un type de décision ou un défaut.
-Il DEVRAIT ensuite ouvrir une tâche de révision sur chaque affaire trouvée.
-Un `BatchReview` nomme chaque affaire et chaque tâche.
-Une révision en lot qui vise une affaire fermée DOIT la rouvrir selon CAS-035.
+Il DEVRAIT ensuite ouvrir une tâche de révision pour chaque affaire trouvée.
+Un `BatchReview` nomme chaque affaire trouvée, chaque nouvelle affaire de révision et chaque tâche.
+
+Une révision en lot NE DOIT PAS rouvrir une affaire qu’un enregistrement de décision a tranchée.
+Pour une telle affaire, elle DOIT ouvrir une nouvelle affaire d’un genre de révision selon CAS-101.
+Cette affaire DOIT être liée à l’affaire tranchée et à l’enregistrement de la décision en cause.
+La tâche de révision va alors sur cette nouvelle affaire.
+Pour une affaire qu’aucun enregistrement de décision n’a tranchée, la tâche de révision DOIT aller sur l’affaire elle-même.
+Une affaire fermée de ce genre se rouvre selon CAS-035.
 
 La révision de chaque affaire reste individuelle, de sorte que chaque partie reçoit sa propre donnée et son propre avis.
-Le régime Robodebt en Australie et la Poste en Angleterre ont tous deux exigé une telle correction à grande échelle.
-Le rapport sur Robodebt est _à vérifier_, car la recherche ne l’a pas lu à sa source.
+Une affaire tranchée garde sa décision, sa fermeture et son état.
+La partie voit une nouvelle affaire qui nomme la décision en cause.
+La Poste en Angleterre a exigé une telle correction à grande échelle.
 
 == Références
 

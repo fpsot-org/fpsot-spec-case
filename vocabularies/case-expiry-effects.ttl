@@ -1,0 +1,70 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme case-expiry-effects of the FPSOT case specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; case-expiry-effects.jsonld and case-expiry-effects.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/case-expiry-effects/concepts/deemed-acceptance> a skos:Concept ;
+    skos:definition "The law deems the request accepted."@en,
+        "La loi considère la demande comme acceptée."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-expiry-effects> ;
+    skos:notation "deemed-acceptance" ;
+    skos:prefLabel "Deemed acceptance"@en,
+        "Acceptation implicite"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-expiry-effects> .
+
+<https://fpsot.org/vocabularies/case-expiry-effects/concepts/deemed-rejection> a skos:Concept ;
+    skos:definition "The law deems the request rejected."@en,
+        "La loi considère la demande comme rejetée."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-expiry-effects> ;
+    skos:notation "deemed-rejection" ;
+    skos:prefLabel "Deemed rejection"@en,
+        "Rejet implicite"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-expiry-effects> .
+
+<https://fpsot.org/vocabularies/case-expiry-effects/concepts/judicial-remedy> a skos:Concept ;
+    skos:definition "Only a court can order the body to act."@en,
+        "Seul un tribunal judiciaire peut ordonner à l’organisme d’agir."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-expiry-effects> ;
+    skos:notation "judicial-remedy" ;
+    skos:prefLabel "Judicial remedy"@en,
+        "Recours judiciaire"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-expiry-effects> .
+
+<https://fpsot.org/vocabularies/case-expiry-effects/concepts/none> a skos:Concept ;
+    skos:definition "The expiry has no legal effect of its own."@en,
+        "L’expiration n’a pas d’effet juridique propre."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-expiry-effects> ;
+    skos:notation "none" ;
+    skos:prefLabel "None"@en,
+        "Aucun"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-expiry-effects> .
+
+<https://fpsot.org/vocabularies/case-expiry-effects/concepts/opens-recourse> a skos:Concept ;
+    skos:definition "The expiry opens a recourse to another body."@en,
+        "L’expiration ouvre un recours devant un autre organisme."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-expiry-effects> ;
+    skos:notation "opens-recourse" ;
+    skos:prefLabel "Opens recourse"@en,
+        "Ouvre un recours"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-expiry-effects> .
+
+<https://fpsot.org/vocabularies/case-expiry-effects> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-08"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "What the law of a profile says follows when a clock expires; a case service only states it (CAS-065)."@en,
+        "Ce que la loi d’un profil prévoit à l’expiration d’un décompte; un service de traitement des affaires ne fait que l’indiquer (CAS-065)."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/case-expiry-effects/concepts/deemed-acceptance>,
+        <https://fpsot.org/vocabularies/case-expiry-effects/concepts/deemed-rejection>,
+        <https://fpsot.org/vocabularies/case-expiry-effects/concepts/judicial-remedy>,
+        <https://fpsot.org/vocabularies/case-expiry-effects/concepts/none>,
+        <https://fpsot.org/vocabularies/case-expiry-effects/concepts/opens-recourse> ;
+    skos:prefLabel "Expiry effects of a clock"@en,
+        "Effets de l’expiration d’un décompte"@fr ;
+    skos:scopeNote "Closed list: a minor release cannot add concepts, since the rules of the case specification name each one."@en,
+        "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur le traitement des affaires nomment chacun d’eux."@fr .
+

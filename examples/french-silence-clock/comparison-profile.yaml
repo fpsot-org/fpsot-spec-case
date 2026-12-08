@@ -4,7 +4,8 @@
 # fixture show a clock whose expiry has the effect deemed-acceptance. The articles of the code
 # des relations entre le public et l'administration were read only in a reproduction of the data of
 # Légifrance, so every source is to be verified. The profile names no calendar, so a person sets
-# each deadline (CAS-013). Not legal advice.
+# each deadline (CAS-013). The archived copy of the reproduction dates from 2025-12-26, before the
+# version of 2026-05-28 that the research read, so it is not a copy of that version. Not legal advice.
 code: fr-comparison
 version: 0.1.0
 title: {en: France comparison profile, fr: Profil de comparaison français}

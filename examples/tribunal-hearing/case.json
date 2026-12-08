@@ -20,7 +20,7 @@
         }
       ],
       "regime": "adjudicative",
-      "regimeRule": "lja-adjudicative",
+      "regimeRule": "taq-recourse",
       "roles": [
         "applicant",
         "respondent",
@@ -70,7 +70,10 @@
       "decisionTypes": [
         {
           "code": "recours-exemple",
-          "version": "1.0.0"
+          "version": "1.0.0",
+          "fullGrantOutcomes": [
+            "allowed"
+          ]
         }
       ],
       "hearingPolicy": "taq-hearing",
@@ -285,7 +288,6 @@
           },
           "resultKind": "decided",
           "outcome": "partly-granted",
-          "adverse": true,
           "reliedOnExhibitIds": [
             "019d2a03-0700-7000-8000-000000000003",
             "019d2a03-0700-7000-8000-000000000004"
@@ -596,7 +598,7 @@
         "receivedAt": "2026-10-21T13:00:00Z",
         "suppliedByParticipantId": "019d2a03-0500-7000-8000-000000000002"
       },
-      "visibility": "restricted",
+      "visibility": "parties",
       "createdAt": "2026-10-21T13:00:00Z",
       "updatedAt": "2026-10-21T13:00:00Z",
       "disclosures": [

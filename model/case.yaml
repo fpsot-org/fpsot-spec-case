@@ -5,7 +5,8 @@ title: FPSOT case model
 description: >-
   LinkML model of the FPSOT case specification: the case type that a deploying
   body publishes; the case with its states, its owner, its flags, its
-  milestones, its closures, its clocks and its links to decision records; the
+  milestones, its closures, its clocks, its references to the clocks of its
+  application file and its links to decision records; the
   participant, the recusal and the record of a refused assignment; the notice
   of intent; the exhibit with its versions, its renditions, its provenance,
   its disclosures and its exclusion; the working note; the task; the hearing
@@ -90,6 +91,7 @@ classes:
       A container that carries records of this model in one document, one list per class, such as
       for a fixture or a bulk export. It is not an entity. DMO-014.
     attributes:
+      exportedAt: {range: Instant, description: "The instant at which the records were read; the stalled flag of CAS-038 is judged at that instant. CAS-038."}
       caseTypes: {range: CaseType, multivalued: true, inlined_as_list: true, description: "Case types. CAS-020."}
       cases: {range: Case, multivalued: true, inlined_as_list: true, description: "Cases. CAS-030."}
       participants: {range: CaseParticipant, multivalued: true, inlined_as_list: true, description: "Participants. CAS-050."}
@@ -140,6 +142,8 @@ classes:
       retentionClass: {range: CodeValue, required: true, description: "CAS-021, CAS-114."}
       retentionScheduleRef: {pattern: "\\S", required: true, description: "The rule of the retention schedule of the body. CAS-114, OBS-102."}
       serviceStandards: {range: ServiceStandard, multivalued: true, inlined_as_list: true, description: "CAS-024."}
+      stallAfter: {range: Duration, description: "How long a case may stay with no recorded act before it is flagged stalled. CAS-038, DAT-020."}
+      restrictedRoles: {range: ParticipantRole, multivalued: true, description: "The roles that may receive an exhibit of the class restricted, under REG-070; none when absent. CAS-073."}
 
   SubStateDefinition:
     description: "A sub-state that a case type adds under one core state. CAS-031."
@@ -160,6 +164,7 @@ classes:
       code: {range: CodeValue, required: true, description: "CAS-080."}
       discretionary: {range: boolean, required: true, description: "True when staff may add it at any time. CAS-082."}
       consultation: {range: boolean, description: "True when it asks another unit or an expert for an opinion. CAS-083."}
+      informationRequest: {range: boolean, description: "True when it asks a participant for information in a case that no application opened. CAS-083."}
 
   CaseClockDefinition:
     description: >-
@@ -183,12 +188,15 @@ classes:
       maxExtensionDays: {range: integer, minimum_value: 1, description: "The longest extension, in days, when extension is allowed. CAS-063."}
       extensionRule: {range: CodeValue, description: "The code of the extension rule of a profile, required when extension is allowed. CAS-063."}
       suspensionEffect: {range: SuspensionEffect, description: "pause or restart, required when suspension is allowed. CAS-064."}
+      deemedDecisionType: {range: CodeValue, description: "The decision type of the deemed decision, required when the expiry effect rule gives deemed-acceptance or deemed-rejection. CAS-065."}
+      onApplicationFile: {range: boolean, description: "True when the application file holds this clock as its record under APP-054; a case that a file opened then references it and holds no copy. CAS-040."}
 
   DecisionTypeReference:
     description: "A decision type of the decisions specification, by code and release. CAS-021, DEC-010."
     attributes:
       code: {range: CodeValue, required: true, description: "DEC-010."}
       version: {range: SemanticVersion, required: true, description: "DEC-010."}
+      fullGrantOutcomes: {range: CodeValue, multivalued: true, description: "The outcome codes of the decision type that grant in full what the party asked, as in APP-032. Every other result is adverse. CAS-066."}
 
   ServiceStandard:
     description: "A service standard of a case type: a start event, a stop event and a target. CAS-024, CAS-123."
@@ -227,6 +235,7 @@ classes:
       confidentialityLevel: {range: CodeValue, required: true, description: "CAS-113."}
       clocks: {range: CaseClock, multivalued: true, inlined_as_list: true, description: "CAS-060."}
       decisionLinks: {range: DecisionLink, multivalued: true, inlined_as_list: true, description: "CAS-033."}
+      fileClocks: {range: FileClockReference, multivalued: true, inlined_as_list: true, description: "The clocks of the application file that the case runs on, by reference. CAS-040, APP-054."}
       refusedAssignments: {range: AssignmentRefusal, multivalued: true, inlined_as_list: true, description: "CAS-055, CAS-056."}
       externalIdentifiers: {range: ExternalIdentifier, multivalued: true, inlined_as_list: true, description: "CAS-102, DAT-066."}
       possibleDuplicateOf: {range: Case, description: "Another open case of the same type for the same party and subject, flagged for staff. CAS-104."}
@@ -308,9 +317,14 @@ classes:
       linkedBy: {range: ActingParty, inlined: true, required: true, description: "APP-071."}
       resultKind: {range: ResultKind, required: true, description: "Copied from the record. DEC-024."}
       outcome: {range: CodeValue, description: "Copied from the record. CAS-033."}
-      adverse: {range: boolean, required: true, description: "True unless the record fully grants what the party asked. CAS-066."}
-      reliedOnExhibitIds: {range: Exhibit, multivalued: true, description: "The exhibits that the decision relies on. CAS-075."}
+      reliedOnExhibitIds: {range: Exhibit, multivalued: true, description: "The exhibits that the decision relies on, read from the input facts of the record under DEC-042. CAS-075."}
       recourseDeadline: {range: CalendarDate, description: "Copied from the notice of the record, never computed. CAS-065, DEC-057."}
+
+  FileClockReference:
+    description: "A clock of the application file that opened a case. The file keeps it as the record under APP-054; the case holds no copy. CAS-040."
+    attributes:
+      fileId: {range: ApplicationFile, required: true, description: "APP-030."}
+      clockCode: {range: CodeValue, required: true, description: "A clock of the program under APP-054. CAS-040."}
 
   AssignmentRefusal:
     description: "An assignment that the service refused, with its ground. CAS-055, CAS-056."
@@ -481,6 +495,8 @@ classes:
       actor: {range: ActingParty, inlined: true, required: true, description: "APP-071."}
       noticeExhibitId: {range: Exhibit, required: true, description: "The notice to the participants. CAS-062."}
       noticeSentAt: {range: Instant, required: true, description: "CAS-062."}
+      ending: {range: SuspensionEnding, description: "resumed, or clock-stopped when the clock stops at the end of the suspension; required with endedAt. CAS-064."}
+      endCause: {range: CodeValue, description: "Why the clock stopped, such as case-closed; required for clock-stopped. CAS-064."}
 
   Extension:
     description: "A longer period for a clock, with its legal source, who decided it, the new date and the notice. CAS-063."
@@ -571,6 +587,7 @@ classes:
       mediaType: {range: MediaType, required: true, description: "APP-061."}
       createdAt: {range: Instant, required: true, description: "CAS-074."}
       redactions: {range: Redaction, multivalued: true, inlined_as_list: true, description: "Required for a redacted rendition. CAS-074."}
+      visibility: {range: VisibilityClass, description: "The class of the rendition under REG-070, when a redaction makes it wider than that of the exhibit. CAS-073, CAS-074."}
 
   Redaction:
     description: "One part removed from a rendition, with its basis and its author. CAS-074."
@@ -606,6 +623,7 @@ classes:
       at: {range: Instant, required: true, description: "CAS-073."}
       channel: {range: Channel, required: true, description: "CAS-073."}
       renditionId: {range: Uuid, description: "The rendition disclosed, when it is not the latest version. CAS-073, CAS-074."}
+      allowedByDecisionRecordId: {range: DecisionRecord, description: "The decision on record, such as a decision on an access request, that lets a rendition reach a participant whom its class does not reach. CAS-073."}
       by: {range: ActingParty, inlined: true, required: true, description: "CAS-073."}
 
   ExhibitExclusion:
@@ -642,7 +660,8 @@ classes:
       state: {range: TaskState, required: true, description: "CAS-080."}
       stateHistory: {range: TaskStateChange, multivalued: true, inlined_as_list: true, required: true, description: "CAS-080."}
       outcome: {range: CodeValue, description: "Required when completed. CAS-080."}
-      responseExhibitId: {range: Exhibit, description: "The opinion received, for a consultation. CAS-083."}
+      responseExhibitId: {range: Exhibit, description: "The opinion received, for a consultation, or the reply, for a request for information. CAS-083."}
+      requestExhibitId: {range: Exhibit, description: "The request as sent, required for a request for information. CAS-083."}
       externalRef: {range: ExternalIdentifier, inlined: true, description: "A task of a workflow engine. CAS-084."}
       addedBy: {range: ActingParty, inlined: true, required: true, description: "CAS-082."}
       batchReviewId: {range: BatchReview, description: "CAS-106."}
@@ -754,6 +773,7 @@ classes:
       toExternal: {range: ExternalIdentifier, inlined: true, description: "The other case at another body. CAS-102."}
       kind: {range: CaseLinkKind, required: true, description: "CAS-100."}
       decisionRecordId: {range: DecisionRecord, description: "The decision under challenge, for a review, an appeal or a revision. CAS-101."}
+      challengedDecisionActorIds: {range: OpaqueId, multivalued: true, description: "The account of each person that the decision record under challenge names in its decision activity and its review steps, read from that record under DEC-040 and DEC-062. CAS-056."}
       reason: {range: CodeValue, description: "CAS-100."}
       createdAt: {range: Instant, required: true, description: "DMO-050."}
       createdBy: {range: ActingParty, inlined: true, required: true, description: "CAS-100."}
@@ -761,7 +781,10 @@ classes:
       updatedAt: {range: Instant, required: true, description: "DMO-050."}
 
   BatchReview:
-    description: "A search for every case that a rule version, a decision type or a defect touched, and the review task that it opened on each. CAS-106."
+    description: >-
+      A search for every case that a rule version, a decision type or a defect touched, and the review
+      task that it opened for each: on the case itself while it is not decided, or on a new linked
+      review case. CAS-106.
     attributes:
       id: {identifier: true, range: Uuid, description: "DMO-021."}
       trigger: {range: BatchTrigger, required: true, description: "CAS-106."}
@@ -769,7 +792,8 @@ classes:
       openedAt: {range: Instant, required: true, description: "CAS-106."}
       openedBy: {range: ActingParty, inlined: true, required: true, description: "CAS-106."}
       caseIds: {range: Case, multivalued: true, required: true, description: "Every case found. CAS-106."}
-      taskIds: {range: CaseTask, multivalued: true, required: true, description: "One review task per case. CAS-105, CAS-106."}
+      reviewCaseIds: {range: Case, multivalued: true, description: "The new review cases, one for each case found that a decision record decided. CAS-101, CAS-106."}
+      taskIds: {range: CaseTask, multivalued: true, required: true, description: "One review task per case found. CAS-105, CAS-106."}
       createdAt: {range: Instant, required: true, description: "DMO-050."}
       updatedAt: {range: Instant, required: true, description: "DMO-050."}
 
@@ -844,6 +868,7 @@ classes:
       regime: {range: ProceduralRegime, required: true, description: "CAS-022."}
       noticeOfIntent: {range: boolean, required: true, description: "CAS-066."}
       independentReview: {range: boolean, required: true, description: "CAS-056."}
+      commentOpportunity: {range: boolean, description: "True when the law of the profile lets a decision rely only on evidence that each affected party could answer. CAS-075."}
       sourceIds: {range: CodeValue, multivalued: true, required: true, description: "CAS-011."}
 
   ExpiryEffectRule:
@@ -1038,6 +1063,11 @@ enums:
     permissible_values:
       pause: {}
       restart: {}
+  SuspensionEnding:
+    description: CAS-064.
+    permissible_values:
+      resumed: {}
+      clock-stopped: {}
   MissingValueCode:
     description: CAS-013.
     permissible_values:
@@ -1130,7 +1160,7 @@ enums:
     permissible_values:
       warn: {}
   ParticipantRole:
-    description: "Generated from the concept scheme case-participant-roles, release 0.1.0, in vocabularies/case-participant-roles.jsonld. CAS-051, VOC-060 to VOC-063."
+    description: "Generated from the concept scheme case-participant-roles, release 0.1.0, in vocabularies/case-participant-roles.ttl. CAS-051, VOC-060 to VOC-063."
     enum_uri: case:ParticipantRole
     see_also: ["https://fpsot.org/vocabularies/case-participant-roles"]
     permissible_values:
@@ -1152,7 +1182,7 @@ enums:
       expert: {meaning: "casrole:expert", description: "A person who gives an expert opinion in the case."}
       observer: {meaning: "casrole:observer", description: "A person whom the law or the body lets attend without taking part."}
   ClosureReason:
-    description: "Generated from the concept scheme case-closure-reasons, release 0.1.0, in vocabularies/case-closure-reasons.jsonld. CAS-034, VOC-060 to VOC-063."
+    description: "Generated from the concept scheme case-closure-reasons, release 0.1.0, in vocabularies/case-closure-reasons.ttl. CAS-034, VOC-060 to VOC-063."
     enum_uri: case:ClosureReason
     see_also: ["https://fpsot.org/vocabularies/case-closure-reasons"]
     permissible_values:
@@ -1164,7 +1194,7 @@ enums:
       merged: {meaning: "casclose:merged", description: "Another case took over the matter, under a merged-into link."}
       entered-in-error: {meaning: "casclose:entered-in-error", description: "Staff opened the case by mistake."}
   SuspensionReason:
-    description: "Generated from the concept scheme case-suspension-reasons, release 0.1.0, in vocabularies/case-suspension-reasons.jsonld. CAS-062, VOC-060 to VOC-063."
+    description: "Generated from the concept scheme case-suspension-reasons, release 0.1.0, in vocabularies/case-suspension-reasons.ttl. CAS-062, VOC-060 to VOC-063."
     enum_uri: case:SuspensionReason
     see_also: ["https://fpsot.org/vocabularies/case-suspension-reasons"]
     permissible_values:
@@ -1176,7 +1206,7 @@ enums:
       accommodation: {meaning: "cassusp:accommodation", description: "An accommodation of a participant needs more time."}
       related-case-pending: {meaning: "cassusp:related-case-pending", description: "The clock waits for an event in a linked case."}
   CaseLinkKind:
-    description: "Generated from the concept scheme case-link-kinds, release 0.1.0, in vocabularies/case-link-kinds.jsonld. CAS-100, VOC-060 to VOC-063."
+    description: "Generated from the concept scheme case-link-kinds, release 0.1.0, in vocabularies/case-link-kinds.ttl. CAS-100, VOC-060 to VOC-063."
     enum_uri: case:CaseLinkKind
     see_also: ["https://fpsot.org/vocabularies/case-link-kinds"]
     permissible_values:
@@ -1193,7 +1223,7 @@ enums:
       duplicate-of: {meaning: "caslink:duplicate-of", description: "This case handles the same matter for the same party as the other one."}
       related: {meaning: "caslink:related", description: "The other case bears on this one in another way."}
   ExpiryEffect:
-    description: "Generated from the concept scheme case-expiry-effects, release 0.1.0, in vocabularies/case-expiry-effects.jsonld. CAS-065, VOC-060 to VOC-063."
+    description: "Generated from the concept scheme case-expiry-effects, release 0.1.0, in vocabularies/case-expiry-effects.ttl. CAS-065, VOC-060 to VOC-063."
     enum_uri: case:ExpiryEffect
     see_also: ["https://fpsot.org/vocabularies/case-expiry-effects"]
     permissible_values:
@@ -1203,7 +1233,7 @@ enums:
       opens-recourse: {meaning: "casexp:opens-recourse", description: "The expiry opens a recourse to another body."}
       judicial-remedy: {meaning: "casexp:judicial-remedy", description: "Only a court can order the body to act."}
   HearingFormat:
-    description: "Generated from the concept scheme case-hearing-formats, release 0.1.0, in vocabularies/case-hearing-formats.jsonld. CAS-092, VOC-060 to VOC-063."
+    description: "Generated from the concept scheme case-hearing-formats, release 0.1.0, in vocabularies/case-hearing-formats.ttl. CAS-092, VOC-060 to VOC-063."
     enum_uri: case:HearingFormat
     see_also: ["https://fpsot.org/vocabularies/case-hearing-formats"]
     permissible_values:
@@ -1213,7 +1243,7 @@ enums:
       written: {meaning: "casfmt:written", description: "The participants make their case in writing, without a meeting."}
       hybrid: {meaning: "casfmt:hybrid", description: "Some participants meet in one place and others join remotely."}
   ConfidentialityOrderKind:
-    description: "Generated from the concept scheme case-confidentiality-order-kinds, release 0.1.0, in vocabularies/case-confidentiality-order-kinds.jsonld. CAS-094, VOC-060 to VOC-063."
+    description: "Generated from the concept scheme case-confidentiality-order-kinds, release 0.1.0, in vocabularies/case-confidentiality-order-kinds.ttl. CAS-094, VOC-060 to VOC-063."
     enum_uri: case:ConfidentialityOrderKind
     see_also: ["https://fpsot.org/vocabularies/case-confidentiality-order-kinds"]
     permissible_values:
@@ -1225,7 +1255,7 @@ enums:
       sealed-exhibit: {meaning: "casorder:sealed-exhibit", description: "An exhibit stays sealed."}
       anonymized-publication: {meaning: "casorder:anonymized-publication", description: "A publication leaves out what would identify a person."}
   RedactionBasis:
-    description: "Generated from the concept scheme case-redaction-bases, release 0.1.0, in vocabularies/case-redaction-bases.jsonld. CAS-074, VOC-060 to VOC-063."
+    description: "Generated from the concept scheme case-redaction-bases, release 0.1.0, in vocabularies/case-redaction-bases.ttl. CAS-074, VOC-060 to VOC-063."
     enum_uri: case:RedactionBasis
     see_also: ["https://fpsot.org/vocabularies/case-redaction-bases"]
     permissible_values:

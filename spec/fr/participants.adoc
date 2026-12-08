@@ -88,17 +88,25 @@ Une partie peut aussi demander une récusation avant la décision.
 
 [[CAS-055]]
 *CAS-055.* La politique d’autorisation DOIT refuser tout acte d’une personne récusée sur l’affaire, selon IAM-050.
-Une personne est récusée dès que sa récusation prend effet.
 L’affectation DOIT refuser une telle personne, et consigner le refus avec son motif.
 Une personne dont la récusation a pris effet NE DOIT PAS garder un rôle du personnel dans l’affaire.
 
 [[CAS-056]]
 *CAS-056.* Une affaire qui révise ou réexamine une décision DOIT vérifier l’indépendance quand sa règle de régime l’exige.
 L’affectation DOIT alors refuser chaque personne qui a pris part à la décision en cause.
-Prendre part vise les rôles de décideur, de membre, de réviseur et d’agent de recommandation dans l’affaire antérieure.
+Prendre part vise chaque rôle du personnel dans l’affaire antérieure.
+Ces rôles sont agent de traitement, agent de recommandation, conseiller, réviseur, décideur et membre.
+Cela vise aussi chaque personne que nomme l’enregistrement de la décision en cause, selon DEC-040.
+Cela vise encore chaque réviseur de ses étapes de révision, selon DEC-062.
+
+Le lien vers l’affaire antérieure DOIT nommer ces personnes, telles que cet enregistrement les donne.
 La vérification DOIT bloquer l’affectation, et NE DOIT PAS seulement avertir.
+La politique d’autorisation DOIT aussi refuser tout acte d’une telle personne sur l’affaire de révision, selon IAM-050.
+CAS-055 prévoit la même chose pour une personne récusée.
 L’affaire DOIT consigner chaque affectation refusée, avec l’affaire de la décision en cause.
 
+Un interprète ou un observateur de l’affaire antérieure n’a pas pris part à sa décision.
+Restreindre la liste aux agents dont le rôle est important dans un profil est une question pour les conseillers juridiques.
 DEC-064 laisse la double révision à la spécification sur les décisions.
 Le tribunal québécois révise une décision pour un vice de fond ou de procédure, et pas avec les mêmes membres.
 L’enquête néerlandaise montre ce qui arrive quand une opposition revient à l’auteur de la première évaluation.
@@ -123,8 +131,8 @@ Une mesure consignée, comme le contact par écrit seulement, permet au service 
 * link:https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Unprecedented injustice, report of the parliamentary inquiry into childcare benefits], Chambre des représentants des Pays-Bas, 2020-12-17, page 23. link:https://web.archive.org/web/20261118002331/https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Copie archivée]
 * link:https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-federal-institutions/2009-10/pa_200910_01/[Investigation into unauthorized access to taxpayer information at the Canada Revenue Agency], Commissariat à la protection de la vie privée du Canada, 2009-10. link:https://web.archive.org/web/20211004194057/https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-federal-institutions/2009-10/pa_200910_01/[Copie archivée]
 * link:https://laws-lois.justice.gc.ca/eng/acts/I-2.5/FullText.html[Loi sur l’immigration et la protection des réfugiés, L.C. 2001, ch. 27], articles 91 et 167, à jour au 2026-11-12. link:https://web.archive.org/web/20261201043459/https://laws-lois.justice.gc.ca/eng/acts/i-2.5/FullText.html[Copie archivée]
-* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1[Loi sur le Barreau, RLRQ, c. B-1], articles 128 et 129, à jour au 2026-10-15. link:https://web.archive.org/web/20260524032216/https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1/[Copie archivée]
-* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Loi sur la justice administrative, RLRQ, c. J-3], articles 143, 144 et 154, à jour au 2026-10-15. link:https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Copie archivée]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1[Loi sur le Barreau, RLRQ, c. B-1], articles 128 et 129, à jour au 2026-10-15. link:https://web.archive.org/web/20260524032216/https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1/[Copie archivée du 2026-05-24, antérieure au texte lu]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Loi sur la justice administrative, RLRQ, c. J-3], articles 143, 144 et 154, à jour au 2026-10-15. link:https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Copie archivée du 2025-11-07, antérieure au texte lu]
 * link:https://www.quebec.ca/nouvelles/actualites/details/rapport-annuel-2024-2025-du-protecteur-du-citoyen-communique-n-1-ministeres-et-organismes-porter-une-ecoute-attentive-et-constante-aux-besoins-des-citoyens-est-un-devoir-incontournable-pour-letat-66167[Rapport annuel 2024-2025 du Protecteur du citoyen, communiqué no 1], Gouvernement du Québec, 2025-10-02. link:https://web.archive.org/web/20260506073516/https://www.quebec.ca/nouvelles/actualites/details/rapport-annuel-2024-2025-du-protecteur-du-citoyen-communique-n-1-ministeres-et-organismes-porter-une-ecoute-attentive-et-constante-aux-besoins-des-citoyens-est-un-devoir-incontournable-pour-letat-66167[Copie archivée]
 
 == Historique du document

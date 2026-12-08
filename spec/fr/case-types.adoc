@@ -16,7 +16,7 @@ Il porte le régime, les décomptes et les normes de ses affaires.
 *CAS-020.* Chaque {term-deploying-body} DOIT décrire chaque genre d’affaire qu’il traite dans un `CaseType` de `model/case.yaml`.
 Le type d’affaire DOIT avoir un code, une version selon Semantic Versioning 2.0.0 et un statut.
 Son statut DOIT être `draft`, `active` ou `retired`.
-Seul un type d’affaire `active` PEUT ouvrir une nouvelle affaire.
+Un type d’affaire NE DOIT PAS ouvrir une nouvelle affaire sauf si son statut est `active`.
 Le type d’affaire DOIT nommer les profils dont la loi s’applique, avec leurs versions, selon CAS-010.
 
 Chaque organisme publie ses propres types d’affaire.
@@ -31,11 +31,13 @@ L’un d’eux annule un permis d’embarcation de plaisance.
 * Les rôles de ses participants, tirés du schéma de CAS-051.
 * Les genres de ses pièces, et ses types de tâche avec les tâches discrétionnaires, selon CAS-082.
 * Ses décomptes, selon CAS-060, et si une suspension ou une prolongation peut arrêter ou déplacer chacun.
-* Les types de décision de DEC-010 qui peuvent trancher ses affaires.
+* Les types de décision de DEC-010 qui peuvent trancher ses affaires, chacun avec ses issues d’acceptation totale, selon CAS-066.
+* Les rôles qui peuvent recevoir une pièce de la catégorie `restricted`, selon CAS-073, quand ses pièces emploient cette catégorie.
 * Son niveau de confidentialité par défaut, sa catégorie de conservation et la règle du calendrier de conservation.
 Ces valeurs suivent CAS-113 et CAS-114.
 
 Quand ses affaires peuvent avoir des audiences, le type d’affaire DOIT nommer une politique d’audience de ses profils, selon CAS-092.
+Un type d’affaire DEVRAIT indiquer la durée sans acte au-delà de laquelle une affaire est en souffrance, selon CAS-038.
 Quand il permet des caviardages ou des ordonnances de confidentialité, il DOIT énumérer les motifs qu’il emploie.
 Chacun vient de ses profils.
 
@@ -81,7 +83,7 @@ C’est un arrêt légitime du décompte, et la norme publiée le dit en termes 
 === Références informatives
 
 * link:https://raw.githubusercontent.com/VNG-Realisatie/gemma-zaken/ab62b315fc901a04b5806b47131757de3cf74ea7/docs/standaard/catalogi/ztc/1.4.x/1.4.0/openapi.yaml[Catalogi API 1.4.0, openapi.yaml], VNG Realisatie, révision ab62b31, 2026-11-23.
-* link:https://www.sst-tss.gc.ca/en/our-work-our-people/service-standards-results[Service standards results], Tribunal de la sécurité sociale du Canada, lu le 2026-12-07. link:https://web.archive.org/web/20260713151712/https://www.sst-tss.gc.ca/en/our-work-our-people/service-standards-results[Copie archivée]
+* link:https://www.sst-tss.gc.ca/en/our-work-our-people/service-standards-results[Service standards results], Tribunal de la sécurité sociale du Canada, lu le 2026-12-07. link:https://web.archive.org/web/20260713151712/https://www.sst-tss.gc.ca/en/our-work-our-people/service-standards-results[Copie archivée du 2026-07-13, antérieure au texte lu]
 * link:https://semver.org/spec/v2.0.0.html[Semantic Versioning 2.0.0], Tom Preston-Werner. link:https://web.archive.org/web/20261101110429/https://semver.org/spec/v2.0.0.html[Copie archivée]
 
 == Historique du document

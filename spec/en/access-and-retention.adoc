@@ -18,7 +18,9 @@ It MUST answer `404 Not Found` for a case that the caller may not know of, as AP
 A `403` would confirm that a case exists, which can itself reveal that a person deals with the body.
 
 [[CAS-111]]
-*CAS-111.* Each read of a case or of a restricted exhibit by staff MUST be an access event under OBS-042.
+*CAS-111.* Each read of a case or of a restricted exhibit MUST be an access event under OBS-042.
+That holds for any reader other than a party or its representative.
+It covers staff, a supplier, a back office and a service account.
 The event MUST keep its purpose code, under OBS-095.
 It MUST also say whether the reader holds a role on the case at that instant, under CAS-050.
 
@@ -28,6 +30,7 @@ A monitor of access needs it more than any other field.
 [[CAS-112]]
 *CAS-112.* Each change to a case MUST be an event with its actor.
 That holds for staff, a supplier, a back office and a service alike.
+The event MUST name the actor by an opaque id and a role, under CAS-121.
 A service MUST NOT change a record of a case in place without a trace.
 
 == Confidentiality

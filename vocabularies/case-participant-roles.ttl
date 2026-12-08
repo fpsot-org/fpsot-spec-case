@@ -1,0 +1,190 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme case-participant-roles of the FPSOT case specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; case-participant-roles.jsonld and case-participant-roles.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/case-participant-roles/concepts/adviser> a skos:Concept ;
+    skos:definition "A staff member or an expert of the body who gives an opinion to the handling."@en,
+        "Membre du personnel ou expert de l’organisme qui donne un avis au traitement."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-participant-roles> ;
+    skos:notation "adviser" ;
+    skos:prefLabel "Adviser"@en,
+        "Conseiller"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-participant-roles> .
+
+<https://fpsot.org/vocabularies/case-participant-roles/concepts/applicant> a skos:Concept ;
+    skos:definition "The party who asked for the matter that the case handles."@en,
+        "Partie qui a demandé ce que traite l’affaire."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-participant-roles> ;
+    skos:notation "applicant" ;
+    skos:prefLabel "Applicant"@en,
+        "Personne demanderesse"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-participant-roles> .
+
+<https://fpsot.org/vocabularies/case-participant-roles/concepts/decision-maker> a skos:Concept ;
+    skos:definition "The staff member or the office holder who makes the decision that ends the matter."@en,
+        "Membre du personnel ou titulaire de charge qui prend la décision qui règle l’affaire."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-participant-roles> ;
+    skos:notation "decision-maker" ;
+    skos:prefLabel "Decision-maker"@en,
+        "Décideur"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-participant-roles> .
+
+<https://fpsot.org/vocabularies/case-participant-roles/concepts/designated-representative> a skos:Concept ;
+    skos:definition "A person whom the body designates to act for a party who cannot take part alone, such as a minor."@en,
+        "Personne que l’organisme désigne pour agir pour une partie qui ne peut participer seule, comme une personne mineure."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-participant-roles> ;
+    skos:notation "designated-representative" ;
+    skos:prefLabel "Designated representative"@en,
+        "Représentant désigné"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-participant-roles> .
+
+<https://fpsot.org/vocabularies/case-participant-roles/concepts/expert> a skos:Concept ;
+    skos:definition "A person who gives an expert opinion in the case."@en,
+        "Personne qui donne un avis d’expert dans l’affaire."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-participant-roles> ;
+    skos:notation "expert" ;
+    skos:prefLabel "Expert"@en,
+        "Expert"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-participant-roles> .
+
+<https://fpsot.org/vocabularies/case-participant-roles/concepts/handler> a skos:Concept ;
+    skos:definition "A staff member who handles the substance of the case."@en,
+        "Membre du personnel qui traite le fond de l’affaire."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-participant-roles> ;
+    skos:notation "handler" ;
+    skos:prefLabel "Handler"@en,
+        "Agent de traitement"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-participant-roles> .
+
+<https://fpsot.org/vocabularies/case-participant-roles/concepts/interested-party> a skos:Concept ;
+    skos:definition "A party whose own interest the outcome affects, without being the applicant or the respondent."@en,
+        "Partie dont l’issue touche l’intérêt propre, sans être la personne demanderesse ni la partie intimée."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-participant-roles> ;
+    skos:notation "interested-party" ;
+    skos:prefLabel "Interested party"@en,
+        "Partie intéressée"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-participant-roles> .
+
+<https://fpsot.org/vocabularies/case-participant-roles/concepts/interpreter> a skos:Concept ;
+    skos:definition "A person who interprets for a participant during the case."@en,
+        "Personne qui interprète pour un participant pendant l’affaire."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-participant-roles> ;
+    skos:notation "interpreter" ;
+    skos:prefLabel "Interpreter"@en,
+        "Interprète"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-participant-roles> .
+
+<https://fpsot.org/vocabularies/case-participant-roles/concepts/intervener> a skos:Concept ;
+    skos:definition "A person or a body that the body lets take part in the case to give its view."@en,
+        "Personne ou organisme que l’organisme autorise à prendre part à l’affaire pour donner son point de vue."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-participant-roles> ;
+    skos:notation "intervener" ;
+    skos:prefLabel "Intervener"@en,
+        "Intervenant"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-participant-roles> .
+
+<https://fpsot.org/vocabularies/case-participant-roles/concepts/member> a skos:Concept ;
+    skos:definition "A member of a tribunal or a panel who hears and decides the case."@en,
+        "Membre d’un tribunal ou d’une formation qui entend et tranche l’affaire."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-participant-roles> ;
+    skos:notation "member" ;
+    skos:prefLabel "Member"@en,
+        "Membre"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-participant-roles> .
+
+<https://fpsot.org/vocabularies/case-participant-roles/concepts/observer> a skos:Concept ;
+    skos:definition "A person whom the law or the body lets attend without taking part."@en,
+        "Personne que la loi ou l’organisme autorise à assister sans prendre part."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-participant-roles> ;
+    skos:notation "observer" ;
+    skos:prefLabel "Observer"@en,
+        "Observateur"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-participant-roles> .
+
+<https://fpsot.org/vocabularies/case-participant-roles/concepts/recommending-officer> a skos:Concept ;
+    skos:definition "A staff member who drafts or recommends the decision without making it."@en,
+        "Membre du personnel qui prépare ou recommande la décision sans la prendre."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-participant-roles> ;
+    skos:notation "recommending-officer" ;
+    skos:prefLabel "Recommending officer"@en,
+        "Agent de recommandation"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-participant-roles> .
+
+<https://fpsot.org/vocabularies/case-participant-roles/concepts/representative> a skos:Concept ;
+    skos:definition "A person who acts for a party under a representation, a mandate or a statutory basis."@en,
+        "Personne qui agit pour une partie en vertu d’une représentation, d’un mandat ou d’un fondement légal."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-participant-roles> ;
+    skos:notation "representative" ;
+    skos:prefLabel "Representative"@en,
+        "Représentant"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-participant-roles> .
+
+<https://fpsot.org/vocabularies/case-participant-roles/concepts/respondent> a skos:Concept ;
+    skos:definition "The party who answers a matter that the body or another party raises against it."@en,
+        "Partie qui répond à ce que l’organisme ou une autre partie soulève contre elle."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-participant-roles> ;
+    skos:notation "respondent" ;
+    skos:prefLabel "Respondent"@en,
+        "Partie intimée"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-participant-roles> .
+
+<https://fpsot.org/vocabularies/case-participant-roles/concepts/reviewer> a skos:Concept ;
+    skos:definition "A staff member who reviews a decision or a recommendation."@en,
+        "Membre du personnel qui révise une décision ou une recommandation."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-participant-roles> ;
+    skos:notation "reviewer" ;
+    skos:prefLabel "Reviewer"@en,
+        "Réviseur"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-participant-roles> .
+
+<https://fpsot.org/vocabularies/case-participant-roles/concepts/third-party> a skos:Concept ;
+    skos:definition "A person or a body whose information or rights the case touches, and who is not a party to it."@en,
+        "Personne ou organisme dont l’affaire touche les renseignements ou les droits, et qui n’y est pas partie."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-participant-roles> ;
+    skos:notation "third-party" ;
+    skos:prefLabel "Third party"@en,
+        "Tiers"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-participant-roles> .
+
+<https://fpsot.org/vocabularies/case-participant-roles/concepts/witness> a skos:Concept ;
+    skos:definition "A person who gives evidence of facts in the case."@en,
+        "Personne qui témoigne de faits dans l’affaire."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-participant-roles> ;
+    skos:notation "witness" ;
+    skos:prefLabel "Witness"@en,
+        "Témoin"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-participant-roles> .
+
+<https://fpsot.org/vocabularies/case-participant-roles> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-08"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "The roles that a party or a staff member holds in one case of the FPSOT case specification (CAS-051)."@en,
+        "Rôles qu’une partie ou un membre du personnel tient dans une affaire de la spécification FPSOT sur le traitement des affaires (CAS-051)."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/case-participant-roles/concepts/adviser>,
+        <https://fpsot.org/vocabularies/case-participant-roles/concepts/applicant>,
+        <https://fpsot.org/vocabularies/case-participant-roles/concepts/decision-maker>,
+        <https://fpsot.org/vocabularies/case-participant-roles/concepts/designated-representative>,
+        <https://fpsot.org/vocabularies/case-participant-roles/concepts/expert>,
+        <https://fpsot.org/vocabularies/case-participant-roles/concepts/handler>,
+        <https://fpsot.org/vocabularies/case-participant-roles/concepts/interested-party>,
+        <https://fpsot.org/vocabularies/case-participant-roles/concepts/interpreter>,
+        <https://fpsot.org/vocabularies/case-participant-roles/concepts/intervener>,
+        <https://fpsot.org/vocabularies/case-participant-roles/concepts/member>,
+        <https://fpsot.org/vocabularies/case-participant-roles/concepts/observer>,
+        <https://fpsot.org/vocabularies/case-participant-roles/concepts/recommending-officer>,
+        <https://fpsot.org/vocabularies/case-participant-roles/concepts/representative>,
+        <https://fpsot.org/vocabularies/case-participant-roles/concepts/respondent>,
+        <https://fpsot.org/vocabularies/case-participant-roles/concepts/reviewer>,
+        <https://fpsot.org/vocabularies/case-participant-roles/concepts/third-party>,
+        <https://fpsot.org/vocabularies/case-participant-roles/concepts/witness> ;
+    skos:prefLabel "Participant roles of a case"@en,
+        "Rôles des participants à une affaire"@fr ;
+    skos:scopeNote "Open list: a minor release can add concepts."@en,
+        "Liste ouverte : une version mineure peut ajouter des concepts."@fr .
+

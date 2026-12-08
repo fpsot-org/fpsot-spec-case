@@ -14,7 +14,7 @@ It holds the regime, the clocks and the standards of its cases.
 *CAS-020.* Each {term-deploying-body} MUST describe each kind of case that it handles in a `CaseType` of `model/case.yaml`.
 The case type MUST have a code, a version under Semantic Versioning 2.0.0 and a status.
 Its status MUST be `draft`, `active` or `retired`.
-Only an `active` case type MAY open a new case.
+A case type MUST NOT open a new case unless its status is `active`.
 The case type MUST name the profiles whose law applies, with their releases, under CAS-010.
 
 Each body publishes its own case types.
@@ -29,10 +29,12 @@ One of them cancels a pleasure craft license.
 * The roles of its participants, from the scheme of CAS-051.
 * The kinds of its exhibits, and its task types with the discretionary ones, under CAS-082.
 * Its clocks, under CAS-060, and whether a suspension or an extension may stop or move each one.
-* The decision types of DEC-010 that may decide its cases.
+* The decision types of DEC-010 that may decide its cases, each with its full-grant outcomes, under CAS-066.
+* The roles that may receive an exhibit of the class `restricted`, under CAS-073, when its exhibits use that class.
 * Its default confidentiality level, its retention class and the rule of the retention schedule, under CAS-113 and CAS-114.
 
 When its cases may have hearings, the case type MUST name a hearing policy of its profiles, under CAS-092.
+A case type SHOULD state the longest time without an act before a case counts as stalled, under CAS-038.
 When it allows redactions or confidentiality orders, it MUST list the bases and the grounds that it uses.
 Each comes from its profiles.
 
@@ -78,7 +80,7 @@ That is a lawful stop of the clock, and the published standard says so in plain 
 === Informative
 
 * link:https://raw.githubusercontent.com/VNG-Realisatie/gemma-zaken/ab62b315fc901a04b5806b47131757de3cf74ea7/docs/standaard/catalogi/ztc/1.4.x/1.4.0/openapi.yaml[Catalogi API 1.4.0, openapi.yaml], VNG Realisatie, commit ab62b31, 2026-11-23.
-* link:https://www.sst-tss.gc.ca/en/our-work-our-people/service-standards-results[Service standards results], Social Security Tribunal of Canada, read 2026-12-07. link:https://web.archive.org/web/20260713151712/https://www.sst-tss.gc.ca/en/our-work-our-people/service-standards-results[Archived copy]
+* link:https://www.sst-tss.gc.ca/en/our-work-our-people/service-standards-results[Service standards results], Social Security Tribunal of Canada, read 2026-12-07. link:https://web.archive.org/web/20260713151712/https://www.sst-tss.gc.ca/en/our-work-our-people/service-standards-results[Archived copy of 2026-07-13, older than the text read]
 * link:https://semver.org/spec/v2.0.0.html[Semantic Versioning 2.0.0], Tom Preston-Werner. link:https://web.archive.org/web/20261101110429/https://semver.org/spec/v2.0.0.html[Archived copy]
 
 == Document history

@@ -92,10 +92,18 @@ A person whose recusal took effect MUST NOT keep a staff role on the case.
 [[CAS-056]]
 *CAS-056.* A case that reviews, reconsiders or revises a decision MUST check independence when its regime rule asks for it.
 Assignment MUST then refuse each person who took part in the decision under review.
-Taking part covers the roles of decision-maker, member, reviewer and recommending officer in the earlier case.
+Taking part covers every staff role in the earlier case: handler, recommending officer, adviser, reviewer, decision-maker and member.
+It also covers each person whom the decision record under challenge names, under DEC-040.
+It covers each reviewer of its review steps too, under DEC-062.
+The link to the earlier case MUST name those persons, as that record gives them.
+
 The check MUST block the assignment, and MUST NOT only warn.
+The authorization policy MUST also deny each act of such a person on the review case, under IAM-050.
+CAS-055 sets the same for a recused person.
 The case MUST record each refused assignment, with the case of the decision under review.
 
+An interpreter or an observer of the earlier case did not take part in its decision.
+Whether a profile may narrow the list to the officers whose role is significant is a question for counsel.
 DEC-064 keeps dual review in the decisions specification.
 The Québec tribunal revises a decision for a defect of substance or procedure, and not with the same members.
 The Dutch inquiry shows what follows when an objection goes back to the first assessor.
@@ -120,8 +128,8 @@ A recorded measure such as written contact only lets the service see such a call
 * link:https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Unprecedented injustice, report of the parliamentary inquiry into childcare benefits], House of Representatives of the Netherlands, 2020-12-17, page 23. link:https://web.archive.org/web/20261118002331/https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Archived copy]
 * link:https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-federal-institutions/2009-10/pa_200910_01/[Investigation into unauthorized access to taxpayer information at the Canada Revenue Agency], Office of the Privacy Commissioner of Canada, 2009-10. link:https://web.archive.org/web/20211004194057/https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-federal-institutions/2009-10/pa_200910_01/[Archived copy]
 * link:https://laws-lois.justice.gc.ca/eng/acts/I-2.5/FullText.html[Immigration and Refugee Protection Act, S.C. 2001, c. 27], sections 91 and 167, current to 2026-11-12. link:https://web.archive.org/web/20261201043459/https://laws-lois.justice.gc.ca/eng/acts/i-2.5/FullText.html[Archived copy]
-* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1[Loi sur le Barreau, RLRQ, c. B-1], articles 128 and 129, current to 2026-10-15. link:https://web.archive.org/web/20260524032216/https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1/[Archived copy]
-* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Loi sur la justice administrative, RLRQ, c. J-3], articles 143, 144 and 154, current to 2026-10-15. link:https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Archived copy]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1[Loi sur le Barreau, RLRQ, c. B-1], articles 128 and 129, current to 2026-10-15. link:https://web.archive.org/web/20260524032216/https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1/[Archived copy of 2026-05-24, older than the text read]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Loi sur la justice administrative, RLRQ, c. J-3], articles 143, 144 and 154, current to 2026-10-15. link:https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Archived copy of 2025-11-07, older than the text read]
 * link:https://www.quebec.ca/nouvelles/actualites/details/rapport-annuel-2024-2025-du-protecteur-du-citoyen-communique-n-1-ministeres-et-organismes-porter-une-ecoute-attentive-et-constante-aux-besoins-des-citoyens-est-un-devoir-incontournable-pour-letat-66167[Rapport annuel 2024-2025 du Protecteur du citoyen, communiqué no 1], Gouvernement du Québec, 2025-10-02. link:https://web.archive.org/web/20260506073516/https://www.quebec.ca/nouvelles/actualites/details/rapport-annuel-2024-2025-du-protecteur-du-citoyen-communique-n-1-ministeres-et-organismes-porter-une-ecoute-attentive-et-constante-aux-besoins-des-citoyens-est-un-devoir-incontournable-pour-letat-66167[Archived copy]
 
 == Document history

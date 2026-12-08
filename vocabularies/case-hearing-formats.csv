@@ -1,0 +1,6 @@
+uri,code,labelEn,labelFr,definitionEn,definitionFr,broader,deprecated,replacedBy
+https://fpsot.org/vocabularies/case-hearing-formats/concepts/hybrid,hybrid,Hybrid,Hybride,Some participants meet in one place and others join remotely.,Certains participants se réunissent en un lieu et d’autres se joignent à distance.,,false,
+https://fpsot.org/vocabularies/case-hearing-formats/concepts/in-person,in-person,In person,En personne,The participants meet in one place.,Les participants se réunissent en un même lieu.,,false,
+https://fpsot.org/vocabularies/case-hearing-formats/concepts/telephone,telephone,Telephone,Par téléphone,The participants meet by telephone.,Les participants se réunissent par téléphone.,,false,
+https://fpsot.org/vocabularies/case-hearing-formats/concepts/video,video,Video,Par vidéoconférence,The participants meet by videoconference.,Les participants se réunissent par vidéoconférence.,,false,
+https://fpsot.org/vocabularies/case-hearing-formats/concepts/written,written,Written,Par écrit,"The participants make their case in writing, without a meeting.","Les participants font valoir leurs arguments par écrit, sans réunion.",,false,

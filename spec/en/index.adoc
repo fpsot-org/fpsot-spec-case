@@ -14,7 +14,8 @@ The research compared case handling in Canada, Québec and France.
 Federal fairness comes from the common law.
 Québec writes it in the Loi sur la justice administrative, and France writes it in a code.
 
-France turns the silence of a body into a decision after two months, and Canada never does.
+France turns the silence of a body into a decision after two months.
+No general Canadian statute does so, though some program acts do, such as the federal access acts.
 Yet the auditors, ombudsmen and inquiries of all three describe the same failures.
 A file waits with nobody accountable for it, or a clock stops in silence.
 A party never sees the evidence that decides the matter, or an objection goes back to the first assessor.
@@ -106,7 +107,7 @@ It MUST NOT define its own.
 |Seals, proofs and destruction of sealed records |Signed records: LOG-010, LOG-013, LOG-019, LOG-050 to LOG-052, LOG-080 to LOG-082
 |Authorization, representation and the audit of access |Identity: IAM-050, IAM-051, IAM-057, IAM-061 to IAM-064, IAM-090 to IAM-092
 |Access events, business events, process mining, retention and legal holds |Observability: OBS-042, OBS-070 to OBS-079, OBS-086, OBS-087, OBS-095, OBS-100 to OBS-104
-|Concept schemes and their mappings |Vocabularies: VOC-001 to VOC-005, VOC-030 to VOC-037, VOC-040 to VOC-042, VOC-060 to VOC-063
+|Concept schemes and their mappings |Vocabularies: VOC-001 to VOC-005, VOC-030 to VOC-037, VOC-040 to VOC-042, VOC-050 to VOC-052, VOC-060 to VOC-063
 |Collections, idempotency, concurrency, security and events |RESTful API: API-008, API-009, API-040 to API-049, API-060 to API-063, API-092, API-093, API-100 to API-104
 |Scenarios, conformance suites and synthetic data |Testing: TST-020 to TST-036, TST-043 to TST-045, TST-050
 |===
@@ -168,6 +169,7 @@ It sets the notice and its recourse channels under DEC-057, and the review steps
 It sets the legal hold under OBS-103.
 * The signed records specification sets seals under LOG-010 and destruction under LOG-081.
 * The vocabularies specification sets the concept schemes under VOC-001 to VOC-005 and VOC-030 to VOC-037.
+It sets their files under VOC-050 to VOC-052.
 * The RESTful API specification sets idempotency under API-060 to API-063, and events under API-100 to API-104.
 * The naming specification sets the names of fields, events and codes, under NAM-010, NAM-050 and NAM-060.
 
@@ -188,12 +190,15 @@ Every person, number, body and program in it is fictional, except the texts of l
 
 * `license-cancellation/` holds a pleasure craft license that the body cancels after a notice of intent and 30 days for representations.
 * `application-case/` holds a case that an application opened, and a request for information that suspends its clock.
+The case references the clock of the file.
 * `tribunal-hearing/` holds a hearing with two sessions, interpretation, an order in camera, a sound recording, an adjournment and a recusal.
 * `revision-case/` holds a revision case linked to its source, and the member who decided the source refused at assignment.
 * `french-silence-clock/` holds a clock whose expiry has the effect of a deemed acceptance, under a comparison profile.
 * `redacted-exhibit/` holds a redacted exhibit disclosed to a third party, and a hold that blocks disposal.
-* `batch-review/` holds three cases decided under a faulty rule version, each reopened with its own review task.
-* `stalled-case/` holds a case flagged as stalled, and a change of owner that ends a stall.
+* `batch-review/` holds three cases that a faulty rule version touched, each with its own review task.
+Each decided case gets a new review case.
+* `stalled-case/` holds cases flagged as stalled, and a change of owner that ends a stall.
+One of them waits for an answer to a request for information.
 * `features/` holds the scenarios in English and in French.
 
 The script `examples/test-examples.sh` checks that `examples/check-examples.py` rejects broken copies of these files.

@@ -24,7 +24,7 @@ A source that the research read MUST state the date of the text in force.
 |===
 |Profile |Applies to |Content of this release
 |`core` |Every case |The defaults of CAS-014, and the four visibility classes of REG-070 as the scheme of confidentiality.
-|`ca-federal` |Cases of federal bodies of Canada |The national calendar by reference, the regimes that the research read, no deemed decision, representation under the immigration act, hearing policies and the federal security categories.
+|`ca-federal` |Cases of federal bodies of Canada |The national calendar by reference, the regimes that the research read, the deemed refusal of an access request and the judicial remedy otherwise, representation under the immigration act, hearing policies and the federal security categories.
 |`ca-qc` |Cases of Québec public bodies |The calendar by reference, both regimes of the Loi sur la justice administrative, independent revision, the deemed refusal of an access request, representation and the hearings of a tribunal.
 |===
 
@@ -79,6 +79,7 @@ The service MUST NOT assume a value.
 
 The federal calendar of the applications specification holds the national holidays only.
 A deadline on it is therefore a missing value, and a person sets it.
+This release thus computes no federal deadline: a person sets each one.
 The example `examples/license-cancellation/` shows such a referral.
 
 == Defaults
@@ -88,7 +89,7 @@ The example `examples/license-cancellation/` shows such a referral.
 Each case type MUST name `core` among its profiles.
 
 * The expiry of a clock has no effect of its own, under CAS-065.
-* An exhibit is visible to the agency only, until someone discloses it, under CAS-073.
+* An exhibit is in the class `agency`, until a recorded change widens its class, under CAS-073.
 * The scheme of confidentiality is the four visibility classes of REG-070, under CAS-113.
 * A possible duplicate raises a warning, and nothing merges two cases on its own, under CAS-104.
 * A working note is not an exhibit, under CAS-077.

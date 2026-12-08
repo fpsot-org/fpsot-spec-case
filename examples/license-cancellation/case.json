@@ -71,7 +71,10 @@
       "decisionTypes": [
         {
           "code": "pleasure-craft-license-cancellation",
-          "version": "1.0.0"
+          "version": "1.0.0",
+          "fullGrantOutcomes": [
+            "not-cancelled"
+          ]
         }
       ],
       "hearingPolicy": "written-representations",
@@ -289,7 +292,6 @@
           },
           "resultKind": "decided",
           "outcome": "cancelled",
-          "adverse": true,
           "reliedOnExhibitIds": [
             "019d2a01-0700-7000-8000-000000000001",
             "019d2a01-0700-7000-8000-000000000002",

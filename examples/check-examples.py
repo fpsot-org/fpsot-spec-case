@@ -20,19 +20,28 @@ It runs three kinds of checks, and reports every failure with the rule it breaks
   profile cites its sources and points to its calendars by a pinned reference; case types take
   every legal value from their profiles; cases move only along the moves of CAS-032, reach decided
   only through a decision record, close with a coded reason and a notice, keep each closure when
-  they reopen, have one owner while open, carry a stalled flag when nothing moves them, and keep
-  their retention data as references; clocks start, stop, suspend and resume only with a record,
-  never run during a suspension, take their deadlines from a calendar of a profile or from a
-  person after a referral, take only the extensions that their profile allows, and never decide on
-  expiry; an adverse decision follows a notice of intent when the regime asks for one, and relies
-  only on exhibits that each party saw; exhibits keep their versions and their originals, record
-  their provenance and the system that produced them, and are never working notes; a recused actor
-  never acts again on the case, and a review never goes to a person who took part in the decision
-  under review; hearings take their publicity, formats, recording and statement of orders from a
-  policy of the profile, and record attendance and adjournments; links never reopen the case that
-  they challenge; a batch review opens one task per case; a hold blocks disposal; an access event
-  says whether the reader holds a role on the case; projections map each state to one label;
-  events hold no personal value; the English and French features match.
+  they reopen, have one owner while open, carry a stalled flag when nothing moves them (no task
+  and no clock, no act for the time of the case type, every task overdue, or a suspension past the
+  time to respond of its cause), keep their retention data as references, and reference the clocks
+  of their application file without copying them; clocks start, stop, suspend and resume only with
+  a record, never run during a suspension, end each suspension by a resume or by a stop with its
+  cause, take their deadlines from a calendar of a profile or from a person after a referral, take
+  only the extensions that their profile allows, and never decide on expiry, nor let the service
+  link a deemed decision; adversity follows from the result kind and the full-grant outcomes of
+  the decision type; an adverse decision follows a notice of intent when the regime asks for one,
+  and relies only on exhibits that each party saw, in time to answer them where the regime gives
+  that chance; exhibits keep their versions and their originals, reach only the roles that their
+  class reaches, record their provenance and the system that produced them, and are never working
+  notes; a recused actor never acts again on the case, and a review never goes to, nor lets act, a
+  person who took part in the decision under review; requests for information in a case that no
+  application opened are tasks with their exhibits and a due clock; hearings take their publicity,
+  formats, recording and statement of orders from a policy of the profile, and record attendance
+  and adjournments; links never reopen the case that they challenge; a batch review opens one task
+  per case found, in a new linked review case when a decision record decided it; a hold blocks
+  disposal; an access event says whether the reader holds a role on the case; projections map each
+  state to one label; events name their actor and hold no personal value; each concept scheme has
+  its Turtle and CSV files and says whether a minor release can add concepts; the English and
+  French features match.
 """
 import glob
 import json
@@ -63,8 +72,10 @@ MOVES = {None: {"open"},
          "decided": {"closed"},
          "closed": {"in-progress"}}
 STAFF_ROLES = {"handler", "recommending-officer", "decision-maker", "reviewer", "adviser", "member"}
-DECIDING_ROLES = {"recommending-officer", "decision-maker", "reviewer", "member"}
 AFFECTED_ROLES = {"applicant", "respondent", "interested-party"}
+# Who the classes of REG-070 reach (CAS-073): parties and those who act for them, and staff.
+PARTY_SIDE_ROLES = AFFECTED_ROLES | {"intervener", "representative", "designated-representative"}
+DEEMED_EFFECTS = {"deemed-acceptance", "deemed-rejection"}
 REVIEW_LINKS = {"review-of", "reconsideration-of", "appeal-of", "revision-of", "judicial-review-of"}
 INDEPENDENCE_LINKS = {"review-of", "reconsideration-of", "revision-of"}
 WITHHOLDING_ORDERS = {"non-disclosure", "restricted-record", "sealed-exhibit"}
@@ -95,6 +106,18 @@ def instant(s):
 
 def day(s):
     return date.fromisoformat(s)
+
+
+def add_duration(at, iso):
+    """Adds an ISO 8601 duration of years, months, weeks and days (DAT-020) to an instant."""
+    m = re.fullmatch(r"P(?:(\d+)Y)?(?:(\d+)M)?(?:(\d+)W)?(?:(\d+)D)?", iso or "")
+    if not m or not any(m.groups()):
+        return None
+    y, mo, w, d = (int(g or 0) for g in m.groups())
+    months = at.month - 1 + mo + 12 * y
+    year, month = at.year + months // 12, months % 12 + 1
+    last = [31, 29 if year % 4 == 0 and (year % 100 or year % 400 == 0) else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1]
+    return at.replace(year=year, month=month, day=min(at.day, last)) + timedelta(days=d + 7 * w)
 
 
 def reference_ok(ref):
@@ -325,11 +348,19 @@ def check_profiles(model, root):
 def check_vocabularies(model, root):
     for path in sorted(glob.glob(os.path.join(root, "vocabularies", "*.jsonld"))):
         where = os.path.relpath(path, root)
+        # Each release is Turtle, its source, and JSON-LD and CSV generated from it (VOC-050 to VOC-052).
+        for ext in (".ttl", ".csv"):
+            if not os.path.exists(path[:-len(".jsonld")] + ext):
+                fail(where, f"has no {ext} file of the same release", "VOC-050, VOC-052")
         graph = load(path).get("@graph") or []
         scheme = [g for g in graph if g.get("@type") == "skos:ConceptScheme"]
         if len(scheme) != 1:
             fail(where, "holds one concept scheme", "VOC-001")
             continue
+        notes = scheme[0].get("skos:scopeNote") or []
+        notes = notes if isinstance(notes, list) else [notes]
+        if sorted(n.get("@language") for n in notes if "minor" in n.get("@value", "") or "mineure" in n.get("@value", "")) != ["en", "fr"]:
+            fail(where, "does not say whether a minor release can add concepts", "VOC-037")
         sid = scheme[0]["@id"]
         codes = []
         for g in graph:
@@ -426,8 +457,11 @@ def check_case_types(c):
                 fail(kw, "is owed by a participant without a role of the case type", "CAS-060")
             if k.get("calendar") and c.item(t, "calendars", k["calendar"]) is None:
                 fail(kw, f"names the calendar {k['calendar']}, which no profile of it holds", "CAS-061")
-            if c.item(t, "expiryEffects", k.get("expiryEffectRule")) is None:
+            rule = c.item(t, "expiryEffects", k.get("expiryEffectRule"))
+            if rule is None:
                 fail(kw, f"names the expiry effect rule {k.get('expiryEffectRule')}, which no profile of it holds", "CAS-065")
+            elif rule.get("effect") in DEEMED_EFFECTS and k.get("deemedDecisionType") not in [x.get("code") for x in t.get("decisionTypes") or []]:
+                fail(kw, f"has the effect {rule.get('effect')} on expiry without a deemed decision type of its case type", "CAS-065")
             if k.get("extensionAllowed") and (not k.get("maxExtensionDays") or c.item(t, "extensionRules", k.get("extensionRule")) is None):
                 fail(kw, "allows extension without a cap and an extension rule of its profiles", "CAS-063")
             if k.get("suspensionAllowed") and not k.get("suspensionEffect"):
@@ -479,14 +513,35 @@ def check_cases(c):
             fail(w, f"is in the sub-state {case.get('subState')}, which its case type does not hold under {case.get('state')}", "CAS-031")
         if case.get("confidentialityLevel") not in c.scheme(t):
             fail(w, f"has the confidentiality level {case.get('confidentialityLevel')}, which the scheme of its profiles does not hold", "CAS-113")
+        check_file_clocks(c, case, t, w)
         check_history(c, case, t, w)
         check_owner(c, case, w)
-        check_stall(c, case, w)
+        check_stall(c, case, t, w)
         check_retention(c, case, w)
         check_decisions(c, case, t, w)
         for clock in case.get("clocks") or []:
             check_clock(c, case, t, clock, f"{w}: clock {clock.get('code')}")
         check_independence(c, case, t, w)
+
+
+def check_file_clocks(c, case, t, w):
+    """A clock that the application file holds stays on the file as the record (APP-054); the case
+    references it and holds no copy. A clock that only the case has lives on the case (CAS-040)."""
+    on_file = {k.get("code") for k in t.get("clocks") or [] if k.get("onApplicationFile")}
+    refs = case.get("fileClocks") or []
+    if not case.get("applicationFileId"):
+        if refs:
+            fail(w, "references clocks of an application file, but no application opened it", "CAS-040")
+        return
+    for f in refs:
+        if f.get("fileId") != case["applicationFileId"]:
+            fail(w, f"references the clock {f.get('clockCode')} of another application file", "CAS-040")
+    codes = {f.get("clockCode") for f in refs}
+    for code in sorted(on_file - codes):
+        fail(w, f"does not reference the clock {code} of its application file", "CAS-040")
+    for k in case.get("clocks") or []:
+        if k.get("code") in on_file | codes:
+            fail(w, f"holds a copy of the clock {k.get('code')} of its application file, which stays the record there", "CAS-040, APP-054")
 
 
 def check_history(c, case, t, w):
@@ -567,22 +622,63 @@ def check_owner(c, case, w):
         fail(w, "has an owner with no change of owner on record", "CAS-037")
 
 
-def check_stall(c, case, w):
+def due_date(c, case, task):
+    """The deadline of the due clock of a task, or None."""
+    k = next((k for k in case.get("clocks") or [] if k.get("code") == task.get("dueClockCode")
+              and k.get("scopeId", task["id"]) == task["id"]), None)
+    return ((k or {}).get("deadline") or {}).get("date")
+
+
+def check_stall(c, case, t, w):
     for f in case.get("flags") or []:
         if f.get("kind") == "urgent" and not f.get("reason"):
             fail(w, "is flagged urgent without a reason", "CAS-038")
     if case.get("state") == "closed":
         return
-    open_tasks = [t for t in c.tasks.values() if t.get("caseId") == case["id"] and t.get("state") in ("open", "in-progress")]
+    now = c.doc.get("exportedAt") or case.get("updatedAt", "")
+    today = now[:10]
+    tasks = [x for x in c.tasks.values() if x.get("caseId") == case["id"]]
+    open_tasks = [x for x in tasks if x.get("state") in ("open", "in-progress")]
     moving = []
     for k in case.get("clocks") or []:
         changes = (k.get("history") or {}).get("changes") or []
         if changes and changes[-1].get("change") in ("started", "resumed", "suspended") and not k.get("expiry"):
             moving.append(k)
-    active = [f for f in case.get("flags") or [] if f.get("kind") == "stalled" and not f.get("clearedAt")]
-    if not open_tasks and not moving and not active:
-        fail(w, "has no open task and no running or suspended clock, and no stalled flag", "CAS-038")
-    if active and (open_tasks or moving):
+    reasons = []
+    if not open_tasks and not moving:
+        reasons.append("has no open task and no running or suspended clock")
+    # Nothing recorded for longer than the case type allows (CAS-038).
+    acts = [h.get("at", "") for h in case.get("stateHistory") or []]
+    acts += [x.get("createdAt", "") for x in tasks] + [h.get("at", "") for x in tasks for h in x.get("stateHistory") or []]
+    acts += [ch.get("at", "") for k in case.get("clocks") or [] for ch in (k.get("history") or {}).get("changes") or []]
+    acts += [v.get("registeredAt", "") for e in c.exhibits.values() if e.get("caseId") == case["id"] for v in e.get("versions") or []]
+    limit = add_duration(instant(max(acts)), t.get("stallAfter")) if t.get("stallAfter") and acts else None
+    if t.get("stallAfter") and limit is None:
+        fail(w, f"its case type gives the period {t.get('stallAfter')}, which is not a duration of DAT-020", "CAS-038")
+    if limit and limit < instant(now):
+        reasons.append(f"has had no recorded act for longer than {t.get('stallAfter')}")
+    # Every open task waits past the deadline of its due clock (CAS-038).
+    if open_tasks and all((due_date(c, case, x) or "9999") < today for x in open_tasks):
+        reasons.append("has every open task past the deadline of its due clock")
+    # A suspension outlived the time to respond of its cause (CAS-038).
+    for k in case.get("clocks") or []:
+        for x in k.get("suspensions") or []:
+            if x.get("endedAt"):
+                continue
+            due = None
+            if x.get("cause") == "task" or (x.get("cause") == "request" and x.get("causeId") in c.tasks):
+                due = due_date(c, case, c.tasks.get(x.get("causeId")) or {"id": ""})
+            elif x.get("cause") == "request":
+                r = next((r for r in c.doc.get("informationRequests") or [] if r.get("id") == x.get("causeId")), {})
+                due = (r.get("deadline") or {}).get("date")
+            if due and due < today:
+                reasons.append(f"has a suspension of the clock {k.get('code')} that outlived the time to respond of its cause")
+    active = [f for f in case.get("flags") or [] if f.get("kind") == "stalled" and f.get("raisedAt", "") <= now
+              and (not f.get("clearedAt") or f["clearedAt"] > now)]
+    if reasons and not active:
+        for r in reasons:
+            fail(w, f"{r}, and no stalled flag", "CAS-038")
+    if active and not reasons:
         fail(w, "keeps a stalled flag although a task or a clock moves it", "CAS-038")
 
 
@@ -609,6 +705,15 @@ def check_retention(c, case, w):
                 fail(w, f"was disposed of under the open hold {h.get('sourceRef')}", "CAS-115, CAS-116")
 
 
+def reaches(t, p, cls):
+    """Whether a visibility class of REG-070 reaches the role of a participant (CAS-073)."""
+    role = p.get("role")
+    return {"public": True,
+            "parties": role in PARTY_SIDE_ROLES | STAFF_ROLES,
+            "agency": role in STAFF_ROLES,
+            "restricted": role in (t.get("restrictedRoles") or [])}.get(cls, False)
+
+
 def disclosed_to(e, pid, by):
     for d in e.get("disclosures") or []:
         if d.get("participantId") == pid and d.get("at", "") <= by:
@@ -629,14 +734,45 @@ def withheld_by_order(c, e, at):
     return False
 
 
+def is_adverse(t, d):
+    """A decision link is adverse unless its result kind is decided and its outcome is a full grant
+    of its decision type, as APP-032 sets for a file (CAS-066)."""
+    dt = next((x for x in t.get("decisionTypes") or [] if x.get("code") == d.get("decisionType")), {})
+    return not (d.get("resultKind") == "decided" and d.get("outcome") in (dt.get("fullGrantOutcomes") or []))
+
+
+def answer_windows(c, case, pid, at):
+    """The instants before which an exhibit must reach a participant so that the participant could
+    answer it before the instant at: the start of each clock that the participant owes and that
+    ended by then, and the start of each held hearing session of the case (CAS-075)."""
+    starts = []
+    waived = {n.get("responseClockCode"): n["waivedAt"] for n in c.doc.get("noticesOfIntent") or []
+              if n.get("caseId") == case["id"] and n.get("waivedAt") and pid in (n.get("addresseeParticipantIds") or [])}
+    for k in case.get("clocks") or []:
+        if k.get("owedByParticipantId") != pid:
+            continue
+        changes = (k.get("history") or {}).get("changes") or []
+        stops = [ch.get("at", "") for ch in changes if ch.get("change") == "stopped"]
+        end = min([x for x in stops + [(k.get("expiry") or {}).get("at", "9999"), waived.get(k.get("code"), "9999")] if x] or ["9999"])
+        if changes and end <= at:
+            starts.append(changes[0].get("at", ""))
+    for h in c.hearings.values():
+        if case["id"] in (h.get("caseIds") or []):
+            starts += [x.get("startAt") for x in h.get("sessions") or [] if x.get("status") == "held" and x.get("startAt") and x["startAt"] <= at]
+    return starts
+
+
 def check_decisions(c, case, t, w):
     types = {d.get("code") for d in t.get("decisionTypes") or []}
     reg = c.item(t, "regimes", t.get("regimeRule")) or {}
+    deemed = {k.get("deemedDecisionType"): k.get("code") for k in t.get("clocks") or [] if k.get("deemedDecisionType")}
     for d in case.get("decisionLinks") or []:
         at = d.get("linkedAt", "")
+        adverse = is_adverse(t, d)
         if d.get("decisionType") not in types:
             fail(w, f"links a decision of the type {d.get('decisionType')}, which its case type does not list", "CAS-021, CAS-033")
-        if d.get("adverse") and reg.get("noticeOfIntent"):
+        notices = []
+        if adverse and reg.get("noticeOfIntent"):
             notices = [n for n in c.doc.get("noticesOfIntent") or [] if n.get("caseId") == case["id"] and n.get("sentAt", "") < at]
             if not notices:
                 fail(w, "links an adverse decision without the notice of intent that its regime asks for", "CAS-066")
@@ -645,6 +781,11 @@ def check_decisions(c, case, t, w):
                 ended = clock and ((clock.get("expiry") or {}).get("at", "9999") <= at)
                 if not ended and not (n.get("waivedAt") and n["waivedAt"] <= at):
                     fail(w, "links an adverse decision before the time to respond to its notice of intent has ended", "CAS-066")
+        # Who must have been able to answer each exhibit relied on: the addressees of a notice of
+        # intent, and each affected party where the regime gives a chance to comment (CAS-075).
+        answer = {pid for n in notices for pid in n.get("addresseeParticipantIds") or []}
+        if reg.get("commentOpportunity"):
+            answer |= {p["id"] for p in c.case_parts(case["id"]) if p.get("role") in AFFECTED_ROLES and valid_at(p, at)}
         for eid in d.get("reliedOnExhibitIds") or []:
             e = c.exhibits.get(eid)
             if e is None or e.get("caseId") != case["id"]:
@@ -655,12 +796,20 @@ def check_decisions(c, case, t, w):
             if withheld_by_order(c, e, at):
                 continue
             for p in c.case_parts(case["id"]):
-                if p.get("role") in AFFECTED_ROLES and valid_at(p, at) and not disclosed_to(e, p["id"], at) and not supplied_by(c, e, p["id"]):
+                if supplied_by(c, e, p["id"]):
+                    continue
+                if p.get("role") in AFFECTED_ROLES and valid_at(p, at) and not disclosed_to(e, p["id"], at):
                     fail(w, f"relies on the exhibit {e.get('number')}, which the {p.get('role')} never saw before the decision", "CAS-075")
+                elif p["id"] in answer and not any(disclosed_to(e, p["id"], s) for s in answer_windows(c, case, p["id"], at)):
+                    fail(w, f"relies on the exhibit {e.get('number')}, which the {p.get('role')} could not answer before the decision", "CAS-075")
+        # An expiry never decides: the case service neither links a decision at the expiry of a clock,
+        # nor links on its own the deemed decision of a clock at any later instant (CAS-065).
         if d.get("linkedBy", {}).get("role") == "service":
             for k in case.get("clocks") or []:
                 if (k.get("expiry") or {}).get("at") == at:
                     fail(w, f"linked a decision by the service at the expiry of the clock {k.get('code')}: an expiry never decides", "CAS-065")
+            if d.get("decisionType") in deemed:
+                fail(w, f"linked the deemed decision of the clock {deemed[d['decisionType']]} by the service", "CAS-065")
 
 
 def check_clock(c, case, t, k, w):
@@ -697,8 +846,28 @@ def check_clock(c, case, t, k, w):
     for s in susp:
         if not any(ch.get("change") == "suspended" and ch.get("at") == s.get("startedAt") for ch in changes):
             fail(w, "records a suspension that its history does not show", "CAS-062")
-        if s.get("endedAt") and not any(ch.get("change") == "resumed" and ch.get("at") == s["endedAt"] for ch in changes):
-            fail(w, "records the end of a suspension that its history does not show", "CAS-062")
+        if s.get("endedAt"):
+            # A suspension ends when the clock resumes, or when the clock stops at that instant with its
+            # cause, such as the closure of the case; never with a resume that did not happen (CAS-064).
+            ending = s.get("ending")
+            if ending is None:
+                fail(w, "records the end of a suspension without saying how it ended", "CAS-064")
+            want = "stopped" if ending == "clock-stopped" else "resumed"
+            if not any(ch.get("change") == want and ch.get("at") == s["endedAt"] for ch in changes):
+                fail(w, "records the end of a suspension that its history does not show", "CAS-062")
+            if ending == "clock-stopped" and (not s.get("endCause") or any(ch.get("change") == "resumed" and ch.get("at") == s["endedAt"] for ch in changes)):
+                fail(w, "stopped at the end of a suspension without the cause of the stop, or with a resume", "CAS-064")
+        if s.get("cause") == "request":
+            if case.get("applicationFileId"):
+                ok = any(r.get("id") == s.get("causeId") and r.get("fileId") == case["applicationFileId"] for r in c.doc.get("informationRequests") or [])
+            else:
+                tk = c.tasks.get(s.get("causeId")) or {}
+                tt = next((x for x in t.get("taskTypes") or [] if x.get("code") == tk.get("type")), {})
+                ok = tk.get("caseId") == case["id"] and tt.get("informationRequest")
+            if not ok:
+                fail(w, "names as the cause of a suspension a request that is not on record", "CAS-062, CAS-083")
+        elif s.get("cause") == "task" and (c.tasks.get(s.get("causeId")) or {}).get("caseId") != case["id"]:
+            fail(w, "names as the cause of a suspension a task that the case does not hold", "CAS-062")
         n = c.exhibits.get(s.get("noticeExhibitId"))
         if not n or n.get("caseId") != case["id"]:
             fail(w, "records a suspension without the notice sent to the participants", "CAS-062")
@@ -715,7 +884,7 @@ def check_clock(c, case, t, k, w):
     cal = c.item(t, "calendars", d.get("calendar")) if d.get("calendar") else None
     if cal:
         tz = cal.get("timeZone", "UTC")
-    ended = [s for s in susp if s.get("endedAt")]
+    ended = [s for s in susp if s.get("endedAt") and s.get("ending") != "clock-stopped"]
     if ended and d.get("suspensionEffect") == "pause":
         pause = sum((instant(s["endedAt"]).astimezone(ZoneInfo(tz)).date() - instant(s["startedAt"]).astimezone(ZoneInfo(tz)).date()).days for s in ended)
         cur = k.get("deadline") or {}
@@ -777,9 +946,21 @@ def check_deadline(c, t, d, dl, w):
         fail(w, "has a deadline date that does not follow from its computation", "CAS-061")
 
 
+def case_acts(c, case):
+    """Each act on a case on record, as (instant, account): moves, decision links, owners and tasks."""
+    acts = [(h.get("at", ""), (h.get("actor") or {}).get("actorId")) for h in case.get("stateHistory") or []]
+    acts += [(d.get("linkedAt", ""), (d.get("linkedBy") or {}).get("actorId")) for d in case.get("decisionLinks") or []]
+    acts += [(h.get("at", ""), (h.get("owner") or {}).get("actorId")) for h in case.get("ownerHistory") or []]
+    for task in c.tasks.values():
+        if task.get("caseId") == case["id"]:
+            acts.append((task.get("createdAt", ""), task.get("assigneeActorId")))
+            acts += [(h.get("at", ""), (h.get("actor") or {}).get("actorId")) for h in task.get("stateHistory") or []]
+    return acts
+
+
 def check_independence(c, case, t, w):
     reg = c.item(t, "regimes", t.get("regimeRule")) or {}
-    staff = [p for p in c.case_parts(case["id"]) if p.get("role") in DECIDING_ROLES]
+    staff = [p for p in c.case_parts(case["id"]) if p.get("role") in STAFF_ROLES]
     for r in case.get("refusedAssignments") or []:
         if r.get("ground") == "took-part-in-decision-under-review" and r.get("sourceCaseId") not in \
                 [k.get("toCaseId") for k in c.links.values() if k.get("fromCaseId") == case["id"]]:
@@ -792,10 +973,18 @@ def check_independence(c, case, t, w):
     for k in c.links.values():
         if k.get("fromCaseId") != case["id"] or k.get("kind") not in INDEPENDENCE_LINKS or k.get("toCaseId") not in c.cases:
             continue
-        earlier = {p.get("actorId") for p in c.case_parts(k["toCaseId"]) if p.get("role") in DECIDING_ROLES}
+        # Taking part covers every staff role on the earlier case, interpreters and observers apart,
+        # and each person that the decision record under challenge names (CAS-056).
+        if not k.get("challengedDecisionActorIds"):
+            fail(w, "links the decision under review without the persons that its record names", "CAS-056")
+        earlier = {p.get("actorId") for p in c.case_parts(k["toCaseId"]) if p.get("role") in STAFF_ROLES}
+        earlier |= set(k.get("challengedDecisionActorIds") or [])
         for p in staff:
             if p.get("actorId") in earlier:
                 fail(w, f"assigned {p.get('actorId')} as {p.get('role')}, who took part in the decision under review", "CAS-056")
+        for when, who in case_acts(c, case):
+            if who in earlier:
+                fail(w, f"{who} acted on the case at {when}, though it took part in the decision under review", "CAS-056")
 
 
 def check_participants(c):
@@ -884,14 +1073,7 @@ def check_recusals(c):
         if r.get("outcome") != "upheld":
             continue
         actor, at = r.get("actorId"), r.get("decidedAt", r.get("at", ""))
-        acts = [(h.get("at", ""), (h.get("actor") or {}).get("actorId")) for h in case.get("stateHistory") or []]
-        acts += [(d.get("linkedAt", ""), (d.get("linkedBy") or {}).get("actorId")) for d in case.get("decisionLinks") or []]
-        acts += [(h.get("at", ""), (h.get("owner") or {}).get("actorId")) for h in case.get("ownerHistory") or []]
-        for task in c.tasks.values():
-            if task.get("caseId") == case["id"]:
-                acts.append((task.get("createdAt", ""), task.get("assigneeActorId")))
-                acts += [(h.get("at", ""), (h.get("actor") or {}).get("actorId")) for h in task.get("stateHistory") or []]
-        for when, who in acts:
+        for when, who in case_acts(c, case):
             if who == actor and when > at:
                 fail(w, f"{actor} acted on the case at {when}, after the recusal", "CAS-055")
         for p in c.case_parts(case["id"]):
@@ -975,6 +1157,10 @@ def check_exhibits(c):
                 continue
             if d.get("renditionId") and d["renditionId"] not in rend:
                 fail(w, "was disclosed in a rendition that it does not hold", "CAS-074")
+            # The class of the version, or of the rendition disclosed, must reach the role (CAS-073).
+            cls = (rend.get(d.get("renditionId")) or {}).get("visibility") or e.get("visibility")
+            if not reaches(t, p, cls) and not (d.get("renditionId") and d.get("allowedByDecisionRecordId")):
+                fail(w, f"went to the {p.get('role')}, whose role the class {cls} does not reach", "CAS-073")
             if not d.get("renditionId") and any(r.get("kind") == "redacted" for r in rend.values()) and p.get("role") not in AFFECTED_ROLES:
                 fail(w, f"went whole to the {p.get('role')}, although a redacted rendition exists", "CAS-074")
         nid = e.get("promotedFromNoteId")
@@ -1008,6 +1194,20 @@ def check_tasks(c):
             fail(w, "is a consultation that was completed without the opinion received", "CAS-083")
         if not t.get("assigneeRole") and not t.get("assigneeActorId"):
             fail(w, "has no assignee by role or by person", "CAS-080")
+        if tt.get("informationRequest"):
+            # In a case that no application opened, a request for information is a task with the
+            # request and the reply as exhibits and a due clock owed by the party (CAS-083).
+            if case.get("applicationFileId"):
+                fail(w, "asks for information in a case that an application opened, outside APP-050", "CAS-040, CAS-083")
+            asked = [p for p in c.case_parts(case["id"]) if p.get("role") == t.get("assigneeRole") and p.get("partyId")]
+            req = c.exhibits.get(t.get("requestExhibitId"))
+            if not asked or req is None or not any(disclosed_to(req, p["id"], t.get("createdAt", "9999")[:10] + "T23:59:59Z") for p in asked):
+                fail(w, "asks for information without the request as an exhibit disclosed to the party in its role", "CAS-083")
+            k = next((k for k in case.get("clocks") or [] if k.get("code") == t.get("dueClockCode")), None)
+            if k is None or k.get("owedBy") != "participant" or k.get("owedByParticipantId") not in [p["id"] for p in asked]:
+                fail(w, "asks for information without a due clock that the party owes", "CAS-083")
+            if t.get("state") == "completed" and t.get("responseExhibitId") not in c.exhibits:
+                fail(w, "completed a request for information without the reply as an exhibit", "CAS-083")
 
 
 def check_hearings(c):
@@ -1119,13 +1319,37 @@ def check_batches(c):
         if None in tasks:
             fail(w, "names a task that the file does not hold", "CAS-106")
             continue
+        at = b.get("openedAt", "")
+        # Each found case gets its review on itself while no decision record decided it, or in a new
+        # review case linked to it and to the record under challenge; never by a reopening (CAS-106).
+        review_of = {}
+        for r in b.get("reviewCaseIds") or []:
+            links = [k for k in c.links.values() if k.get("fromCaseId") == r and k.get("kind") in REVIEW_LINKS and k.get("toCaseId") in c.cases]
+            if r not in c.cases or len(links) != 1:
+                fail(w, f"names the review case {r}, which does not link one case under review", "CAS-101, CAS-106")
+                continue
+            review_of[r] = links[0]["toCaseId"]
         per_case = {}
         for t in tasks:
             if t.get("batchReviewId") != b["id"]:
                 fail(w, f"names the task {t.get('id')}, which does not name the batch", "CAS-106")
-            per_case.setdefault(t.get("caseId"), []).append(t)
+            per_case.setdefault(review_of.get(t.get("caseId"), t.get("caseId")), []).append(t)
         if sorted(per_case) != sorted(b.get("caseIds") or []) or any(len(v) != 1 for v in per_case.values()):
             fail(w, "does not open exactly one review task on each case that it found", "CAS-105, CAS-106")
+        for cid in b.get("caseIds") or []:
+            case = c.cases.get(cid)
+            if case is None:
+                fail(w, f"found the case {cid}, which the file does not hold", "CAS-106")
+                continue
+            hist = case.get("stateHistory") or []
+            decided = any(h.get("state") == "decided" and h.get("at", "") < at for h in hist)
+            if not decided:
+                continue
+            if any(t.get("caseId") == cid for t in per_case.get(cid) or []):
+                fail(w, f"reviews the decided case {case.get('reference')} in that case, instead of a new linked review case", "CAS-101, CAS-106")
+            for a, n in zip(hist, hist[1:]):
+                if a.get("state") == "closed" and n.get("at", "") >= at:
+                    fail(w, f"reopened the decided case {case.get('reference')} instead of opening a linked review case", "CAS-101, CAS-106")
 
 
 def check_projections(c):
@@ -1163,9 +1387,6 @@ def check_projections(c):
         want = "action-needed" if open_req else APP_LABELS.get(case.get("state"))
         if s.get("label") != want:
             fail(w, f"shows {s.get('label')}, but the case feeds {want}", "CAS-040")
-        clock = next((k for k in case.get("clocks") or [] if k.get("owedBy") == "body"), None)
-        if clock and s.get("expectedDecisionDate") and s["expectedDecisionDate"] != (clock.get("deadline") or {}).get("date"):
-            fail(w, "shows an expected date that the clock of the case does not give", "CAS-040")
 
 
 def check_access(c):

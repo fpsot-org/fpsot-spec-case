@@ -9,10 +9,14 @@
   "dataschema": "https://fpsot.org/schemas/case/events/org.fpsot.case.clock.changed.schema.json",
   "data": {
     "caseId": "019d2a02-0300-7000-8000-000000000001",
-    "clockCode": "decision-standard",
+    "clockCode": "case-assessment",
     "change": "suspended",
     "reason": "information-requested",
     "cause": "request",
-    "at": "2026-10-15T14:00:00Z"
+    "at": "2026-10-15T14:00:00Z",
+    "actor": {
+      "actorId": "agent-permis-0218",
+      "role": "staff"
+    }
   }
 }

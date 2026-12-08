@@ -5,13 +5,17 @@
   "type": "org.fpsot.case.task.changed",
   "time": "2026-12-01T14:00:00Z",
   "datacontenttype": "application/json",
-  "subject": "019d2a07-0300-7000-8000-000000000002",
+  "subject": "019d2a07-0300-7000-8000-000000000005",
   "dataschema": "https://fpsot.org/schemas/case/events/org.fpsot.case.task.changed.schema.json",
   "data": {
-    "caseId": "019d2a07-0300-7000-8000-000000000002",
+    "caseId": "019d2a07-0300-7000-8000-000000000005",
     "taskId": "019d2a07-0800-7000-8000-000000000002",
     "taskType": "review-decision",
     "to": "open",
-    "at": "2026-12-01T14:00:00Z"
+    "at": "2026-12-01T14:00:00Z",
+    "actor": {
+      "actorId": "staff-quality-0019",
+      "role": "staff"
+    }
   }
 }

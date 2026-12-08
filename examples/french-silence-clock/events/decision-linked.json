@@ -11,6 +11,10 @@
     "caseId": "019d2a05-0300-7000-8000-000000000001",
     "decisionRecordId": "019d2a05-0dec-7000-8000-000000000001",
     "resultKind": "decided",
-    "linkedAt": "2026-11-10T09:00:00Z"
+    "linkedAt": "2026-11-10T09:00:00Z",
+    "actor": {
+      "actorId": "agent-instruction-0702",
+      "role": "staff"
+    }
   }
 }

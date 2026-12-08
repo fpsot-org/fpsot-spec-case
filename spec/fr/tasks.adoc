@@ -41,6 +41,21 @@ Un service DEVRAIT consigner une seule fois chaque demande de documents à une p
 L’enquête néerlandaise a constaté que des parents devaient envoyer les mêmes documents encore et encore.
 Une donnée par demande rend visible une demande répétée.
 
+Dans une affaire qu’aucune demande n’a ouverte, une demande de renseignements DOIT être une `CaseTask`.
+Son type DOIT être un type que le type d’affaire marque comme demande de renseignements.
+Le service DOIT confier la tâche au rôle du participant visé.
+La tâche DOIT nommer comme décompte d’échéance un décompte que doit ce participant.
+
+La demande DOIT être une pièce, communiquée à ce participant à l’ouverture de la tâche.
+La réponse DOIT être une pièce, que la tâche nomme quand elle se termine.
+La tâche DOIT respecter les obligations d’avis et de décompte d’APP-050 à APP-053.
+Une suspension de cause `request` DOIT nommer cette tâche, selon CAS-062.
+
+La demande de renseignements d’APP-050 exige un dossier de demande.
+Une affaire ouverte d’office ou sur recours n’en a pas.
+La version v0.2.0 de la spécification sur les demandes pourrait permettre à cette demande de nommer une affaire.
+Une version ultérieure de cette spécification la reprendrait alors.
+
 == Moteurs
 
 [[CAS-084]]

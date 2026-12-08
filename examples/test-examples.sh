@@ -31,6 +31,32 @@ else
   echo "note: linkml-validate is not installed, so only the structural check runs"
 fi
 
+# The concept schemes: each Turtle source passes the checks of the vocabularies specification
+# (VOC-054), matches its enumeration of the model (VOC-060 to VOC-063), and its JSON-LD and CSV
+# files are generated from it (VOC-050 to VOC-052). vocabularies/check-scheme.py is an unchanged
+# copy of model/check-scheme.py of fpsot-spec-vocabularies v0.1.0; it needs rdflib, which comes
+# with LinkML.
+if python3 -c 'import rdflib' >/dev/null 2>&1; then
+  vfail=0
+  for ttl in "$here"/vocabularies/*.ttl; do
+    n=${ttl%.ttl}
+    enum=$(python3 -I -c 'import sys, yaml
+m = yaml.safe_load(open(sys.argv[1], encoding="utf-8")); s = "https://fpsot.org/vocabularies/" + sys.argv[2]
+print(next(k for k, e in m["enums"].items() if s in (e.get("see_also") or [])))' "$here/model/case.yaml" "$(basename "$n")")
+    if ! out=$(python3 -I "$here/vocabularies/check-scheme.py" "$ttl" "$here/model/case.yaml" "$enum" 2>&1); then
+      echo "FAIL: ${ttl#"$here"/}:"; echo "$out" | head -5; vfail=1
+    fi
+    for ext in jsonld csv; do
+      if ! python3 -I "$here/vocabularies/check-scheme.py" "--$ext" "$ttl" | cmp -s - "$n.$ext"; then
+        echo "FAIL: ${n#"$here"/}.$ext is not generated from its Turtle source"; vfail=1
+      fi
+    done
+  done
+  [ $vfail -eq 0 ] && echo "ok: the concept schemes pass the checks of the vocabularies specification" || fail=1
+else
+  echo "note: rdflib is not installed, so the concept schemes are checked only against the model"
+fi
+
 # setup_case NAME PYTHON: the script runs in a copy of the repository.
 setup_case() {
   local name=$1 script=$2 dir="$tmp/$1"
@@ -80,7 +106,7 @@ case_fails suspension-without-reason 'reason is required in Suspension' \
 case_fails suspension-without-notice 'records a suspension without the notice sent to the participants \(CAS-062\)' \
   'd = rj(AC); d["cases"][0]["clocks"][0]["suspensions"][0]["noticeExhibitId"] = "019d2a02-0700-7000-8000-0000000000ff"; wj(AC, d)'
 case_fails suspension-not-allowed 'its case type does not allow suspension \(CAS-062\)' \
-  'd = rj(AC); d["caseTypes"][0]["clocks"][0]["suspensionAllowed"] = False; wj(AC, d)'
+  'd = rj(AC); d["caseTypes"][0]["clocks"][1]["suspensionAllowed"] = False; wj(AC, d)'
 case_fails clock-runs-during-suspension 'kept running during 14 suspended days.*\(CAS-064\)' \
   'd = rj(AC); k = d["cases"][0]["clocks"][0]; k["deadline"] = k["deadlineHistory"][0]; k["deadline"]["afterSuspensionIds"] = [k["suspensions"][0]["id"]]; wj(AC, d)'
 case_fails deadline-ignores-suspension 'does not account for each ended suspension \(CAS-064\)' \
@@ -161,9 +187,9 @@ case_fails closure-without-reason 'closed without a closure reason \(CAS-034\)' 
 case_fails closure-without-notice 'closed without a notice to the parties among its exhibits \(CAS-034\)' \
   'd = rj(LC); del d["cases"][0]["stateHistory"][4]["noticeExhibitId"]; wj(LC, d)'
 case_fails reopened-case-loses-closure 'closed 1 times, but keeps 0 closures \(CAS-034, CAS-035\)' \
-  'd = rj(BR); del d["cases"][0]["closures"]; wj(BR, d)'
+  'd = rj(BR); del d["cases"][2]["closures"]; wj(BR, d)'
 case_fails reopening-without-reason 'reopened at 2026-12-01T14:00:00Z without keeping the closure that it ended' \
-  'd = rj(BR); del d["cases"][0]["closures"][0]["reopenReason"]; wj(BR, d)'
+  'd = rj(BR); del d["cases"][2]["closures"][0]["reopenReason"]; wj(BR, d)'
 case_fails merged-case-not-closed-as-merged 'merges a case that did not close for the reason merged into that case \(CAS-103\)' \
   'd = rj(SC); l = {"id": "019d2a08-0a00-7000-8000-000000000001", "fromCaseId": d["cases"][0]["id"], "toCaseId": d["cases"][1]["id"], "kind": "merged-into", "createdAt": "2026-12-01T14:00:00Z", "createdBy": d["cases"][1]["ownerHistory"][1]["actor"], "updatedAt": "2026-12-01T14:00:00Z"}; d["caseLinks"] = [l]; wj(SC, d)'
 case_fails duplicate-merged-by-the-service 'a duplicate is flagged, never merged on its own \(CAS-104\)' \
@@ -247,14 +273,73 @@ case_fails batch-review-group-task 'does not open exactly one review task on eac
   'd = rj(BR); d["tasks"][1]["caseId"] = d["tasks"][0]["caseId"]; wj(BR, d)'
 case_fails completed-task-without-outcome 'was completed without an outcome code \(CAS-080\)' \
   'd = rj(LC); del d["tasks"][0]["outcome"]; wj(LC, d)'
-case_fails application-status-not-fed 'shows an expected date that the clock of the case does not give \(CAS-040\)' \
-  'd = rj(AC); d["applicationStatus"][0]["expectedDecisionDate"] = "2026-12-04"; wj(AC, d)'
+case_fails application-status-not-fed 'shows decision-made, but the case feeds in-progress \(CAS-040\)' \
+  'd = rj(AC); d["applicationStatus"][0]["label"] = "decision-made"; wj(AC, d)'
 case_fails scheme-and-enum-differ 'does not hold the codes of the scheme \(VOC-060, VOC-062\)' \
   'p = "vocabularies/case-closure-reasons.jsonld"; v = rj(p); v["@graph"] = v["@graph"][:-1]; wj(p, v)'
+case_fails scheme-without-turtle 'has no .ttl file of the same release \(VOC-050, VOC-052\)' \
+  'import os; os.remove("vocabularies/case-link-kinds.ttl")'
+case_fails scheme-without-release-policy 'does not say whether a minor release can add concepts \(VOC-037\)' \
+  'p = "vocabularies/case-link-kinds.jsonld"; v = rj(p); [n.pop("skos:scopeNote", None) for n in v["@graph"]]; wj(p, v)'
+case_fails event-without-actor '\$.data.actor is required by the schema \(CAS-121\)' \
+  'p = "examples/license-cancellation/events/decision-linked.json"; e = rj(p); del e["data"]["actor"]; wj(p, e)'
+case_fails event-actor-with-a-name '\$.data.actor.name is not allowed by the schema \(CAS-121\)' \
+  'p = "examples/license-cancellation/events/decision-linked.json"; e = rj(p); e["data"]["actor"]["name"] = "Example Name"; wj(p, e)'
 case_fails weak-digest 'names a weak digest' \
   'd = rj(LC); d["exhibits"][0]["versions"][0]["digest"]["algorithm"] = "sha1"; wj(LC, d)'
 case_fails real-domain-in-example 'which is not a domain reserved for documentation \(CAS-125\)' \
   'd = rj(LC); d["exhibits"][0]["versions"][0]["documentUri"] = "https://documents.canada.ca/x"; wj(LC, d)'
+
+# The broken copies of the review of the first draft.
+case_fails adverse-flag-cleared 'links an adverse decision without the notice of intent that its regime asks for \(CAS-066\)' \
+  'd = rj(LC); d["cases"][0]["decisionLinks"][0]["adverse"] = False; del d["noticesOfIntent"]; wj(LC, d)'
+case_fails reviewer-was-first-assessor 'assigned agent-0999 as member, who took part in the decision under review \(CAS-056\)' \
+  'd = rj(RC); [t["roles"].append("handler") for t in d["caseTypes"]]
+p = copy.deepcopy(d["participants"][1]); p["id"] = "019d2a04-0500-7000-8000-0000000000b1"; p["role"] = "handler"; p["actorId"] = "agent-0999"; d["participants"].append(p)
+q = copy.deepcopy(d["participants"][3]); q["id"] = "019d2a04-0500-7000-8000-0000000000b2"; q["actorId"] = "agent-0999"; d["participants"].append(q); wj(RC, d)'
+case_fails late-evidence-after-response-window 'relies on the exhibit E-6, which the respondent could not answer before the decision \(CAS-075\)' \
+  'd = rj(LC); e = copy.deepcopy(d["exhibits"][1]); e["id"] = "019d2a01-0700-7000-8000-000000000006"; e["number"] = "E-6"
+e["versions"][0]["registeredAt"] = "2026-12-04T14:58:00Z"; e["disclosures"][0]["at"] = "2026-12-04T14:59:00Z"; d["exhibits"].append(e)
+d["cases"][0]["decisionLinks"][0]["reliedOnExhibitIds"].append(e["id"]); wj(LC, d)'
+case_fails restricted-whole-to-third-party 'went to the third-party, whose role the class restricted does not reach \(CAS-073\)' \
+  'd = rj(RE); e = d["exhibits"][1]; del e["renditions"]; del e["disclosures"][0]["renditionId"]; wj(RE, d)'
+case_fails service-links-deemed-decision-later 'linked the deemed decision of the clock silence by the service \(CAS-065\)' \
+  'd = rj(FS); c = d["cases"][0]; l = c["decisionLinks"][0]; l["linkedAt"] = "2026-11-07T23:00:01Z"; l["linkedBy"] = {"actorId": "svc-case", "role": "service", "subjectPartyId": l["linkedBy"]["subjectPartyId"], "assurance": "verified"}; wj(FS, d)'
+
+# The fixes of that review: one failing case for each new or tightened rule.
+case_fails earlier-decision-maker-acts-on-review 'membre-0377 acted on the case at 2026-11-21T14:00:00Z, though it took part in the decision under review \(CAS-056\)' \
+  'd = rj(RC); d["tasks"][0]["assigneeActorId"] = "membre-0377"; wj(RC, d)'
+case_fails review-link-without-decision-actors 'links the decision under review without the persons that its record names \(CAS-056\)' \
+  'd = rj(RC); del d["caseLinks"][0]["challengedDecisionActorIds"]; wj(RC, d)'
+case_fails idle-case-not-flagged 'has had no recorded act for longer than P60D, and no stalled flag \(CAS-038\)' \
+  'd = rj(SC); d["exportedAt"] = "2027-02-01T00:00:00Z"; wj(SC, d)'
+case_fails overdue-task-not-flagged 'has every open task past the deadline of its due clock, and no stalled flag \(CAS-038\)' \
+  'd = rj(SC); c = d["cases"][2]; del c["flags"]; k = c["clocks"][0]; x = k["suspensions"][0]
+x["endedAt"] = "2026-10-20T14:00:00Z"; x["ending"] = "resumed"; k["history"]["changes"].append({"change": "resumed", "at": "2026-10-20T14:00:00Z"}); wj(SC, d)'
+case_fails suspension-outlived-not-flagged 'has a suspension of the clock inspection-standard that outlived the time to respond of its cause, and no stalled flag \(CAS-038\)' \
+  'd = rj(SC); del d["cases"][2]["flags"]; t = copy.deepcopy(d["tasks"][-1]); t["id"] = "019d2a08-0800-7000-8000-0000000000aa"; t["type"] = "assess-file"
+del t["dueClockCode"]; del t["requestExhibitId"]; t["assigneeActorId"] = "agent-inspection-0520"; del t["assigneeRole"]; d["tasks"].append(t); wj(SC, d)'
+case_fails batch-reopens-decided-case 'reopened the decided case A1B2-C3D4-0 instead of opening a linked review case \(CAS-101, CAS-106\)' \
+  'd = rj(BR); c = d["cases"][0]; a = d["batchReviews"][0]["openedBy"]
+c["stateHistory"].append({"state": "in-progress", "at": "2026-12-01T14:00:00Z", "actor": a, "reason": "batch-review"}); c["state"] = "in-progress"
+c["closures"][0]["reopenedAt"] = "2026-12-01T14:00:00Z"; c["closures"][0]["reopenReason"] = "batch-review"; d["tasks"][0]["caseId"] = c["id"]; wj(BR, d)'
+case_fails deemed-clock-without-decision-type 'has the effect deemed-acceptance on expiry without a deemed decision type of its case type \(CAS-065\)' \
+  'd = rj(FS); del d["caseTypes"][0]["clocks"][0]["deemedDecisionType"]; wj(FS, d)'
+case_fails stop-without-cause 'stopped at the end of a suspension without the cause of the stop, or with a resume \(CAS-064\)' \
+  'd = rj(SC); c = d["cases"][2]; x = c["clocks"][0]["suspensions"][0]; x["endedAt"] = "2026-12-01T13:00:00Z"; x["ending"] = "clock-stopped"
+c["clocks"][0]["history"]["changes"].append({"change": "stopped", "at": "2026-12-01T13:00:00Z"}); wj(SC, d)'
+case_fails request-task-without-exhibit 'asks for information without the request as an exhibit disclosed to the party in its role \(CAS-083\)' \
+  'd = rj(SC); del d["tasks"][-1]["requestExhibitId"]; wj(SC, d)'
+case_fails request-cause-not-on-record 'names as the cause of a suspension a request that is not on record \(CAS-062, CAS-083\)' \
+  'd = rj(SC); d["cases"][2]["clocks"][0]["suspensions"][0]["causeId"] = "019d2a08-0800-7000-8000-0000000000ff"; wj(SC, d)'
+case_fails file-clock-copied-to-case 'holds a copy of the clock decision-standard of its application file, which stays the record there \(CAS-040, APP-054\)' \
+  'd = rj(AC); k = copy.deepcopy(d["cases"][0]["clocks"][0]); k["code"] = k["history"]["code"] = "decision-standard"; d["cases"][0]["clocks"].append(k); wj(AC, d)'
+case_fails file-clock-not-referenced 'does not reference the clock decision-standard of its application file \(CAS-040\)' \
+  'd = rj(AC); del d["cases"][0]["fileClocks"]; wj(AC, d)'
+case_fails extension-without-notice 'is extended without the notice that its profile asks for \(CAS-063\)' \
+  'd = rj(TH); d["caseTypes"][0]["clocks"][0]["extensionRule"] = "access-request-extension"; k = d["cases"][0]["clocks"][0]
+x = {"id": "019d2a03-0660-7000-8000-000000000003", "legalSource": {"uri": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1#se:47"}, "reason": "complex-matter", "decidedBy": d["cases"][0]["stateHistory"][2]["actor"], "decidedAt": "2026-11-20T15:00:00Z", "previousDate": "2027-02-12", "newDate": "2027-02-22"}
+k["extensions"] = [x]; k["deadlineHistory"] = [k["deadline"]]; k["deadline"] = dict(k["deadline"], date="2027-02-22", recordedAt="2026-11-20T15:00:00Z", extensionId=x["id"]); wj(TH, d)'
 
 # Accepted changes: the check does not refuse what the rules allow.
 case_passes extension-with-its-deadline \
@@ -268,5 +353,11 @@ case_passes redacted-exhibit-to-the-complainant \
 case_passes notice-of-intent-waived \
   'd = rj(LC); d["noticesOfIntent"][0]["waivedAt"] = "2026-11-20T18:30:00Z"; d["cases"][0]["decisionLinks"][0]["linkedAt"] = "2026-11-25T15:00:00Z"; wj(LC, d)'
 
+case_passes abandoned-while-suspended \
+  'd = rj(SC); c = d["cases"][2]; a = c["stateHistory"][2]["actor"]; at = "2026-12-01T13:00:00Z"
+c["stateHistory"].append({"state": "closed", "at": at, "actor": a, "reason": "no-reply", "closureReason": "abandoned", "noticeExhibitId": c["stateHistory"][2]["noticeExhibitId"]})
+c["state"] = "closed"; del c["owner"]; c["flags"][0]["clearedAt"] = at; c["closures"] = [{"at": at, "reason": "abandoned", "noticeExhibitId": c["stateHistory"][2]["noticeExhibitId"]}]; c["retention"]["closedAt"] = at
+k = c["clocks"][0]; x = k["suspensions"][0]; x["endedAt"] = at; x["ending"] = "clock-stopped"; x["endCause"] = "case-closed"; k["history"]["changes"].append({"change": "stopped", "at": at})
+t = d["tasks"][-1]; t["state"] = "cancelled"; t["stateHistory"].append({"state": "cancelled", "at": at, "actor": a, "reason": "case-closed"}); d["statusProjections"][0]["label"] = "closed"; wj(SC, d)'
 [ $fail -eq 0 ] && echo "PASS: every case"
 exit $fail

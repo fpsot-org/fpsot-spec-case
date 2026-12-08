@@ -4,14 +4,17 @@
 # federal bodies of Canada.
 # The research read the federal statutes and regulations at the Justice Laws Website, current to
 # 2026-11-12, the amending regulations SOR/2025-272 in the Canada Gazette, and the Baker judgment
-# of the Supreme Court of Canada. Some archived copies are older than the text read; they serve as
-# copies, and the reading rests on the live text. Not legal advice.
+# of the Supreme Court of Canada. Where an archived copy is older than the text read, a comment on
+# the source says so: such a copy is not a proof of that text. Not legal advice.
 # No general federal statute sets the procedure of an administrative case. Procedural fairness
 # comes from the common law, whose content depends on the context of each case, and from each
 # program statute; the regime rules below name a program where the text read sets a step. No
-# federal text read turns silence into a decision: the remedy is an order of the Federal Court to
-# act on what a body has unreasonably delayed, so the expiry effect is judicial-remedy, and no case
-# service records a decision on expiry (CAS-065).
+# general federal statute turns silence into a decision. The access acts do for a request: when the
+# head of an institution misses the time limit, the head is deemed to have refused access, which
+# opens a complaint to the commissioner (Access to Information Act s. 10(3), Privacy Act s. 16(3)).
+# Program statutes without such a provision have none: the remedy is then an order of the Federal
+# Court to act on what a body has unreasonably delayed. No case service records a decision on
+# expiry (CAS-065).
 # The calendar is the national calendar of the applications profile ca-federal 0.1.0, by reference.
 # That profile marks it incomplete, since it lacks the days of each province and place, so a
 # deadline on it is a missing value that a person sets (CAS-013, APP-013).
@@ -27,7 +30,7 @@ sources:
   - id: interpretation-act
     title: "Interpretation Act, R.S.C. 1985, c. I-21, sections 26 to 29 and 35, current to 2026-11-12"
     url: "https://laws-lois.justice.gc.ca/eng/acts/I-21/FullText.html"
-    archive: "https://web.archive.org/web/20261111153752/https://laws-lois.justice.gc.ca/eng/acts/i-21/FullText.html"
+    archive: "https://web.archive.org/web/20261204024950/https://laws-lois.justice.gc.ca/eng/acts/i-21/FullText.html"
     date: "2026-11-12"
     verification: read
   - id: baker
@@ -36,6 +39,7 @@ sources:
     archive: "https://web.archive.org/web/20261119172457/https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/1717/index.do"
     date: "1999-07-09"
     verification: read
+  # The archived copy dates from 2026-10-14, older than the text read; no later copy exists.
   - id: federal-courts-act
     title: "Federal Courts Act, R.S.C. 1985, c. F-7, section 18.1, current to 2026-11-12"
     url: "https://laws-lois.justice.gc.ca/eng/acts/F-7/FullText.html"
@@ -54,26 +58,29 @@ sources:
     archive: "https://web.archive.org/web/20261201043459/https://laws-lois.justice.gc.ca/eng/acts/i-2.5/FullText.html"
     date: "2026-11-12"
     verification: read
+  # The archived copy dates from 2026-05-10, older than the text read; no later copy exists.
   - id: sst-regulations
     title: "Social Security Tribunal Regulations, 2022, SOR/2022-255, sections 2 and 3, current to 2026-11-12"
     url: "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2022-255/FullText.html"
     archive: "https://web.archive.org/web/20260510212049/https://laws-lois.justice.gc.ca/eng/regulations/SOR-2022-255/FullText.html"
     date: "2026-11-12"
     verification: read
+  # The archived copy dates from 2026-02-08, older than the text read; no later copy exists.
   - id: ei-act
     title: "Employment Insurance Act, S.C. 1996, c. 23, section 112, current to 2026-11-12"
     url: "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-112.html"
     archive: "https://web.archive.org/web/20260208010455/https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-112.html"
     date: "2026-11-12"
     verification: read
+  # The archived copy dates from 2026-11-09, older than the text read; no later copy exists.
   - id: privacy-act
-    title: "Privacy Act, R.S.C. 1985, c. P-21, sections 12 to 17, current to 2026-11-12"
+    title: "Privacy Act, R.S.C. 1985, c. P-21, sections 12 to 17, including subsection 16(3), current to 2026-11-12"
     url: "https://laws-lois.justice.gc.ca/eng/acts/P-21/FullText.html"
-    archive: "https://web.archive.org/web/20261004121608/https://laws-lois.justice.gc.ca/eng/acts/P-21/FullText.html"
+    archive: "https://web.archive.org/web/20261109115451/https://laws-lois.justice.gc.ca/eng/acts/P-21/FullText.html"
     date: "2026-11-12"
     verification: read
   - id: access-to-information-act
-    title: "Access to Information Act, R.S.C. 1985, c. A-1, sections 4, 9, 19, 20, 25, 27 and 67.1, current to 2026-11-12"
+    title: "Access to Information Act, R.S.C. 1985, c. A-1, sections 4, 9, 10, 19, 20, 25, 27 and 67.1, current to 2026-11-12"
     url: "https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html"
     archive: "https://web.archive.org/web/20261202161843/https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html"
     date: "2026-11-12"
@@ -87,7 +94,7 @@ sources:
   - id: official-languages-act
     title: "Official Languages Act, R.S.C. 1985, c. 31 (4th Supp.), Part III, sections 3 and 14 to 20, current to 2026-11-12"
     url: "https://laws-lois.justice.gc.ca/eng/acts/O-3.01/FullText.html"
-    archive: "https://web.archive.org/web/20261017152438/https://laws-lois.justice.gc.ca/eng/acts/o-3.01/FullText.html"
+    archive: "https://web.archive.org/web/20261204033516/https://laws-lois.justice.gc.ca/eng/acts/o-3.01/FullText.html"
     date: "2026-11-12"
     verification: read
   - id: accessible-canada-act
@@ -119,6 +126,8 @@ regimes:
   - {code: federal-tribunal, regime: adjudicative, noticeOfIntent: false, independentReview: false, sourceIds: [irpa, sst-regulations]}
 expiryEffects:
   - {code: no-deemed-decision, effect: judicial-remedy, sourceIds: [federal-courts-act]}
+  # A failure to answer an access request in time is deemed a refusal, which opens a complaint.
+  - {code: access-deemed-refusal, effect: deemed-rejection, sourceIds: [access-to-information-act, privacy-act]}
 extensionRules:
   # Extensions of the time to answer an access request come with a notice to the requester.
   - {code: access-request-extension, noticeRequired: true, decisionRequired: false, sourceIds: [access-to-information-act, privacy-act]}
@@ -155,7 +164,7 @@ rules:
     summary: {en: "A time limit that ends on a holiday moves to the next day that is not one; the first day is excluded and the last included, unless the text says clear days.", fr: "Un délai qui prend fin un jour férié passe au jour suivant qui ne l’est pas; le premier jour est exclu et le dernier inclus, sauf si le texte parle de jours francs."}
     sourceIds: [interpretation-act]
   - code: unreasonable-delay-remedy
-    summary: {en: "The Federal Court may order a federal body to do what it has unreasonably delayed; judicial review is filed within 30 days of the decision.", fr: "La Cour fédérale peut ordonner à un organisme fédéral de faire ce qu’il a tardé à faire de façon déraisonnable; la demande de contrôle judiciaire se dépose dans les 30 jours de la décision."}
+    summary: {en: "The Federal Court may order a federal body to do what it has unreasonably delayed; judicial review is filed within 30 days after the decision is first communicated to the party.", fr: "La Cour fédérale peut ordonner à un organisme fédéral de faire ce qu’il a tardé à faire de façon déraisonnable; la demande de contrôle judiciaire se dépose dans les 30 jours de la première communication de la décision à la partie."}
     sourceIds: [federal-courts-act]
   - code: languages-of-proceedings
     summary: {en: "Before a federal body with adjudicative functions, each party may use either official language, with interpretation on request.", fr: "Devant un organisme fédéral qui exerce des fonctions judiciaires, chaque partie peut employer l’une ou l’autre langue officielle, avec interprétation sur demande."}

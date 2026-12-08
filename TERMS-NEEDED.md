@@ -20,6 +20,11 @@ The term base already holds *case*, *clock*, *legal hold*, *reference number*, *
 10. **Class names.** The model names its extension rule `ExtensionNoticeRule` and its status projection `CaseStatusProjection`, since the imported applications model already holds `ExtensionRule` and `StatusProjection`.
 11. **Concept schemes.** The eight schemes in `vocabularies/` take URIs under `https://fpsot.org/vocabularies/`. No other FPSOT specification publishes a scheme there yet, so the lead may prefer another base before the first release.
 12. **Security categories.** The `ca-federal` profile maps Protected A, B and C after a federal standard that the research did not read; the labels « Protégé A, B, C » follow federal usage and are to be verified with the standard.
+13. **full-grant outcome → « issue d'acceptation totale »**: the outcome of a decision type that grants in full what the party asked, which makes a decision link not adverse (CAS-066, after APP-032). *Acceptation intégrale* is the other candidate. To confirm.
+14. **review case → « affaire de révision »**: the new case that a review, a reconsideration, an appeal or a revision opens, and that a batch review opens for a decided case (CAS-101, CAS-106). The pages already say « affaire de révision » for a revision; the lead may prefer a wider form, such as « affaire de recours », for appeals. To confirm.
+15. **request for information in a case → « tâche de demande de renseignements »**: in a case that no application opened, the task that carries a request for information (CAS-083). To confirm.
+16. **Concept scheme dates.** The Turtle sources of the eight schemes carry `dct:modified` 2026-12-08 and `dct:publisher` <https://fpsot.org/>, which VOC-035 and VOC-053 ask for; the release should set the date of the tag. Five schemes are open lists (a minor release can add concepts) and three are closed (closure reasons, link kinds, expiry effects), since the rules name each of their codes (VOC-037).
+17. **Role labels.** The French labels of `case-participant-roles` mix epicene forms (« Personne demanderesse ») and masculine generics (« Représentant », « Décideur », « Agent de traitement », « Intervenant »). The lead may pick one approach under the OQLF guidance on epicene writing; this pass leaves the labels as they are.
 
 ```yaml
   - id: case
@@ -39,8 +44,8 @@ The term base already holds *case*, *clock*, *legal hold*, *reference number*, *
     source: {name: "FPSOT case specification, CAS-037; French form to confirm, see decision 2", url: "https://github.com/fpsot-org/fpsot-spec-case", checked: "2026-12-08"}
   - id: stalled-case
     kind: term
-    en: {full: "stalled case", definition: "An open case with no open task and no clock that runs or stands suspended, which the service flags."}
-    fr: {full: "affaire en souffrance", definition: "Affaire ouverte sans tâche ouverte ni décompte en cours ou suspendu, que le service signale."}
+    en: {full: "stalled case", definition: "An open case that nothing moves, such as one with no open task and no running clock, or one whose tasks or requests all wait past their time, which the service flags."}
+    fr: {full: "affaire en souffrance", definition: "Affaire ouverte que rien ne fait avancer, comme une affaire sans tâche ouverte ni décompte en cours, ou dont les tâches ou les demandes attendent toutes au-delà de leur délai, que le service signale."}
     source: {name: "FPSOT case specification, CAS-038; French form to confirm, see decision 3", url: "https://github.com/fpsot-org/fpsot-spec-case", checked: "2026-12-08"}
   - id: procedural-regime
     kind: term
@@ -159,7 +164,22 @@ The term base already holds *case*, *clock*, *legal hold*, *reference number*, *
     source: {name: "FPSOT case specification, CAS-100; French form to confirm", url: "https://github.com/fpsot-org/fpsot-spec-case", checked: "2026-12-08"}
   - id: batch-review
     kind: term
-    en: {full: "batch review", definition: "A search for every case that a rule version, a decision type or a defect touched, with one review task on each case found."}
-    fr: {full: "révision en lot", definition: "Recherche de chaque affaire qu’une version de règles, un type de décision ou un défaut a touchée, avec une tâche de révision sur chaque affaire trouvée."}
+    en: {full: "batch review", definition: "A search for every case that a rule version, a decision type or a defect touched, with one review task for each case found, in a new linked review case when a decision record decided it."}
+    fr: {full: "révision en lot", definition: "Recherche de chaque affaire qu’une version de règles, un type de décision ou un défaut a touchée, avec une tâche de révision pour chaque affaire trouvée, dans une nouvelle affaire de révision liée quand un enregistrement de décision l’a tranchée."}
     source: {name: "FPSOT case specification, CAS-106; French form to confirm", url: "https://github.com/fpsot-org/fpsot-spec-case", checked: "2026-12-08"}
+  - id: full-grant-outcome
+    kind: term
+    en: {full: "full-grant outcome", definition: "An outcome of a decision type that grants in full what the party asked; every other result is adverse."}
+    fr: {full: "issue d’acceptation totale", definition: "Issue d’un type de décision qui accorde entièrement ce que la partie a demandé; tout autre résultat est défavorable."}
+    source: {name: "FPSOT case specification, CAS-066, after APP-032; French form to confirm, see decision 13", url: "https://github.com/fpsot-org/fpsot-spec-case", checked: "2026-12-08"}
+  - id: review-case
+    kind: term
+    en: {full: "review case", definition: "A new case that reviews, reconsiders, revises or appeals a decision of an earlier case, linked to that case and to the decision record under challenge."}
+    fr: {full: "affaire de révision", definition: "Nouvelle affaire qui révise, réexamine ou porte en appel une décision d’une affaire antérieure, liée à cette affaire et à l’enregistrement de la décision en cause."}
+    source: {name: "FPSOT case specification, CAS-101 and CAS-106; French form to confirm, see decision 14", url: "https://github.com/fpsot-org/fpsot-spec-case", checked: "2026-12-08"}
+  - id: time-to-respond
+    kind: term
+    en: {full: "time to respond", definition: "A clock that a participant owes, such as the time to answer a notice of intent or a request for information."}
+    fr: {full: "délai de réponse", definition: "Décompte que doit un participant, comme le délai pour répondre à un préavis ou à une demande de renseignements."}
+    source: {name: "FPSOT case specification, CAS-038, CAS-066 and CAS-075; French form to confirm", url: "https://github.com/fpsot-org/fpsot-spec-case", checked: "2026-12-08"}
 ```

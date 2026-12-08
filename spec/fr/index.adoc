@@ -14,7 +14,9 @@ La recherche a comparé le traitement des affaires au Canada, au Québec et en F
 Au fédéral, l’équité procédurale vient de la common law.
 Le Québec l’inscrit dans la Loi sur la justice administrative, et la France dans un code.
 
-La France fait du silence d’un organisme une décision après deux mois, et le Canada ne le fait jamais.
+La France fait du silence d’un organisme une décision après deux mois.
+Aucune loi générale au Canada ne le fait.
+Certaines lois de programme le font, comme les lois fédérales sur l’accès.
 Pourtant, les vérificateurs, les ombudsmans et les enquêtes des trois décrivent les mêmes échecs.
 Un dossier attend sans que personne n’en réponde, ou un décompte s’arrête en silence.
 Une partie ne voit jamais la preuve qui tranche l’affaire, ou une opposition retourne au premier évaluateur.
@@ -110,7 +112,7 @@ Elle NE DOIT PAS définir le sien.
 |Cachets, preuves et destruction des données scellées |Données signées : LOG-010, LOG-013, LOG-019, LOG-050 à LOG-052, LOG-080 à LOG-082
 |Autorisation, représentation et audit des accès |Identité : IAM-050, IAM-051, IAM-057, IAM-061 à IAM-064, IAM-090 à IAM-092
 |Événements d’accès, événements d’affaires, exploration de processus, conservation et préservation de la preuve |Observabilité : OBS-042, OBS-070 à OBS-079, OBS-086, OBS-087, OBS-095, OBS-100 à OBS-104
-|Schémas de concepts et leurs correspondances |Vocabulaires : VOC-001 à VOC-005, VOC-030 à VOC-037, VOC-040 à VOC-042, VOC-060 à VOC-063
+|Schémas de concepts et leurs correspondances |Vocabulaires : VOC-001 à VOC-005, VOC-030 à VOC-037, VOC-040 à VOC-042, VOC-050 à VOC-052, VOC-060 à VOC-063
 |Collections, idempotence, concurrence, sécurité et événements |API REST : API-008, API-009, API-040 à API-049, API-060 à API-063, API-092, API-093, API-100 à API-104
 |Scénarios, suites de conformité et données synthétiques |Essais : TST-020 à TST-036, TST-043 à TST-045, TST-050
 |===
@@ -173,6 +175,7 @@ Elle fixe l’avis et ses voies de recours selon DEC-057, et les étapes de rév
 Elle fixe la préservation de la preuve selon OBS-103.
 * La spécification sur les données signées fixe les cachets selon LOG-010 et la destruction selon LOG-081.
 * La spécification sur les vocabulaires fixe les schémas de concepts selon VOC-001 à VOC-005 et VOC-030 à VOC-037.
+Elle fixe leurs fichiers selon VOC-050 à VOC-052.
 * La spécification sur les API REST fixe l’idempotence selon API-060 à API-063, et les événements selon API-100 à API-104.
 * La spécification sur le nommage fixe les noms des champs, des événements et des codes, selon NAM-010, NAM-050 et NAM-060.
 
@@ -194,14 +197,17 @@ Chaque personne, numéro, organisme et programme qu’il contient est fictif, sa
 * `license-cancellation/` contient un permis d’embarcation de plaisance que l’organisme annule après un préavis.
 Le titulaire du permis a 30 jours pour présenter ses observations.
 * `application-case/` contient une affaire qu’une demande a ouverte, et une demande de renseignements qui suspend son décompte.
+L’affaire renvoie au décompte du dossier.
 * `tribunal-hearing/` contient une audience de deux séances, avec interprétation, une ordonnance de huis clos et un enregistrement sonore.
 Il contient aussi un ajournement et une récusation.
 * `revision-case/` contient une affaire de révision liée à son affaire d’origine.
 Le membre qui a tranché l’affaire d’origine y est refusé à l’affectation.
 * `french-silence-clock/` contient un décompte dont l’expiration vaut acceptation implicite, sous un profil de comparaison.
 * `redacted-exhibit/` contient une pièce caviardée communiquée à un tiers, et une préservation qui bloque l’élimination.
-* `batch-review/` contient trois affaires tranchées sous une version de règles fautive, chacune rouverte avec sa propre tâche de révision.
-* `stalled-case/` contient une affaire signalée en souffrance, et un changement de titulaire qui met fin à un blocage.
+* `batch-review/` contient trois affaires qu’une version de règles fautive a touchées, chacune avec sa tâche de révision.
+Chaque affaire tranchée reçoit une nouvelle affaire de révision.
+* `stalled-case/` contient des affaires signalées en souffrance, et un changement de titulaire qui met fin à cette situation.
+L’une d’elles attend la réponse à une demande de renseignements.
 * `features/` contient les scénarios en anglais et en français.
 
 Le script `examples/test-examples.sh` vérifie que `examples/check-examples.py` rejette des copies altérées de ces fichiers.

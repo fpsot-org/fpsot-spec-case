@@ -13,6 +13,10 @@
     "sessionId": "019d2a03-0910-7000-8000-000000000001",
     "to": "adjourned",
     "reason": "witness-unavailable",
-    "at": "2026-10-28T14:00:00Z"
+    "at": "2026-10-28T14:00:00Z",
+    "actor": {
+      "actorId": "membre-0158",
+      "role": "staff"
+    }
   }
 }
