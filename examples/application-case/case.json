@@ -1,0 +1,507 @@
+{
+  "caseTypes": [
+    {
+      "code": "permis-exemple",
+      "version": "2.1.0",
+      "status": "active",
+      "title": {
+        "en": "Example permit",
+        "fr": "Permis d’exemple"
+      },
+      "deployingBodyPartyId": "019d2a02-0100-7000-8000-000000000001",
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-qc",
+          "version": "0.1.0"
+        }
+      ],
+      "regime": "administrative",
+      "regimeRule": "lja-administrative",
+      "roles": [
+        "applicant",
+        "representative",
+        "handler",
+        "decision-maker"
+      ],
+      "exhibitKinds": [
+        "application-attachment",
+        "notice",
+        "correspondence"
+      ],
+      "taskTypes": [
+        {
+          "code": "assess-application",
+          "discretionary": false
+        }
+      ],
+      "clocks": [
+        {
+          "code": "decision-standard",
+          "kind": "service-standard",
+          "scope": "case",
+          "owedBy": "body",
+          "periodDays": 60,
+          "startEvent": "case-opened",
+          "stopEvent": "decision-linked",
+          "calendar": "ca-qc",
+          "expiryEffectRule": "no-deemed-decision",
+          "suspensionAllowed": true,
+          "suspensionEffect": "pause",
+          "extensionAllowed": false
+        }
+      ],
+      "decisionTypes": [
+        {
+          "code": "permis-exemple",
+          "version": "1.0.0"
+        }
+      ],
+      "confidentialityLevel": "parties",
+      "retentionClass": "permis-dossier",
+      "retentionScheduleRef": "calendrier-exemple-2026-regle-114"
+    }
+  ],
+  "cases": [
+    {
+      "id": "019d2a02-0300-7000-8000-000000000001",
+      "reference": "Q4TN-8V2C-2",
+      "caseType": "permis-exemple",
+      "caseTypeVersion": "2.1.0",
+      "handlingBodyPartyId": "019d2a02-0100-7000-8000-000000000001",
+      "subjectPartyIds": [
+        "019d2a02-0200-7000-8000-000000000001"
+      ],
+      "openingCause": "application",
+      "applicationFileId": "019d2a02-0400-7000-8000-000000000001",
+      "applicationReference": "H3XW-7R5D-K",
+      "openedAt": "2026-10-05T13:00:00Z",
+      "state": "in-progress",
+      "stateHistory": [
+        {
+          "state": "open",
+          "at": "2026-10-05T13:00:00Z",
+          "actor": {
+            "actorId": "svc-case",
+            "role": "service",
+            "subjectPartyId": "019d2a02-0200-7000-8000-000000000001",
+            "assurance": "verified"
+          },
+          "reason": "application-handed-off"
+        },
+        {
+          "state": "in-progress",
+          "at": "2026-10-06T14:00:00Z",
+          "actor": {
+            "actorId": "agent-permis-0218",
+            "role": "staff",
+            "subjectPartyId": "019d2a02-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a02-0200-7000-8000-000000000002",
+            "authorityCheckedAt": "2026-10-15T14:00:00Z"
+          },
+          "reason": "handling-started"
+        }
+      ],
+      "owner": {
+        "kind": "person",
+        "actorId": "agent-permis-0218"
+      },
+      "ownerHistory": [
+        {
+          "owner": {
+            "kind": "person",
+            "actorId": "agent-permis-0218"
+          },
+          "at": "2026-10-05T13:00:00Z",
+          "actor": {
+            "actorId": "svc-case",
+            "role": "service",
+            "subjectPartyId": "019d2a02-0200-7000-8000-000000000001",
+            "assurance": "verified"
+          },
+          "reason": "assigned-by-rule"
+        }
+      ],
+      "milestones": [
+        {
+          "code": "file-complete",
+          "at": "2026-10-29T15:00:00Z"
+        }
+      ],
+      "firstActionAt": "2026-10-06T14:00:00Z",
+      "confidentialityLevel": "parties",
+      "clocks": [
+        {
+          "code": "decision-standard",
+          "scope": "case",
+          "owedBy": "body",
+          "expiryEffect": "none",
+          "history": {
+            "code": "decision-standard",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-10-05T13:00:00Z"
+              },
+              {
+                "change": "suspended",
+                "at": "2026-10-15T14:00:00Z",
+                "requestId": "019d2a02-0430-7000-8000-000000000001"
+              },
+              {
+                "change": "resumed",
+                "at": "2026-10-29T15:00:00Z",
+                "requestId": "019d2a02-0430-7000-8000-000000000001"
+              }
+            ]
+          },
+          "deadline": {
+            "date": "2026-12-18",
+            "recordedAt": "2026-10-29T15:00:00Z",
+            "computation": {
+              "calendar": "ca-qc",
+              "calendarVersion": "0.1.0",
+              "startDate": "2026-10-05",
+              "periodDays": 74,
+              "rawDate": "2026-12-18",
+              "date": "2026-12-18"
+            },
+            "afterSuspensionIds": [
+              "019d2a02-0650-7000-8000-000000000001"
+            ]
+          },
+          "deadlineHistory": [
+            {
+              "date": "2026-12-04",
+              "recordedAt": "2026-10-05T13:00:00Z",
+              "computation": {
+                "calendar": "ca-qc",
+                "calendarVersion": "0.1.0",
+                "startDate": "2026-10-05",
+                "periodDays": 60,
+                "rawDate": "2026-12-04",
+                "date": "2026-12-04"
+              }
+            }
+          ],
+          "suspensions": [
+            {
+              "id": "019d2a02-0650-7000-8000-000000000001",
+              "reason": "information-requested",
+              "cause": "request",
+              "causeId": "019d2a02-0430-7000-8000-000000000001",
+              "startedAt": "2026-10-15T14:00:00Z",
+              "endedAt": "2026-10-29T15:00:00Z",
+              "actor": {
+                "actorId": "agent-permis-0218",
+                "role": "staff",
+                "subjectPartyId": "019d2a02-0200-7000-8000-000000000001",
+                "assurance": "verified",
+                "actingPartyId": "019d2a02-0200-7000-8000-000000000002",
+                "authorityCheckedAt": "2026-10-15T14:00:00Z"
+              },
+              "noticeExhibitId": "019d2a02-0700-7000-8000-000000000002",
+              "noticeSentAt": "2026-10-15T14:00:00Z"
+            }
+          ]
+        }
+      ],
+      "retention": {
+        "retentionClass": "permis-dossier",
+        "scheduleRef": "calendrier-exemple-2026-regle-114",
+        "lastDocumentDate": "2026-10-29"
+      },
+      "createdAt": "2026-10-05T13:00:00Z",
+      "updatedAt": "2026-10-29T15:00:00Z"
+    }
+  ],
+  "participants": [
+    {
+      "id": "019d2a02-0500-7000-8000-000000000001",
+      "caseId": "019d2a02-0300-7000-8000-000000000001",
+      "role": "applicant",
+      "partyId": "019d2a02-0200-7000-8000-000000000001",
+      "validity": {
+        "start": "2026-10-05T13:00:00Z"
+      },
+      "assurance": "verified",
+      "language": "fr",
+      "contactPreference": "email",
+      "createdAt": "2026-10-05T13:00:00Z",
+      "updatedAt": "2026-10-07T13:00:00Z"
+    },
+    {
+      "id": "019d2a02-0500-7000-8000-000000000002",
+      "caseId": "019d2a02-0300-7000-8000-000000000001",
+      "role": "handler",
+      "actorId": "agent-permis-0218",
+      "validity": {
+        "start": "2026-10-05T13:00:00Z"
+      },
+      "createdAt": "2026-10-05T13:00:00Z",
+      "updatedAt": "2026-10-05T13:00:00Z"
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "019d2a02-0700-7000-8000-000000000001",
+      "caseId": "019d2a02-0300-7000-8000-000000000001",
+      "number": "P-1",
+      "kind": "application-attachment",
+      "versions": [
+        {
+          "version": 1,
+          "documentUri": "https://documents.example.org/store/019d2a02-07a0-7000-8000-000000000001",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "6c02f25c35d7a245a3b69b127cdc92f173ac667ee1896cb6d16b3a847c98404a"
+          },
+          "mediaType": "application/pdf",
+          "registeredAt": "2026-10-02T13:00:00Z"
+        }
+      ],
+      "provenance": {
+        "producedBy": "person",
+        "suppliedBy": {
+          "actorId": "acct-200101",
+          "role": "applicant",
+          "subjectPartyId": "019d2a02-0200-7000-8000-000000000001",
+          "assurance": "verified",
+          "actingPartyId": "019d2a02-0200-7000-8000-000000000001",
+          "authorityCheckedAt": "2026-10-29T15:00:00Z"
+        },
+        "channel": "digital",
+        "receivedAt": "2026-10-02T13:00:00Z",
+        "suppliedByParticipantId": "019d2a02-0500-7000-8000-000000000001"
+      },
+      "visibility": "parties",
+      "createdAt": "2026-10-02T13:00:00Z",
+      "updatedAt": "2026-10-02T13:00:00Z",
+      "applicationAttachment": {
+        "attachmentId": "019d2a02-0420-7000-8000-000000000001",
+        "version": 1,
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "6c02f25c35d7a245a3b69b127cdc92f173ac667ee1896cb6d16b3a847c98404a"
+        }
+      }
+    },
+    {
+      "id": "019d2a02-0700-7000-8000-000000000002",
+      "caseId": "019d2a02-0300-7000-8000-000000000001",
+      "number": "P-2",
+      "kind": "notice",
+      "versions": [
+        {
+          "version": 1,
+          "documentUri": "https://documents.example.org/store/019d2a02-07a0-7000-8000-000000000002",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "f4cceafde11956d44c6f6dcb3f310494b0de819828257560265cf71bc94ddcf8"
+          },
+          "mediaType": "application/pdf",
+          "registeredAt": "2026-10-15T14:00:00Z"
+        }
+      ],
+      "provenance": {
+        "producedBy": "person",
+        "suppliedBy": {
+          "actorId": "agent-permis-0218",
+          "role": "staff",
+          "subjectPartyId": "019d2a02-0200-7000-8000-000000000001",
+          "assurance": "verified",
+          "actingPartyId": "019d2a02-0200-7000-8000-000000000002",
+          "authorityCheckedAt": "2026-10-15T14:00:00Z"
+        },
+        "channel": "email",
+        "receivedAt": "2026-10-15T14:00:00Z"
+      },
+      "visibility": "parties",
+      "createdAt": "2026-10-15T14:00:00Z",
+      "updatedAt": "2026-10-15T14:00:00Z",
+      "disclosures": [
+        {
+          "participantId": "019d2a02-0500-7000-8000-000000000001",
+          "at": "2026-10-15T14:00:00Z",
+          "channel": "email",
+          "by": {
+            "actorId": "agent-permis-0218",
+            "role": "staff",
+            "subjectPartyId": "019d2a02-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a02-0200-7000-8000-000000000002",
+            "authorityCheckedAt": "2026-10-15T14:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "019d2a02-0700-7000-8000-000000000003",
+      "caseId": "019d2a02-0300-7000-8000-000000000001",
+      "number": "P-3",
+      "kind": "application-attachment",
+      "versions": [
+        {
+          "version": 1,
+          "documentUri": "https://documents.example.org/store/019d2a02-07a0-7000-8000-000000000003",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "0d4b9d9c3420702371a179e5d18d757154368bbcdc26f48eb09e92e06ff8a8b5"
+          },
+          "mediaType": "application/pdf",
+          "registeredAt": "2026-10-29T15:00:00Z"
+        }
+      ],
+      "provenance": {
+        "producedBy": "person",
+        "suppliedBy": {
+          "actorId": "acct-200101",
+          "role": "applicant",
+          "subjectPartyId": "019d2a02-0200-7000-8000-000000000001",
+          "assurance": "verified",
+          "actingPartyId": "019d2a02-0200-7000-8000-000000000001",
+          "authorityCheckedAt": "2026-10-29T15:00:00Z"
+        },
+        "channel": "digital",
+        "receivedAt": "2026-10-29T15:00:00Z",
+        "suppliedByParticipantId": "019d2a02-0500-7000-8000-000000000001"
+      },
+      "visibility": "parties",
+      "createdAt": "2026-10-29T15:00:00Z",
+      "updatedAt": "2026-10-29T15:00:00Z",
+      "applicationAttachment": {
+        "attachmentId": "019d2a02-0420-7000-8000-000000000002",
+        "version": 1,
+        "digest": {
+          "algorithm": "sha-256",
+          "value": "0d4b9d9c3420702371a179e5d18d757154368bbcdc26f48eb09e92e06ff8a8b5"
+        }
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "019d2a02-0800-7000-8000-000000000001",
+      "caseId": "019d2a02-0300-7000-8000-000000000001",
+      "type": "assess-application",
+      "assigneeRole": "handler",
+      "assigneeActorId": "agent-permis-0218",
+      "state": "in-progress",
+      "stateHistory": [
+        {
+          "state": "open",
+          "at": "2026-10-06T14:00:00Z",
+          "actor": {
+            "actorId": "agent-permis-0218",
+            "role": "staff",
+            "subjectPartyId": "019d2a02-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a02-0200-7000-8000-000000000002",
+            "authorityCheckedAt": "2026-10-15T14:00:00Z"
+          },
+          "reason": "case-plan"
+        },
+        {
+          "state": "in-progress",
+          "at": "2026-10-29T16:00:00Z",
+          "actor": {
+            "actorId": "agent-permis-0218",
+            "role": "staff",
+            "subjectPartyId": "019d2a02-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a02-0200-7000-8000-000000000002",
+            "authorityCheckedAt": "2026-10-15T14:00:00Z"
+          },
+          "reason": "file-complete"
+        }
+      ],
+      "addedBy": {
+        "actorId": "agent-permis-0218",
+        "role": "staff",
+        "subjectPartyId": "019d2a02-0200-7000-8000-000000000001",
+        "assurance": "verified",
+        "actingPartyId": "019d2a02-0200-7000-8000-000000000002",
+        "authorityCheckedAt": "2026-10-15T14:00:00Z"
+      },
+      "createdAt": "2026-10-06T14:00:00Z",
+      "updatedAt": "2026-10-29T16:00:00Z"
+    }
+  ],
+  "accommodationRequests": [
+    {
+      "id": "019d2a02-0570-7000-8000-000000000001",
+      "caseId": "019d2a02-0300-7000-8000-000000000001",
+      "participantId": "019d2a02-0500-7000-8000-000000000001",
+      "needCategory": "hearing",
+      "measure": "written-contact-only",
+      "requestedAt": "2026-10-06T15:00:00Z",
+      "outcome": "granted",
+      "decidedAt": "2026-10-07T13:00:00Z",
+      "decidedBy": {
+        "actorId": "agent-permis-0218",
+        "role": "staff",
+        "subjectPartyId": "019d2a02-0200-7000-8000-000000000001",
+        "assurance": "verified",
+        "actingPartyId": "019d2a02-0200-7000-8000-000000000002",
+        "authorityCheckedAt": "2026-10-15T14:00:00Z"
+      },
+      "createdAt": "2026-10-06T15:00:00Z",
+      "updatedAt": "2026-10-07T13:00:00Z"
+    }
+  ],
+  "informationRequests": [
+    {
+      "id": "019d2a02-0430-7000-8000-000000000001",
+      "fileId": "019d2a02-0400-7000-8000-000000000001",
+      "fileVersionId": "019d2a02-0410-7000-8000-000000000001",
+      "reason": "incomplete",
+      "items": [
+        {
+          "questionId": "proofOfInsurance"
+        }
+      ],
+      "deadline": {
+        "calendar": "ca-qc",
+        "calendarVersion": "0.1.0",
+        "startDate": "2026-10-15",
+        "periodDays": 30,
+        "rawDate": "2026-11-14",
+        "date": "2026-11-16"
+      },
+      "clockEffects": [
+        {
+          "clock": "decision-standard",
+          "effect": "suspend"
+        }
+      ],
+      "openedAt": "2026-10-15T14:00:00Z",
+      "openedBy": {
+        "actorId": "agent-permis-0218",
+        "role": "staff",
+        "subjectPartyId": "019d2a02-0200-7000-8000-000000000001",
+        "assurance": "verified",
+        "actingPartyId": "019d2a02-0200-7000-8000-000000000002",
+        "authorityCheckedAt": "2026-10-15T14:00:00Z"
+      },
+      "status": "resolved",
+      "resolvedAt": "2026-10-29T15:00:00Z",
+      "resolvedByVersionId": "019d2a02-0410-7000-8000-000000000002"
+    }
+  ],
+  "applicationStatus": [
+    {
+      "fileId": "019d2a02-0400-7000-8000-000000000001",
+      "label": "in-progress",
+      "since": "2026-10-29T15:00:00Z",
+      "updatedAt": "2026-10-29T15:00:00Z",
+      "reference": "H3XW-7R5D-K",
+      "receivedAt": "2026-10-02T13:00:00Z",
+      "handlingBodyPartyId": "019d2a02-0100-7000-8000-000000000001",
+      "expectedDecisionDate": "2026-12-18"
+    }
+  ]
+}

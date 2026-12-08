@@ -1,0 +1,209 @@
+{
+  "@context": {
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "dct": "http://purl.org/dc/terms/"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/case-hearing-formats",
+      "@type": "skos:ConceptScheme",
+      "owl:versionInfo": "0.1.0",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Hearing formats",
+          "@language": "en"
+        },
+        {
+          "@value": "Modes d’audience",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "How a hearing or a session takes place (CAS-092).",
+          "@language": "en"
+        },
+        {
+          "@value": "Comment se tient une audience ou une séance (CAS-092).",
+          "@language": "fr"
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/case-hearing-formats/concepts/in-person"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-hearing-formats/concepts/video"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-hearing-formats/concepts/telephone"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-hearing-formats/concepts/written"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-hearing-formats/concepts/hybrid"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-hearing-formats/concepts/in-person",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-hearing-formats"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-hearing-formats"
+      },
+      "skos:notation": "in-person",
+      "skos:prefLabel": [
+        {
+          "@value": "In person",
+          "@language": "en"
+        },
+        {
+          "@value": "En personne",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The participants meet in one place.",
+          "@language": "en"
+        },
+        {
+          "@value": "Les participants se réunissent en un même lieu.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-hearing-formats/concepts/video",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-hearing-formats"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-hearing-formats"
+      },
+      "skos:notation": "video",
+      "skos:prefLabel": [
+        {
+          "@value": "Video",
+          "@language": "en"
+        },
+        {
+          "@value": "Par vidéoconférence",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The participants meet by videoconference.",
+          "@language": "en"
+        },
+        {
+          "@value": "Les participants se réunissent par vidéoconférence.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-hearing-formats/concepts/telephone",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-hearing-formats"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-hearing-formats"
+      },
+      "skos:notation": "telephone",
+      "skos:prefLabel": [
+        {
+          "@value": "Telephone",
+          "@language": "en"
+        },
+        {
+          "@value": "Par téléphone",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The participants meet by telephone.",
+          "@language": "en"
+        },
+        {
+          "@value": "Les participants se réunissent par téléphone.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-hearing-formats/concepts/written",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-hearing-formats"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-hearing-formats"
+      },
+      "skos:notation": "written",
+      "skos:prefLabel": [
+        {
+          "@value": "Written",
+          "@language": "en"
+        },
+        {
+          "@value": "Par écrit",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The participants make their case in writing, without a meeting.",
+          "@language": "en"
+        },
+        {
+          "@value": "Les participants font valoir leurs arguments par écrit, sans réunion.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-hearing-formats/concepts/hybrid",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-hearing-formats"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-hearing-formats"
+      },
+      "skos:notation": "hybrid",
+      "skos:prefLabel": [
+        {
+          "@value": "Hybrid",
+          "@language": "en"
+        },
+        {
+          "@value": "Hybride",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Some participants meet in one place and others join remotely.",
+          "@language": "en"
+        },
+        {
+          "@value": "Certains participants se réunissent en un lieu et d’autres se joignent à distance.",
+          "@language": "fr"
+        }
+      ]
+    }
+  ]
+}

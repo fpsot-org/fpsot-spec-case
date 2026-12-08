@@ -1,0 +1,1026 @@
+{
+  "caseTypes": [
+    {
+      "code": "recours-exemple",
+      "version": "1.0.0",
+      "status": "active",
+      "title": {
+        "en": "Example recourse before a tribunal",
+        "fr": "Recours d’exemple devant un tribunal"
+      },
+      "deployingBodyPartyId": "019d2a03-0100-7000-8000-000000000001",
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-qc",
+          "version": "0.1.0"
+        }
+      ],
+      "regime": "adjudicative",
+      "regimeRule": "lja-adjudicative",
+      "roles": [
+        "applicant",
+        "respondent",
+        "representative",
+        "member",
+        "interpreter",
+        "witness"
+      ],
+      "exhibitKinds": [
+        "notice",
+        "declaration",
+        "evidence",
+        "submission",
+        "recording",
+        "minutes",
+        "decision-notice"
+      ],
+      "taskTypes": [
+        {
+          "code": "prepare-hearing",
+          "discretionary": false
+        }
+      ],
+      "clocks": [
+        {
+          "code": "deliberation",
+          "kind": "statutory",
+          "scope": "case",
+          "owedBy": "body",
+          "period": "P3M",
+          "startEvent": "taken-under-advisement",
+          "stopEvent": "decision-linked",
+          "legalSource": {
+            "uri": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3#se:146",
+            "otherLanguageUris": [
+              "https://www.legisquebec.gouv.qc.ca/en/document/cs/J-3#se:146"
+            ]
+          },
+          "calendar": "ca-qc",
+          "expiryEffectRule": "no-deemed-decision",
+          "suspensionAllowed": false,
+          "extensionAllowed": true,
+          "maxExtensionDays": 90,
+          "extensionRule": "deliberation-extension"
+        }
+      ],
+      "decisionTypes": [
+        {
+          "code": "recours-exemple",
+          "version": "1.0.0"
+        }
+      ],
+      "hearingPolicy": "taq-hearing",
+      "orderGrounds": [
+        "public-order",
+        "protection-of-confidentiality"
+      ],
+      "representationRule": "bar-act-tribunal",
+      "confidentialityLevel": "parties",
+      "retentionClass": "dossier-tribunal",
+      "retentionScheduleRef": "calendrier-exemple-tribunal-regle-12"
+    }
+  ],
+  "cases": [
+    {
+      "id": "019d2a03-0300-7000-8000-000000000001",
+      "reference": "R8VK-3T6A-5",
+      "caseType": "recours-exemple",
+      "caseTypeVersion": "1.0.0",
+      "handlingBodyPartyId": "019d2a03-0100-7000-8000-000000000001",
+      "subjectPartyIds": [
+        "019d2a03-0200-7000-8000-000000000001"
+      ],
+      "openingCause": "appeal",
+      "openedAt": "2026-09-28T13:00:00Z",
+      "state": "closed",
+      "stateHistory": [
+        {
+          "state": "open",
+          "at": "2026-09-28T13:00:00Z",
+          "actor": {
+            "actorId": "svc-case",
+            "role": "service",
+            "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+            "assurance": "verified"
+          },
+          "reason": "recourse-filed"
+        },
+        {
+          "state": "in-progress",
+          "at": "2026-09-30T13:00:00Z",
+          "actor": {
+            "actorId": "greffe-0010",
+            "role": "staff",
+            "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a03-0200-7000-8000-000000000008",
+            "authorityCheckedAt": "2026-10-01T13:00:00Z"
+          },
+          "reason": "file-received"
+        },
+        {
+          "state": "awaiting-decision",
+          "at": "2026-11-12T19:00:00Z",
+          "actor": {
+            "actorId": "membre-0158",
+            "role": "staff",
+            "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a03-0200-7000-8000-000000000007",
+            "authorityCheckedAt": "2026-11-12T14:00:00Z"
+          },
+          "reason": "taken-under-advisement"
+        },
+        {
+          "state": "decided",
+          "at": "2026-11-30T15:00:00Z",
+          "actor": {
+            "actorId": "membre-0158",
+            "role": "staff",
+            "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a03-0200-7000-8000-000000000007",
+            "authorityCheckedAt": "2026-11-12T14:00:00Z"
+          },
+          "reason": "decision-linked",
+          "decisionRecordId": "019d2a03-0dec-7000-8000-000000000001",
+          "resultKind": "decided",
+          "outcome": "partly-granted"
+        },
+        {
+          "state": "closed",
+          "at": "2026-12-01T13:00:00Z",
+          "actor": {
+            "actorId": "greffe-0010",
+            "role": "staff",
+            "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a03-0200-7000-8000-000000000008",
+            "authorityCheckedAt": "2026-10-01T13:00:00Z"
+          },
+          "reason": "decision-notified",
+          "closureReason": "decided",
+          "noticeExhibitId": "019d2a03-0700-7000-8000-000000000007"
+        }
+      ],
+      "ownerHistory": [
+        {
+          "owner": {
+            "kind": "queue",
+            "queueCode": "affaires-sociales",
+            "unitPartyId": "019d2a03-0100-7000-8000-000000000001"
+          },
+          "at": "2026-09-28T13:00:00Z",
+          "actor": {
+            "actorId": "svc-case",
+            "role": "service",
+            "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+            "assurance": "verified"
+          },
+          "reason": "new-case"
+        },
+        {
+          "owner": {
+            "kind": "person",
+            "actorId": "membre-0044"
+          },
+          "at": "2026-10-02T13:00:00Z",
+          "actor": {
+            "actorId": "greffe-0010",
+            "role": "staff",
+            "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a03-0200-7000-8000-000000000008",
+            "authorityCheckedAt": "2026-10-01T13:00:00Z"
+          },
+          "reason": "member-assigned"
+        },
+        {
+          "owner": {
+            "kind": "person",
+            "actorId": "membre-0158"
+          },
+          "at": "2026-10-08T14:00:00Z",
+          "actor": {
+            "actorId": "greffe-0010",
+            "role": "staff",
+            "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a03-0200-7000-8000-000000000008",
+            "authorityCheckedAt": "2026-10-01T13:00:00Z"
+          },
+          "reason": "member-recused"
+        }
+      ],
+      "milestones": [
+        {
+          "code": "hearing-held",
+          "at": "2026-11-12T19:00:00Z"
+        }
+      ],
+      "firstActionAt": "2026-09-30T13:00:00Z",
+      "closures": [
+        {
+          "at": "2026-12-01T13:00:00Z",
+          "reason": "decided",
+          "noticeExhibitId": "019d2a03-0700-7000-8000-000000000007",
+          "decisionRecordId": "019d2a03-0dec-7000-8000-000000000001"
+        }
+      ],
+      "confidentialityLevel": "restricted",
+      "clocks": [
+        {
+          "code": "deliberation",
+          "scope": "case",
+          "owedBy": "body",
+          "expiryEffect": "none",
+          "history": {
+            "code": "deliberation",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-11-12T19:00:00Z"
+              },
+              {
+                "change": "stopped",
+                "at": "2026-11-30T15:00:00Z"
+              }
+            ]
+          },
+          "deadline": {
+            "date": "2027-02-12",
+            "recordedAt": "2026-11-12T19:00:00Z",
+            "referral": {
+              "code": "no-day-count",
+              "referredAt": "2026-11-12T19:00:00Z",
+              "setBy": {
+                "actorId": "greffe-0010",
+                "role": "staff",
+                "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+                "assurance": "verified",
+                "actingPartyId": "019d2a03-0200-7000-8000-000000000008",
+                "authorityCheckedAt": "2026-10-01T13:00:00Z"
+              },
+              "setAt": "2026-11-13T13:00:00Z"
+            }
+          }
+        }
+      ],
+      "decisionLinks": [
+        {
+          "decisionRecordId": "019d2a03-0dec-7000-8000-000000000001",
+          "decisionType": "recours-exemple",
+          "linkedAt": "2026-11-30T15:00:00Z",
+          "linkedBy": {
+            "actorId": "membre-0158",
+            "role": "staff",
+            "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a03-0200-7000-8000-000000000007",
+            "authorityCheckedAt": "2026-11-12T14:00:00Z"
+          },
+          "resultKind": "decided",
+          "outcome": "partly-granted",
+          "adverse": true,
+          "reliedOnExhibitIds": [
+            "019d2a03-0700-7000-8000-000000000003",
+            "019d2a03-0700-7000-8000-000000000004"
+          ]
+        }
+      ],
+      "retention": {
+        "retentionClass": "dossier-tribunal",
+        "scheduleRef": "calendrier-exemple-tribunal-regle-12",
+        "closedAt": "2026-12-01T13:00:00Z",
+        "lastDocumentDate": "2026-11-30",
+        "finalDisposition": "keep"
+      },
+      "createdAt": "2026-09-28T13:00:00Z",
+      "updatedAt": "2026-12-01T13:00:00Z"
+    }
+  ],
+  "participants": [
+    {
+      "id": "019d2a03-0500-7000-8000-000000000001",
+      "caseId": "019d2a03-0300-7000-8000-000000000001",
+      "role": "applicant",
+      "partyId": "019d2a03-0200-7000-8000-000000000001",
+      "validity": {
+        "start": "2026-09-28T13:00:00Z"
+      },
+      "language": "fr",
+      "contactPreference": "email",
+      "createdAt": "2026-09-28T13:00:00Z",
+      "updatedAt": "2026-09-28T13:00:00Z"
+    },
+    {
+      "id": "019d2a03-0500-7000-8000-000000000002",
+      "caseId": "019d2a03-0300-7000-8000-000000000001",
+      "role": "representative",
+      "partyId": "019d2a03-0200-7000-8000-000000000002",
+      "principalParticipantId": "019d2a03-0500-7000-8000-000000000001",
+      "validity": {
+        "start": "2026-09-28T13:00:00Z"
+      },
+      "representation": {
+        "kind": "iam-representation",
+        "representationId": "rep-300202-300101",
+        "category": "lawyer",
+        "scope": [
+          "advise",
+          "file",
+          "plead",
+          "receive-notices"
+        ],
+        "paid": true,
+        "credentialCheckedAt": "2026-09-29T13:00:00Z"
+      },
+      "createdAt": "2026-09-28T13:00:00Z",
+      "updatedAt": "2026-09-29T13:00:00Z"
+    },
+    {
+      "id": "019d2a03-0500-7000-8000-000000000003",
+      "caseId": "019d2a03-0300-7000-8000-000000000001",
+      "role": "respondent",
+      "partyId": "019d2a03-0100-7000-8000-000000000002",
+      "validity": {
+        "start": "2026-09-28T13:00:00Z"
+      },
+      "createdAt": "2026-09-28T13:00:00Z",
+      "updatedAt": "2026-09-28T13:00:00Z"
+    },
+    {
+      "id": "019d2a03-0500-7000-8000-000000000004",
+      "caseId": "019d2a03-0300-7000-8000-000000000001",
+      "role": "representative",
+      "partyId": "019d2a03-0200-7000-8000-000000000005",
+      "principalParticipantId": "019d2a03-0500-7000-8000-000000000003",
+      "validity": {
+        "start": "2026-09-28T13:00:00Z"
+      },
+      "representation": {
+        "kind": "statutory",
+        "legalSource": {
+          "uri": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1#se:129"
+        },
+        "category": "officer-of-body",
+        "scope": [
+          "file",
+          "receive-notices"
+        ]
+      },
+      "createdAt": "2026-09-28T13:00:00Z",
+      "updatedAt": "2026-09-28T13:00:00Z"
+    },
+    {
+      "id": "019d2a03-0500-7000-8000-000000000005",
+      "caseId": "019d2a03-0300-7000-8000-000000000001",
+      "role": "member",
+      "actorId": "membre-0044",
+      "validity": {
+        "start": "2026-10-02T13:00:00Z",
+        "end": "2026-10-08T13:00:00Z"
+      },
+      "createdAt": "2026-10-02T13:00:00Z",
+      "updatedAt": "2026-10-08T13:00:00Z"
+    },
+    {
+      "id": "019d2a03-0500-7000-8000-000000000006",
+      "caseId": "019d2a03-0300-7000-8000-000000000001",
+      "role": "member",
+      "actorId": "membre-0158",
+      "validity": {
+        "start": "2026-10-08T14:00:00Z"
+      },
+      "createdAt": "2026-10-08T14:00:00Z",
+      "updatedAt": "2026-10-08T14:00:00Z"
+    },
+    {
+      "id": "019d2a03-0500-7000-8000-000000000007",
+      "caseId": "019d2a03-0300-7000-8000-000000000001",
+      "role": "witness",
+      "partyId": "019d2a03-0200-7000-8000-000000000003",
+      "validity": {
+        "start": "2026-10-21T13:00:00Z"
+      },
+      "language": "en",
+      "createdAt": "2026-10-21T13:00:00Z",
+      "updatedAt": "2026-10-21T13:00:00Z"
+    },
+    {
+      "id": "019d2a03-0500-7000-8000-000000000008",
+      "caseId": "019d2a03-0300-7000-8000-000000000001",
+      "role": "interpreter",
+      "partyId": "019d2a03-0200-7000-8000-000000000004",
+      "validity": {
+        "start": "2026-10-21T13:00:00Z"
+      },
+      "createdAt": "2026-10-21T13:00:00Z",
+      "updatedAt": "2026-10-21T13:00:00Z"
+    }
+  ],
+  "recusals": [
+    {
+      "id": "019d2a03-0540-7000-8000-000000000001",
+      "caseId": "019d2a03-0300-7000-8000-000000000001",
+      "actorId": "membre-0044",
+      "participantId": "019d2a03-0500-7000-8000-000000000005",
+      "kind": "declared",
+      "ground": "prior-involvement",
+      "at": "2026-10-08T13:00:00Z",
+      "outcome": "upheld",
+      "decidedAt": "2026-10-08T13:00:00Z",
+      "declarationExhibitId": "019d2a03-0700-7000-8000-000000000002",
+      "createdAt": "2026-10-08T13:00:00Z",
+      "updatedAt": "2026-10-08T13:00:00Z"
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "019d2a03-0700-7000-8000-000000000001",
+      "caseId": "019d2a03-0300-7000-8000-000000000001",
+      "number": "T-1",
+      "kind": "notice",
+      "versions": [
+        {
+          "version": 1,
+          "documentUri": "https://documents.example.org/store/019d2a03-07a0-7000-8000-000000000001",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "03e3693683d55ea6c9b26b0f41a2fec8b64dba6e592945a86ff5f8ee4e905591"
+          },
+          "mediaType": "application/pdf",
+          "registeredAt": "2026-10-01T13:00:00Z"
+        }
+      ],
+      "provenance": {
+        "producedBy": "person",
+        "suppliedBy": {
+          "actorId": "greffe-0010",
+          "role": "staff",
+          "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+          "assurance": "verified",
+          "actingPartyId": "019d2a03-0200-7000-8000-000000000008",
+          "authorityCheckedAt": "2026-10-01T13:00:00Z"
+        },
+        "channel": "email",
+        "receivedAt": "2026-10-01T13:00:00Z"
+      },
+      "visibility": "parties",
+      "createdAt": "2026-10-01T13:00:00Z",
+      "updatedAt": "2026-10-01T13:00:00Z",
+      "disclosures": [
+        {
+          "participantId": "019d2a03-0500-7000-8000-000000000001",
+          "at": "2026-10-01T13:00:00Z",
+          "channel": "email",
+          "by": {
+            "actorId": "greffe-0010",
+            "role": "staff",
+            "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a03-0200-7000-8000-000000000008",
+            "authorityCheckedAt": "2026-10-01T13:00:00Z"
+          }
+        },
+        {
+          "participantId": "019d2a03-0500-7000-8000-000000000003",
+          "at": "2026-10-01T13:00:00Z",
+          "channel": "email",
+          "by": {
+            "actorId": "greffe-0010",
+            "role": "staff",
+            "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a03-0200-7000-8000-000000000008",
+            "authorityCheckedAt": "2026-10-01T13:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "019d2a03-0700-7000-8000-000000000002",
+      "caseId": "019d2a03-0300-7000-8000-000000000001",
+      "number": "T-2",
+      "kind": "declaration",
+      "versions": [
+        {
+          "version": 1,
+          "documentUri": "https://documents.example.org/store/019d2a03-07a0-7000-8000-000000000002",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "4350e32cd2306415919eec77239c45c6fbc766cb3cc4999efd02445ad0fc26a6"
+          },
+          "mediaType": "application/pdf",
+          "registeredAt": "2026-10-08T13:00:00Z"
+        }
+      ],
+      "provenance": {
+        "producedBy": "person",
+        "suppliedBy": {
+          "actorId": "membre-0044",
+          "role": "staff",
+          "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+          "assurance": "verified",
+          "actingPartyId": "019d2a03-0200-7000-8000-000000000006",
+          "authorityCheckedAt": "2026-10-08T13:00:00Z"
+        },
+        "channel": "digital",
+        "receivedAt": "2026-10-08T13:00:00Z"
+      },
+      "visibility": "parties",
+      "createdAt": "2026-10-08T13:00:00Z",
+      "updatedAt": "2026-10-08T13:00:00Z",
+      "disclosures": [
+        {
+          "participantId": "019d2a03-0500-7000-8000-000000000001",
+          "at": "2026-10-08T13:30:00Z",
+          "channel": "email",
+          "by": {
+            "actorId": "greffe-0010",
+            "role": "staff",
+            "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a03-0200-7000-8000-000000000008",
+            "authorityCheckedAt": "2026-10-01T13:00:00Z"
+          }
+        },
+        {
+          "participantId": "019d2a03-0500-7000-8000-000000000003",
+          "at": "2026-10-08T13:30:00Z",
+          "channel": "email",
+          "by": {
+            "actorId": "greffe-0010",
+            "role": "staff",
+            "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a03-0200-7000-8000-000000000008",
+            "authorityCheckedAt": "2026-10-01T13:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "019d2a03-0700-7000-8000-000000000003",
+      "caseId": "019d2a03-0300-7000-8000-000000000001",
+      "number": "T-3",
+      "kind": "evidence",
+      "versions": [
+        {
+          "version": 1,
+          "documentUri": "https://documents.example.org/store/019d2a03-07a0-7000-8000-000000000003",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "1c21459586f68a090ae1947bee5f138e84c5339b7f790288b1f2faacf4e26eb9"
+          },
+          "mediaType": "application/pdf",
+          "registeredAt": "2026-10-21T13:00:00Z"
+        }
+      ],
+      "provenance": {
+        "producedBy": "person",
+        "suppliedBy": {
+          "actorId": "acct-300202",
+          "role": "representative",
+          "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+          "assurance": "verified",
+          "actingPartyId": "019d2a03-0200-7000-8000-000000000002",
+          "authorityCheckedAt": "2026-10-21T13:00:00Z",
+          "representationId": "rep-300202-300101"
+        },
+        "channel": "digital",
+        "receivedAt": "2026-10-21T13:00:00Z",
+        "suppliedByParticipantId": "019d2a03-0500-7000-8000-000000000002"
+      },
+      "visibility": "restricted",
+      "createdAt": "2026-10-21T13:00:00Z",
+      "updatedAt": "2026-10-21T13:00:00Z",
+      "disclosures": [
+        {
+          "participantId": "019d2a03-0500-7000-8000-000000000003",
+          "at": "2026-10-21T14:00:00Z",
+          "channel": "email",
+          "by": {
+            "actorId": "greffe-0010",
+            "role": "staff",
+            "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a03-0200-7000-8000-000000000008",
+            "authorityCheckedAt": "2026-10-01T13:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "019d2a03-0700-7000-8000-000000000004",
+      "caseId": "019d2a03-0300-7000-8000-000000000001",
+      "number": "T-4",
+      "kind": "evidence",
+      "versions": [
+        {
+          "version": 1,
+          "documentUri": "https://documents.example.org/store/019d2a03-07a0-7000-8000-000000000004",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "15d44c6ae7fd9cb434344502341dcf2bfa6534a0c61c7a2b95fe4dcc68561ac8"
+          },
+          "mediaType": "application/pdf",
+          "registeredAt": "2026-09-30T13:00:00Z"
+        }
+      ],
+      "provenance": {
+        "producedBy": "person",
+        "suppliedBy": {
+          "actorId": "agent-ministere-0301",
+          "role": "staff",
+          "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+          "assurance": "verified",
+          "actingPartyId": "019d2a03-0200-7000-8000-000000000005",
+          "authorityCheckedAt": "2026-09-30T13:00:00Z"
+        },
+        "channel": "digital",
+        "receivedAt": "2026-09-30T13:00:00Z",
+        "suppliedByParticipantId": "019d2a03-0500-7000-8000-000000000004"
+      },
+      "visibility": "parties",
+      "createdAt": "2026-09-30T13:00:00Z",
+      "updatedAt": "2026-09-30T13:00:00Z",
+      "disclosures": [
+        {
+          "participantId": "019d2a03-0500-7000-8000-000000000001",
+          "at": "2026-09-30T14:00:00Z",
+          "channel": "email",
+          "by": {
+            "actorId": "greffe-0010",
+            "role": "staff",
+            "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a03-0200-7000-8000-000000000008",
+            "authorityCheckedAt": "2026-10-01T13:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "019d2a03-0700-7000-8000-000000000005",
+      "caseId": "019d2a03-0300-7000-8000-000000000001",
+      "number": "T-5",
+      "kind": "recording",
+      "versions": [
+        {
+          "version": 1,
+          "documentUri": "https://documents.example.org/store/019d2a03-07a0-7000-8000-000000000005",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "a9d3d066f1c1a58910521a927360fe58804b992b9cb9ef5ba89f058d5615322e"
+          },
+          "mediaType": "audio/mpeg",
+          "registeredAt": "2026-11-12T19:00:00Z"
+        }
+      ],
+      "provenance": {
+        "producedBy": "person",
+        "suppliedBy": {
+          "actorId": "greffe-0010",
+          "role": "staff",
+          "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+          "assurance": "verified",
+          "actingPartyId": "019d2a03-0200-7000-8000-000000000008",
+          "authorityCheckedAt": "2026-10-01T13:00:00Z"
+        },
+        "channel": "digital",
+        "receivedAt": "2026-11-12T19:00:00Z"
+      },
+      "visibility": "restricted",
+      "createdAt": "2026-11-12T19:00:00Z",
+      "updatedAt": "2026-11-12T19:00:00Z"
+    },
+    {
+      "id": "019d2a03-0700-7000-8000-000000000006",
+      "caseId": "019d2a03-0300-7000-8000-000000000001",
+      "number": "T-6",
+      "kind": "minutes",
+      "versions": [
+        {
+          "version": 1,
+          "documentUri": "https://documents.example.org/store/019d2a03-07a0-7000-8000-000000000006",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "4cae364457a9a67e8efa1c3fa3e2ac7298affbeac010a8f526043ad9f6db056e"
+          },
+          "mediaType": "application/pdf",
+          "registeredAt": "2026-11-12T19:00:00Z"
+        }
+      ],
+      "provenance": {
+        "producedBy": "person",
+        "suppliedBy": {
+          "actorId": "greffe-0010",
+          "role": "staff",
+          "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+          "assurance": "verified",
+          "actingPartyId": "019d2a03-0200-7000-8000-000000000008",
+          "authorityCheckedAt": "2026-10-01T13:00:00Z"
+        },
+        "channel": "digital",
+        "receivedAt": "2026-11-12T19:00:00Z"
+      },
+      "visibility": "parties",
+      "createdAt": "2026-11-12T19:00:00Z",
+      "updatedAt": "2026-11-12T19:00:00Z",
+      "disclosures": [
+        {
+          "participantId": "019d2a03-0500-7000-8000-000000000001",
+          "at": "2026-11-13T13:00:00Z",
+          "channel": "email",
+          "by": {
+            "actorId": "greffe-0010",
+            "role": "staff",
+            "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a03-0200-7000-8000-000000000008",
+            "authorityCheckedAt": "2026-10-01T13:00:00Z"
+          }
+        },
+        {
+          "participantId": "019d2a03-0500-7000-8000-000000000003",
+          "at": "2026-11-13T13:00:00Z",
+          "channel": "email",
+          "by": {
+            "actorId": "greffe-0010",
+            "role": "staff",
+            "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a03-0200-7000-8000-000000000008",
+            "authorityCheckedAt": "2026-10-01T13:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "019d2a03-0700-7000-8000-000000000007",
+      "caseId": "019d2a03-0300-7000-8000-000000000001",
+      "number": "T-7",
+      "kind": "decision-notice",
+      "versions": [
+        {
+          "version": 1,
+          "documentUri": "https://documents.example.org/store/019d2a03-07a0-7000-8000-000000000007",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "9bba5687033843d1cdffa1e1293d516616fcedd57ca0342df4fb06d03cc0c3ed"
+          },
+          "mediaType": "application/pdf",
+          "registeredAt": "2026-11-30T15:00:00Z"
+        }
+      ],
+      "provenance": {
+        "producedBy": "person",
+        "suppliedBy": {
+          "actorId": "membre-0158",
+          "role": "staff",
+          "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+          "assurance": "verified",
+          "actingPartyId": "019d2a03-0200-7000-8000-000000000007",
+          "authorityCheckedAt": "2026-11-12T14:00:00Z"
+        },
+        "channel": "email",
+        "receivedAt": "2026-11-30T15:00:00Z"
+      },
+      "visibility": "parties",
+      "createdAt": "2026-11-30T15:00:00Z",
+      "updatedAt": "2026-11-30T15:00:00Z",
+      "disclosures": [
+        {
+          "participantId": "019d2a03-0500-7000-8000-000000000001",
+          "at": "2026-11-30T15:00:00Z",
+          "channel": "email",
+          "by": {
+            "actorId": "membre-0158",
+            "role": "staff",
+            "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a03-0200-7000-8000-000000000007",
+            "authorityCheckedAt": "2026-11-12T14:00:00Z"
+          }
+        },
+        {
+          "participantId": "019d2a03-0500-7000-8000-000000000003",
+          "at": "2026-11-30T15:00:00Z",
+          "channel": "email",
+          "by": {
+            "actorId": "membre-0158",
+            "role": "staff",
+            "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a03-0200-7000-8000-000000000007",
+            "authorityCheckedAt": "2026-11-12T14:00:00Z"
+          }
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "019d2a03-0800-7000-8000-000000000001",
+      "caseId": "019d2a03-0300-7000-8000-000000000001",
+      "type": "prepare-hearing",
+      "assigneeRole": "member",
+      "assigneeActorId": "membre-0158",
+      "state": "completed",
+      "stateHistory": [
+        {
+          "state": "open",
+          "at": "2026-10-08T14:00:00Z",
+          "actor": {
+            "actorId": "greffe-0010",
+            "role": "staff",
+            "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a03-0200-7000-8000-000000000008",
+            "authorityCheckedAt": "2026-10-01T13:00:00Z"
+          },
+          "reason": "case-plan"
+        },
+        {
+          "state": "completed",
+          "at": "2026-10-27T20:00:00Z",
+          "actor": {
+            "actorId": "membre-0158",
+            "role": "staff",
+            "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a03-0200-7000-8000-000000000007",
+            "authorityCheckedAt": "2026-11-12T14:00:00Z"
+          },
+          "reason": "file-read"
+        }
+      ],
+      "outcome": "ready",
+      "addedBy": {
+        "actorId": "greffe-0010",
+        "role": "staff",
+        "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+        "assurance": "verified",
+        "actingPartyId": "019d2a03-0200-7000-8000-000000000008",
+        "authorityCheckedAt": "2026-10-01T13:00:00Z"
+      },
+      "createdAt": "2026-10-08T14:00:00Z",
+      "updatedAt": "2026-10-27T20:00:00Z"
+    }
+  ],
+  "hearings": [
+    {
+      "id": "019d2a03-0900-7000-8000-000000000001",
+      "caseIds": [
+        "019d2a03-0300-7000-8000-000000000001"
+      ],
+      "kind": "merits",
+      "status": "held",
+      "format": "in-person",
+      "publicity": "private",
+      "publicityOrderId": "019d2a03-0940-7000-8000-000000000001",
+      "sessions": [
+        {
+          "id": "019d2a03-0910-7000-8000-000000000001",
+          "bookingId": "019d2a03-0b00-7000-8000-000000000001",
+          "startAt": "2026-10-28T13:30:00Z",
+          "status": "adjourned",
+          "panelParticipantIds": [
+            "019d2a03-0500-7000-8000-000000000006"
+          ],
+          "attendance": [
+            {
+              "participantId": "019d2a03-0500-7000-8000-000000000001",
+              "status": "present",
+              "format": "in-person",
+              "representedByParticipantId": "019d2a03-0500-7000-8000-000000000002"
+            },
+            {
+              "participantId": "019d2a03-0500-7000-8000-000000000002",
+              "status": "present",
+              "format": "in-person"
+            },
+            {
+              "participantId": "019d2a03-0500-7000-8000-000000000004",
+              "status": "present",
+              "format": "in-person"
+            }
+          ]
+        },
+        {
+          "id": "019d2a03-0910-7000-8000-000000000002",
+          "bookingId": "019d2a03-0b00-7000-8000-000000000002",
+          "startAt": "2026-11-12T14:00:00Z",
+          "status": "held",
+          "panelParticipantIds": [
+            "019d2a03-0500-7000-8000-000000000006"
+          ],
+          "attendance": [
+            {
+              "participantId": "019d2a03-0500-7000-8000-000000000001",
+              "status": "present",
+              "format": "in-person",
+              "representedByParticipantId": "019d2a03-0500-7000-8000-000000000002"
+            },
+            {
+              "participantId": "019d2a03-0500-7000-8000-000000000002",
+              "status": "present",
+              "format": "in-person"
+            },
+            {
+              "participantId": "019d2a03-0500-7000-8000-000000000004",
+              "status": "present",
+              "format": "in-person"
+            },
+            {
+              "participantId": "019d2a03-0500-7000-8000-000000000007",
+              "status": "present",
+              "format": "in-person"
+            },
+            {
+              "participantId": "019d2a03-0500-7000-8000-000000000008",
+              "status": "present",
+              "format": "in-person"
+            }
+          ]
+        }
+      ],
+      "languages": [
+        "fr"
+      ],
+      "interpretation": [
+        {
+          "participantId": "019d2a03-0500-7000-8000-000000000007",
+          "fromLanguage": "en",
+          "toLanguage": "fr",
+          "requestedAt": "2026-10-21T13:00:00Z",
+          "provided": true,
+          "interpreterParticipantId": "019d2a03-0500-7000-8000-000000000008"
+        }
+      ],
+      "adjournments": [
+        {
+          "sessionId": "019d2a03-0910-7000-8000-000000000001",
+          "at": "2026-10-28T14:00:00Z",
+          "requestedByParticipantId": "019d2a03-0500-7000-8000-000000000002",
+          "reason": "witness-unavailable",
+          "decidedBy": {
+            "actorId": "membre-0158",
+            "role": "staff",
+            "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a03-0200-7000-8000-000000000007",
+            "authorityCheckedAt": "2026-11-12T14:00:00Z"
+          },
+          "newSessionId": "019d2a03-0910-7000-8000-000000000002"
+        }
+      ],
+      "recordingExhibitIds": [
+        "019d2a03-0700-7000-8000-000000000005"
+      ],
+      "minutesExhibitId": "019d2a03-0700-7000-8000-000000000006",
+      "noticeExhibitId": "019d2a03-0700-7000-8000-000000000001",
+      "createdAt": "2026-10-01T13:00:00Z",
+      "updatedAt": "2026-11-12T19:00:00Z"
+    }
+  ],
+  "confidentialityOrders": [
+    {
+      "id": "019d2a03-0940-7000-8000-000000000001",
+      "caseId": "019d2a03-0300-7000-8000-000000000001",
+      "kind": "in-camera",
+      "scope": "hearing",
+      "scopeIds": [
+        "019d2a03-0900-7000-8000-000000000001"
+      ],
+      "ground": "protection-of-confidentiality",
+      "orderedBy": {
+        "actorId": "membre-0158",
+        "role": "staff",
+        "subjectPartyId": "019d2a03-0200-7000-8000-000000000001",
+        "assurance": "verified",
+        "actingPartyId": "019d2a03-0200-7000-8000-000000000007",
+        "authorityCheckedAt": "2026-11-12T14:00:00Z"
+      },
+      "orderedAt": "2026-10-28T13:35:00Z",
+      "statedInDecisionRecordId": "019d2a03-0dec-7000-8000-000000000001",
+      "createdAt": "2026-10-28T13:35:00Z",
+      "updatedAt": "2026-11-30T15:00:00Z"
+    }
+  ],
+  "statusProjections": [
+    {
+      "caseId": "019d2a03-0300-7000-8000-000000000001",
+      "reference": "R8VK-3T6A-5",
+      "label": "closed",
+      "since": "2026-12-01T13:00:00Z",
+      "handlingBodyPartyId": "019d2a03-0100-7000-8000-000000000001",
+      "updatedAt": "2026-12-01T13:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "@context": {
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "dct": "http://purl.org/dc/terms/"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/case-closure-reasons",
+      "@type": "skos:ConceptScheme",
+      "owl:versionInfo": "0.1.0",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Closure reasons of a case",
+          "@language": "en"
+        },
+        {
+          "@value": "Motifs de fermeture d’une affaire",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Why a case closed (CAS-034).",
+          "@language": "en"
+        },
+        {
+          "@value": "Pourquoi une affaire a été fermée (CAS-034).",
+          "@language": "fr"
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/case-closure-reasons/concepts/decided"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-closure-reasons/concepts/withdrawn"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-closure-reasons/concepts/abandoned"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-closure-reasons/concepts/agreement"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-closure-reasons/concepts/no-further-action"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-closure-reasons/concepts/merged"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-closure-reasons/concepts/entered-in-error"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-closure-reasons/concepts/decided",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-closure-reasons"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-closure-reasons"
+      },
+      "skos:notation": "decided",
+      "skos:prefLabel": [
+        {
+          "@value": "Decided",
+          "@language": "en"
+        },
+        {
+          "@value": "Décidée",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "A decision record ended the matter.",
+          "@language": "en"
+        },
+        {
+          "@value": "Un enregistrement de décision a réglé l’affaire.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-closure-reasons/concepts/withdrawn",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-closure-reasons"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-closure-reasons"
+      },
+      "skos:notation": "withdrawn",
+      "skos:prefLabel": [
+        {
+          "@value": "Withdrawn",
+          "@language": "en"
+        },
+        {
+          "@value": "Retirée",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The party who started the matter withdrew it.",
+          "@language": "en"
+        },
+        {
+          "@value": "La partie qui a lancé l’affaire l’a retirée.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-closure-reasons/concepts/abandoned",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-closure-reasons"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-closure-reasons"
+      },
+      "skos:notation": "abandoned",
+      "skos:prefLabel": [
+        {
+          "@value": "Abandoned",
+          "@language": "en"
+        },
+        {
+          "@value": "Abandonnée",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The party stopped taking part, and the body closed the case under its rules.",
+          "@language": "en"
+        },
+        {
+          "@value": "La partie a cessé de participer, et l’organisme a fermé l’affaire selon ses règles.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-closure-reasons/concepts/agreement",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-closure-reasons"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-closure-reasons"
+      },
+      "skos:notation": "agreement",
+      "skos:prefLabel": [
+        {
+          "@value": "Agreement",
+          "@language": "en"
+        },
+        {
+          "@value": "Entente",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The parties settled the matter.",
+          "@language": "en"
+        },
+        {
+          "@value": "Les parties ont réglé l’affaire.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-closure-reasons/concepts/no-further-action",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-closure-reasons"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-closure-reasons"
+      },
+      "skos:notation": "no-further-action",
+      "skos:prefLabel": [
+        {
+          "@value": "No further action",
+          "@language": "en"
+        },
+        {
+          "@value": "Sans suite",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The body closed the matter without a decision on it.",
+          "@language": "en"
+        },
+        {
+          "@value": "L’organisme a fermé l’affaire sans décision sur le fond.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-closure-reasons/concepts/merged",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-closure-reasons"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-closure-reasons"
+      },
+      "skos:notation": "merged",
+      "skos:prefLabel": [
+        {
+          "@value": "Merged",
+          "@language": "en"
+        },
+        {
+          "@value": "Jointe",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Another case took over the matter, under a merged-into link.",
+          "@language": "en"
+        },
+        {
+          "@value": "Une autre affaire a repris l’affaire, selon un lien merged-into.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-closure-reasons/concepts/entered-in-error",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-closure-reasons"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-closure-reasons"
+      },
+      "skos:notation": "entered-in-error",
+      "skos:prefLabel": [
+        {
+          "@value": "Entered in error",
+          "@language": "en"
+        },
+        {
+          "@value": "Créée par erreur",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Staff opened the case by mistake.",
+          "@language": "en"
+        },
+        {
+          "@value": "Le personnel a ouvert l’affaire par erreur.",
+          "@language": "fr"
+        }
+      ]
+    }
+  ]
+}

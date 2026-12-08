@@ -1,0 +1,16 @@
+{
+  "specversion": "1.0",
+  "id": "019d2a05-0e00-7000-8000-000000000002",
+  "source": "/v1/cases",
+  "type": "org.fpsot.case.decision.linked",
+  "time": "2026-11-10T09:00:00Z",
+  "datacontenttype": "application/json",
+  "subject": "019d2a05-0300-7000-8000-000000000001",
+  "dataschema": "https://fpsot.org/schemas/case/events/org.fpsot.case.decision.linked.schema.json",
+  "data": {
+    "caseId": "019d2a05-0300-7000-8000-000000000001",
+    "decisionRecordId": "019d2a05-0dec-7000-8000-000000000001",
+    "resultKind": "decided",
+    "linkedAt": "2026-11-10T09:00:00Z"
+  }
+}

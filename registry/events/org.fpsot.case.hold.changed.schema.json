@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fpsot.org/schemas/case/events/org.fpsot.case.hold.changed.schema.json",
+  "$comment": "SPDX-License-Identifier: Community-Spec-1.0. FPSOT case event data (CAS-121). The data holds identifiers, codes and instants only, never a party id, a reference number, a name, an address, a staff name or the outcome of a decision. A consumer reads the record by its id, with its own authority. The CloudEvents attributes follow API-101, and the subject is the id of the case.",
+  "title": "org.fpsot.case.hold.changed",
+  "description": "A hold on a case was placed or released (CAS-115, CAS-121).",
+  "type": "object",
+  "required": [
+    "caseId",
+    "holdId",
+    "kind",
+    "action",
+    "at"
+  ],
+  "properties": {
+    "caseId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The case (CAS-030)."
+    },
+    "holdId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The hold (CAS-115)."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "access-request",
+        "review-or-appeal",
+        "litigation",
+        "investigation",
+        "order"
+      ],
+      "description": "The kind of hold (CAS-115)."
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "placed",
+        "released"
+      ],
+      "description": "What happened (CAS-115)."
+    },
+    "at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$",
+      "description": "When (CAS-115)."
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,277 @@
+{
+  "@context": {
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "dct": "http://purl.org/dc/terms/"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds",
+      "@type": "skos:ConceptScheme",
+      "owl:versionInfo": "0.1.0",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Kinds of confidentiality orders",
+          "@language": "en"
+        },
+        {
+          "@value": "Genres d’ordonnances de confidentialité",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "What a confidentiality order of a case restricts (CAS-094).",
+          "@language": "en"
+        },
+        {
+          "@value": "Ce que restreint une ordonnance de confidentialité d’une affaire (CAS-094).",
+          "@language": "fr"
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/in-camera"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/non-publication"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/non-disclosure"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/non-broadcast"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/restricted-record"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/sealed-exhibit"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/anonymized-publication"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/in-camera",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds"
+      },
+      "skos:notation": "in-camera",
+      "skos:prefLabel": [
+        {
+          "@value": "In camera",
+          "@language": "en"
+        },
+        {
+          "@value": "Huis clos",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "A hearing or part of it takes place without the public.",
+          "@language": "en"
+        },
+        {
+          "@value": "Une audience ou une partie de celle-ci se tient sans le public.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/non-publication",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds"
+      },
+      "skos:notation": "non-publication",
+      "skos:prefLabel": [
+        {
+          "@value": "Non-publication",
+          "@language": "en"
+        },
+        {
+          "@value": "Non-publication",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Nobody may publish what the order names.",
+          "@language": "en"
+        },
+        {
+          "@value": "Personne ne peut publier ce que l’ordonnance désigne.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/non-disclosure",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds"
+      },
+      "skos:notation": "non-disclosure",
+      "skos:prefLabel": [
+        {
+          "@value": "Non-disclosure",
+          "@language": "en"
+        },
+        {
+          "@value": "Non-divulgation",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Some participants may not receive what the order names.",
+          "@language": "en"
+        },
+        {
+          "@value": "Certains participants ne peuvent recevoir ce que l’ordonnance désigne.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/non-broadcast",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds"
+      },
+      "skos:notation": "non-broadcast",
+      "skos:prefLabel": [
+        {
+          "@value": "Non-broadcast",
+          "@language": "en"
+        },
+        {
+          "@value": "Non-diffusion",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Nobody may broadcast what the order names.",
+          "@language": "en"
+        },
+        {
+          "@value": "Personne ne peut diffuser ce que l’ordonnance désigne.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/restricted-record",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds"
+      },
+      "skos:notation": "restricted-record",
+      "skos:prefLabel": [
+        {
+          "@value": "Restricted record",
+          "@language": "en"
+        },
+        {
+          "@value": "Dossier à accès restreint",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Access to the record or to part of it is restricted.",
+          "@language": "en"
+        },
+        {
+          "@value": "L’accès au dossier ou à une partie de celui-ci est restreint.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/sealed-exhibit",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds"
+      },
+      "skos:notation": "sealed-exhibit",
+      "skos:prefLabel": [
+        {
+          "@value": "Sealed exhibit",
+          "@language": "en"
+        },
+        {
+          "@value": "Pièce scellée",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "An exhibit stays sealed.",
+          "@language": "en"
+        },
+        {
+          "@value": "Une pièce reste scellée.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/anonymized-publication",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-confidentiality-order-kinds"
+      },
+      "skos:notation": "anonymized-publication",
+      "skos:prefLabel": [
+        {
+          "@value": "Anonymized publication",
+          "@language": "en"
+        },
+        {
+          "@value": "Publication anonymisée",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "A publication leaves out what would identify a person.",
+          "@language": "en"
+        },
+        {
+          "@value": "Une publication omet ce qui permettrait d’identifier une personne.",
+          "@language": "fr"
+        }
+      ]
+    }
+  ]
+}

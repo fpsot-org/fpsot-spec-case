@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fpsot.org/schemas/case/events/org.fpsot.case.case-link.created.schema.json",
+  "$comment": "SPDX-License-Identifier: Community-Spec-1.0. FPSOT case event data (CAS-121). The data holds identifiers, codes and instants only, never a party id, a reference number, a name, an address, a staff name or the outcome of a decision. A consumer reads the record by its id, with its own authority. The CloudEvents attributes follow API-101, and the subject is the id of the case.",
+  "title": "org.fpsot.case.case-link.created",
+  "description": "A link from a case to another case was created (CAS-100, CAS-121).",
+  "type": "object",
+  "required": [
+    "caseId",
+    "linkId",
+    "kind",
+    "at"
+  ],
+  "properties": {
+    "caseId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The case that the link starts from (CAS-100)."
+    },
+    "linkId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The link (CAS-100)."
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "review-of",
+        "reconsideration-of",
+        "appeal-of",
+        "revision-of",
+        "judicial-review-of",
+        "referred-back-from",
+        "follow-up-of",
+        "part-of",
+        "merged-into",
+        "split-from",
+        "duplicate-of",
+        "related"
+      ],
+      "description": "The kind of link (CAS-100)."
+    },
+    "at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$",
+      "description": "When (CAS-100)."
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,209 @@
+{
+  "@context": {
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "dct": "http://purl.org/dc/terms/"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/case-expiry-effects",
+      "@type": "skos:ConceptScheme",
+      "owl:versionInfo": "0.1.0",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Expiry effects of a clock",
+          "@language": "en"
+        },
+        {
+          "@value": "Effets de l’expiration d’un décompte",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "What the law of a profile says follows when a clock expires; a case service only states it (CAS-065).",
+          "@language": "en"
+        },
+        {
+          "@value": "Ce que la loi d’un profil prévoit à l’expiration d’un décompte; un service de traitement des affaires ne fait que l’indiquer (CAS-065).",
+          "@language": "fr"
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/none"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/deemed-acceptance"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/deemed-rejection"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/opens-recourse"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/judicial-remedy"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/none",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
+      },
+      "skos:notation": "none",
+      "skos:prefLabel": [
+        {
+          "@value": "None",
+          "@language": "en"
+        },
+        {
+          "@value": "Aucun",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The expiry has no legal effect of its own.",
+          "@language": "en"
+        },
+        {
+          "@value": "L’expiration n’a pas d’effet juridique propre.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/deemed-acceptance",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
+      },
+      "skos:notation": "deemed-acceptance",
+      "skos:prefLabel": [
+        {
+          "@value": "Deemed acceptance",
+          "@language": "en"
+        },
+        {
+          "@value": "Acceptation implicite",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The law deems the request accepted.",
+          "@language": "en"
+        },
+        {
+          "@value": "La loi considère la demande comme acceptée.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/deemed-rejection",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
+      },
+      "skos:notation": "deemed-rejection",
+      "skos:prefLabel": [
+        {
+          "@value": "Deemed rejection",
+          "@language": "en"
+        },
+        {
+          "@value": "Rejet implicite",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The law deems the request rejected.",
+          "@language": "en"
+        },
+        {
+          "@value": "La loi considère la demande comme rejetée.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/opens-recourse",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
+      },
+      "skos:notation": "opens-recourse",
+      "skos:prefLabel": [
+        {
+          "@value": "Opens recourse",
+          "@language": "en"
+        },
+        {
+          "@value": "Ouvre un recours",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The expiry opens a recourse to another body.",
+          "@language": "en"
+        },
+        {
+          "@value": "L’expiration ouvre un recours devant un autre organisme.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-expiry-effects/concepts/judicial-remedy",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-expiry-effects"
+      },
+      "skos:notation": "judicial-remedy",
+      "skos:prefLabel": [
+        {
+          "@value": "Judicial remedy",
+          "@language": "en"
+        },
+        {
+          "@value": "Recours judiciaire",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Only a court can order the body to act.",
+          "@language": "en"
+        },
+        {
+          "@value": "Seul un tribunal judiciaire peut ordonner à l’organisme d’agir.",
+          "@language": "fr"
+        }
+      ]
+    }
+  ]
+}

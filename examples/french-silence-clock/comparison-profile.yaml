@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# A comparison profile, for this fixture only, in the form of the class CaseProfile of
+# model/case.yaml. France has no normative profile in this release (CAS-010); this file lets the
+# fixture show a clock whose expiry has the effect deemed-acceptance. The articles of the code
+# des relations entre le public et l'administration were read only in a reproduction of the data of
+# Légifrance, so every source is to be verified. The profile names no calendar, so a person sets
+# each deadline (CAS-013). Not legal advice.
+code: fr-comparison
+version: 0.1.0
+title: {en: France comparison profile, fr: Profil de comparaison français}
+jurisdiction: FR
+comparisonOnly: true
+sources:
+  - id: crpa
+    title: "Code des relations entre le public et l'administration, articles L114-5, L121-1, L231-1 et L231-4 (à vérifier)"
+    url: "https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000031366350/"
+    archive: "https://web.archive.org/web/20251226184302/https://codes.droit.org/PDF/Code%20des%20relations%20entre%20le%20public%20et%20l%27administration.pdf"
+    verification: to-be-verified
+regimes:
+  - {code: crpa-prior-adversarial-procedure, regime: administrative, noticeOfIntent: true, independentReview: false, sourceIds: [crpa]}
+  - {code: crpa-request, regime: administrative, noticeOfIntent: false, independentReview: false, sourceIds: [crpa]}
+expiryEffects:
+  - {code: silence-means-acceptance, effect: deemed-acceptance, sourceIds: [crpa]}
+  - {code: silence-means-rejection, effect: deemed-rejection, sourceIds: [crpa]}

@@ -1,0 +1,136 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Jurisdiction profile of the FPSOT case specification (CAS-010 to CAS-013), in the form of the
+# class CaseProfile of model/case.yaml. Released apart from the core rules (CAS-011). Cases of
+# Québec public bodies.
+# The research read the French text of each act at LégisQuébec on 2026-12-07, current to
+# 2026-10-15. The rules of procedure of the Tribunal administratif du Québec were read live, but
+# their page shows no date of currency, so they are to be verified. Some archived copies are older
+# than the text read; they serve as copies, and the reading rests on the live text. Not legal
+# advice.
+# One profile serves both regimes of the Loi sur la justice administrative: each case type names
+# the regime rule that applies to it. Chapter I (articles 2 to 8) binds the Administration
+# gouvernementale with a duty to act fairly; article 5 asks for a prior notice before an order or
+# an unfavorable decision on a permit. Chapter II (articles 9 to 13) binds the bodies that settle
+# disputes, with a duty to act impartially and public hearings. Revision by the tribunal for a
+# defect of substance or procedure is not done by the same members (article 154).
+# Québec law sets no general deemed decision. A failure to answer an access request in time is
+# deemed a refusal (article 52 of the access law). A failure to decide an internal review in time
+# opens a recourse to the tribunal with no time limit (article 110 of the LJA).
+# The calendar is the calendar of the applications profile ca-qc 0.1.0, by reference. That profile
+# treats Saturday as a day that is not a working day; whether Saturday is a jour ouvrable under
+# article 52 of the Loi d'interprétation is a question for counsel.
+# The profile publishes no confidentiality scheme of its own, so the scheme of core applies.
+code: ca-qc
+version: 0.1.0
+title: {en: Québec profile, fr: Profil québécois}
+jurisdiction: CA-QC
+sources:
+  - id: administrative-justice-act
+    title: "Loi sur la justice administrative, RLRQ, chapitre J-3, articles 2 à 13, 100 à 159, à jour au 2026-10-15"
+    url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3"
+    archive: "https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3"
+    date: "2026-10-15"
+    verification: read
+  - id: taq-rules
+    title: "Règles de procédure du Tribunal administratif du Québec, RLRQ, chapitre J-3, r. 3, articles 31 et 32 (page sans date de mise à jour)"
+    url: "https://www.legisquebec.gouv.qc.ca/fr/document/rc/J-3,%20r.%203"
+    archive: "https://web.archive.org/web/20251012114839/https://www.legisquebec.gouv.qc.ca/fr/document/rc/J-3,%20r.%203"
+    verification: to-be-verified
+  - id: interpretation-act-qc
+    title: "Loi d'interprétation, RLRQ, chapitre I-16, article 52, à jour au 2026-10-15"
+    url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/I-16"
+    archive: "https://web.archive.org/web/20251107184320/https://www.legisquebec.gouv.qc.ca/fr/document/lc/I-16"
+    date: "2026-10-15"
+    verification: read
+  - id: access-act
+    title: "Loi sur l'accès aux documents des organismes publics et sur la protection des renseignements personnels, RLRQ, chapitre A-2.1, articles 14, 47, 52, 83, 84, 88 et 98, à jour au 2026-10-15"
+    url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1"
+    archive: "https://web.archive.org/web/20261007185511/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1"
+    date: "2026-10-15"
+    verification: read
+  - id: archives-act
+    title: "Loi sur les archives, RLRQ, chapitre A-21.1, articles 7 à 9 et 13, à jour au 2026-10-15"
+    url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-21.1"
+    archive: "https://web.archive.org/web/20260421034248/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-21.1"
+    date: "2026-10-15"
+    verification: read
+  - id: charter-french-language
+    title: "Charte de la langue française, RLRQ, chapitre C-11, articles 7, 10 et 11, à jour au 2026-10-15"
+    url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11"
+    archive: "https://web.archive.org/web/20261104193630/https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11"
+    date: "2026-10-15"
+    verification: read
+  - id: bar-act
+    title: "Loi sur le Barreau, RLRQ, chapitre B-1, articles 1, 128 et 129, à jour au 2026-10-15"
+    url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1"
+    archive: "https://web.archive.org/web/20260524032216/https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1/"
+    date: "2026-10-15"
+    verification: read
+  - id: disability-rights-act
+    title: "Loi assurant l'exercice des droits des personnes handicapées en vue de leur intégration scolaire, professionnelle et sociale, RLRQ, chapitre E-20.1, article 26.5, à jour au 2026-10-15"
+    url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/E-20.1"
+    archive: "https://web.archive.org/web/20260217142705/https://www.legisquebec.gouv.qc.ca/fr/document/lc/E-20.1"
+    date: "2026-10-15"
+    verification: read
+calendars:
+  - code: ca-qc
+    applicationsProfile: ca-qc
+    applicationsProfileVersion: 0.1.0
+    url: "https://raw.githubusercontent.com/fpsot-org/fpsot-spec-applications/939d7f689f8098b690995637cb2117fc593d5631/profiles/ca-qc.yaml"
+    complete: true
+    validity: {start: "2026-01-01", end: "2027-01-01"}
+    timeZone: America/Toronto
+regimes:
+  - {code: lja-administrative, regime: administrative, noticeOfIntent: false, independentReview: false, sourceIds: [administrative-justice-act]}
+  - {code: lja-prior-notice, regime: administrative, noticeOfIntent: true, independentReview: false, sourceIds: [administrative-justice-act]}
+  - {code: lja-adjudicative, regime: adjudicative, noticeOfIntent: false, independentReview: false, sourceIds: [administrative-justice-act]}
+  - {code: taq-revision, regime: adjudicative, noticeOfIntent: false, independentReview: true, sourceIds: [administrative-justice-act]}
+expiryEffects:
+  - {code: no-deemed-decision, effect: none, sourceIds: [administrative-justice-act]}
+  - {code: access-deemed-refusal, effect: deemed-rejection, sourceIds: [access-act]}
+  - {code: review-delay-opens-tribunal, effect: opens-recourse, sourceIds: [administrative-justice-act]}
+extensionRules:
+  - {code: access-request-extension, noticeRequired: true, decisionRequired: false, sourceIds: [access-act]}
+  - {code: deliberation-extension, noticeRequired: false, decisionRequired: false, sourceIds: [administrative-justice-act]}
+representationRules:
+  # Pleading before a body with a quasi-judicial function is for lawyers; a public or private body
+  # may act through its officers, except to plead.
+  - {code: bar-act-tribunal, categories: [lawyer, officer-of-body], paidCategories: [lawyer], sourceIds: [bar-act]}
+  # In listed recourses of the social affairs section, a person may be represented by a person of
+  # their choice.
+  - {code: taq-social-affairs, categories: [lawyer, relative, non-profit, other-person], paidCategories: [lawyer], sourceIds: [administrative-justice-act, bar-act]}
+hearingPolicies:
+  # Hearings are public, with in camera sittings for public order; the debates are sound-recorded
+  # under the rules of the tribunal; each in camera or non-publication order is stated in the
+  # decision.
+  - {code: taq-hearing, publicityDefault: public, formats: [in-person], recordingRequired: true, ordersStatedInDecision: true, sourceIds: [administrative-justice-act, taq-rules]}
+redactionBases:
+  - {basis: third-party-personal-information, sourceIds: [access-act]}
+orderGrounds:
+  - {code: public-order, sourceId: administrative-justice-act}
+  - {code: protection-of-confidentiality, sourceId: administrative-justice-act}
+rules:
+  - code: day-counting
+    summary: {en: "A time limit that ends on a holiday moves to the next working day.", fr: "Un délai qui expire un jour férié est prolongé au jour ouvrable suivant."}
+    sourceIds: [interpretation-act-qc]
+  - code: evidence-the-parties-could-answer
+    summary: {en: "The tribunal relies only on evidence whose substance the parties could comment on or contradict.", fr: "Le Tribunal ne retient une preuve que si les parties ont pu en commenter ou en contredire la substance."}
+    sourceIds: [administrative-justice-act]
+  - code: recusal-in-writing
+    summary: {en: "A member who knows of a cause for recusal declares it in writing on the file and tells the parties; a party may ask for recusal before the decision.", fr: "Le membre qui connaît une cause de récusation la déclare par écrit au dossier et en avise les parties; une partie peut demander la récusation avant la décision."}
+    sourceIds: [administrative-justice-act]
+  - code: file-to-tribunal-within-30-days
+    summary: {en: "The body sends a copy of the file to the tribunal and to the requester within 30 days of the recourse.", fr: "L’autorité transmet une copie du dossier au Tribunal et au requérant dans les 30 jours du recours."}
+    sourceIds: [administrative-justice-act]
+  - code: french-or-english-before-tribunals
+    summary: {en: "A person may use French or English before the tribunals of Québec, and a decision of an adjudicative body is made available in French.", fr: "Toute personne peut employer le français ou l’anglais devant les tribunaux du Québec, et la décision d’un organisme qui exerce une fonction juridictionnelle est rendue disponible en français."}
+    sourceIds: [charter-french-language]
+  - code: retention-schedule
+    summary: {en: "A body keeps a retention schedule approved by the archives, and disposes of active and semi-active documents only as it says.", fr: "Un organisme tient un calendrier de conservation approuvé, et n’élimine ses documents actifs et semi-actifs que selon ce calendrier."}
+    sourceIds: [archives-act]
+  - code: own-information-access
+    summary: {en: "A person may obtain their personal information, in a structured and common format for what they supplied.", fr: "Une personne peut obtenir ses renseignements personnels, dans un format structuré et couramment utilisé pour ce qu’elle a fourni."}
+    sourceIds: [access-act]
+  - code: accommodation-measures
+    summary: {en: "Public bodies give disabled persons access to documents and services through reasonable accommodation.", fr: "Les organismes publics donnent accès aux documents et aux services aux personnes handicapées par des mesures d’accommodement raisonnables."}
+    sourceIds: [disability-rights-act]

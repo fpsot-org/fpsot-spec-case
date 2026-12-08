@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Core profile of the FPSOT case specification (CAS-010, CAS-014), in the form of the class
+# CaseProfile of model/case.yaml. Released apart from the core rules (CAS-011).
+# It holds no value of a law: no source, no calendar, no regime, no representation rule, no hearing
+# policy and no redaction basis. It sets the defaults that apply when no other profile or case type
+# sets a value: an expiry with no effect of its own; exhibits visible to the agency only until
+# someone discloses them; the four visibility classes of REG-070 as the confidentiality scheme; a
+# warning, never a merge, on a possible duplicate; and working notes that are not exhibits.
+code: core
+version: 0.1.0
+title: {en: Core profile, fr: Profil de base}
+expiryEffects:
+  - code: none
+    effect: none
+confidentialityLevels:
+  - {code: public, rank: 1, label: {en: Public, fr: Public}}
+  - {code: parties, rank: 2, label: {en: Parties, fr: Parties}}
+  - {code: agency, rank: 3, label: {en: Agency, fr: Organisme}}
+  - {code: restricted, rank: 4, label: {en: Restricted, fr: Restreint}}
+defaults:
+  expiryEffect: none
+  exhibitVisibility: agency
+  confidentialityLevel: agency
+  duplicateAction: warn
+  workingNotesAreExhibits: false

@@ -1,0 +1,277 @@
+{
+  "@context": {
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "dct": "http://purl.org/dc/terms/"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/case-redaction-bases",
+      "@type": "skos:ConceptScheme",
+      "owl:versionInfo": "0.1.0",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "skos:prefLabel": [
+        {
+          "@value": "Redaction bases",
+          "@language": "en"
+        },
+        {
+          "@value": "Motifs de caviardage",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The kinds of grounds on which a body removes part of an exhibit; each profile names the provisions behind each one (CAS-074).",
+          "@language": "en"
+        },
+        {
+          "@value": "Genres de motifs pour lesquels un organisme retire une partie d’une pièce; chaque profil nomme les dispositions qui fondent chacun (CAS-074).",
+          "@language": "fr"
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/case-redaction-bases/concepts/third-party-personal-information"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-redaction-bases/concepts/third-party-business-information"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-redaction-bases/concepts/privileged"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-redaction-bases/concepts/security"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-redaction-bases/concepts/ongoing-investigation"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-redaction-bases/concepts/deliberative"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-redaction-bases/concepts/order"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-redaction-bases/concepts/third-party-personal-information",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-redaction-bases"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-redaction-bases"
+      },
+      "skos:notation": "third-party-personal-information",
+      "skos:prefLabel": [
+        {
+          "@value": "Personal information of a third party",
+          "@language": "en"
+        },
+        {
+          "@value": "Renseignement personnel d’un tiers",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The part holds personal information about someone else.",
+          "@language": "en"
+        },
+        {
+          "@value": "La partie contient un renseignement personnel sur une autre personne.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-redaction-bases/concepts/third-party-business-information",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-redaction-bases"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-redaction-bases"
+      },
+      "skos:notation": "third-party-business-information",
+      "skos:prefLabel": [
+        {
+          "@value": "Business information of a third party",
+          "@language": "en"
+        },
+        {
+          "@value": "Renseignement d’affaires d’un tiers",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The part holds confidential business information of someone else.",
+          "@language": "en"
+        },
+        {
+          "@value": "La partie contient un renseignement d’affaires confidentiel d’une autre personne.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-redaction-bases/concepts/privileged",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-redaction-bases"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-redaction-bases"
+      },
+      "skos:notation": "privileged",
+      "skos:prefLabel": [
+        {
+          "@value": "Privileged",
+          "@language": "en"
+        },
+        {
+          "@value": "Protégé par le secret professionnel",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The part is covered by professional secrecy or legal privilege.",
+          "@language": "en"
+        },
+        {
+          "@value": "La partie est couverte par le secret professionnel.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-redaction-bases/concepts/security",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-redaction-bases"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-redaction-bases"
+      },
+      "skos:notation": "security",
+      "skos:prefLabel": [
+        {
+          "@value": "Security",
+          "@language": "en"
+        },
+        {
+          "@value": "Sécurité",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Disclosure of the part could harm security.",
+          "@language": "en"
+        },
+        {
+          "@value": "La divulgation de la partie pourrait nuire à la sécurité.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-redaction-bases/concepts/ongoing-investigation",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-redaction-bases"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-redaction-bases"
+      },
+      "skos:notation": "ongoing-investigation",
+      "skos:prefLabel": [
+        {
+          "@value": "Ongoing investigation",
+          "@language": "en"
+        },
+        {
+          "@value": "Enquête en cours",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "Disclosure of the part could harm an investigation.",
+          "@language": "en"
+        },
+        {
+          "@value": "La divulgation de la partie pourrait nuire à une enquête.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-redaction-bases/concepts/deliberative",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-redaction-bases"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-redaction-bases"
+      },
+      "skos:notation": "deliberative",
+      "skos:prefLabel": [
+        {
+          "@value": "Deliberative",
+          "@language": "en"
+        },
+        {
+          "@value": "Délibération",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "The part is an opinion or a draft that the law protects while the decision is prepared.",
+          "@language": "en"
+        },
+        {
+          "@value": "La partie est un avis ou un brouillon que la loi protège pendant la préparation de la décision.",
+          "@language": "fr"
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-redaction-bases/concepts/order",
+      "@type": "skos:Concept",
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-redaction-bases"
+      },
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-redaction-bases"
+      },
+      "skos:notation": "order",
+      "skos:prefLabel": [
+        {
+          "@value": "Order",
+          "@language": "en"
+        },
+        {
+          "@value": "Ordonnance",
+          "@language": "fr"
+        }
+      ],
+      "skos:definition": [
+        {
+          "@value": "A confidentiality order covers the part.",
+          "@language": "en"
+        },
+        {
+          "@value": "Une ordonnance de confidentialité couvre la partie.",
+          "@language": "fr"
+        }
+      ]
+    }
+  ]
+}

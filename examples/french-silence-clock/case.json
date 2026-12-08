@@ -1,0 +1,352 @@
+{
+  "caseTypes": [
+    {
+      "code": "demande-exemple-fr",
+      "version": "1.0.0",
+      "status": "active",
+      "title": {
+        "en": "Example request under a French-style silence rule",
+        "fr": "Demande d’exemple sous une règle de silence de type français"
+      },
+      "deployingBodyPartyId": "019d2a05-0100-7000-8000-000000000001",
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "fr-comparison",
+          "version": "0.1.0"
+        }
+      ],
+      "regime": "administrative",
+      "regimeRule": "crpa-request",
+      "roles": [
+        "applicant",
+        "handler"
+      ],
+      "exhibitKinds": [
+        "request",
+        "attestation"
+      ],
+      "clocks": [
+        {
+          "code": "silence",
+          "kind": "statutory",
+          "scope": "case",
+          "owedBy": "body",
+          "period": "P2M",
+          "startEvent": "complete-request-received",
+          "stopEvent": "decision-linked",
+          "legalSource": {
+            "uri": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000031367609"
+          },
+          "expiryEffectRule": "silence-means-acceptance",
+          "suspensionAllowed": false,
+          "extensionAllowed": false
+        }
+      ],
+      "decisionTypes": [
+        {
+          "code": "demande-exemple-fr",
+          "version": "1.0.0"
+        }
+      ],
+      "confidentialityLevel": "parties",
+      "retentionClass": "demande",
+      "retentionScheduleRef": "tableau-de-gestion-exemple-item-7"
+    }
+  ],
+  "cases": [
+    {
+      "id": "019d2a05-0300-7000-8000-000000000001",
+      "reference": "F7NC-4X9M-9",
+      "caseType": "demande-exemple-fr",
+      "caseTypeVersion": "1.0.0",
+      "handlingBodyPartyId": "019d2a05-0100-7000-8000-000000000001",
+      "subjectPartyIds": [
+        "019d2a05-0200-7000-8000-000000000001"
+      ],
+      "openingCause": "application",
+      "openedAt": "2026-09-07T08:00:00Z",
+      "state": "closed",
+      "applicationFileId": "019d2a05-0400-7000-8000-000000000001",
+      "applicationReference": "B9QT-2H6K-E",
+      "stateHistory": [
+        {
+          "state": "open",
+          "at": "2026-09-07T08:00:00Z",
+          "actor": {
+            "actorId": "svc-case",
+            "role": "service",
+            "subjectPartyId": "019d2a05-0200-7000-8000-000000000001",
+            "assurance": "verified"
+          },
+          "reason": "request-received"
+        },
+        {
+          "state": "in-progress",
+          "at": "2026-09-08T08:00:00Z",
+          "actor": {
+            "actorId": "agent-instruction-0702",
+            "role": "staff",
+            "subjectPartyId": "019d2a05-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a05-0200-7000-8000-000000000002",
+            "authorityCheckedAt": "2026-11-10T09:00:00Z"
+          },
+          "reason": "handling-started"
+        },
+        {
+          "state": "awaiting-decision",
+          "at": "2026-11-07T23:00:00Z",
+          "actor": {
+            "actorId": "svc-case",
+            "role": "service",
+            "subjectPartyId": "019d2a05-0200-7000-8000-000000000001",
+            "assurance": "verified"
+          },
+          "reason": "silence-period-ended"
+        },
+        {
+          "state": "decided",
+          "at": "2026-11-10T09:00:00Z",
+          "actor": {
+            "actorId": "agent-instruction-0702",
+            "role": "staff",
+            "subjectPartyId": "019d2a05-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a05-0200-7000-8000-000000000002",
+            "authorityCheckedAt": "2026-11-10T09:00:00Z"
+          },
+          "reason": "deemed-decision-recorded",
+          "decisionRecordId": "019d2a05-0dec-7000-8000-000000000001",
+          "resultKind": "decided",
+          "outcome": "granted"
+        },
+        {
+          "state": "closed",
+          "at": "2026-11-10T09:30:00Z",
+          "actor": {
+            "actorId": "agent-instruction-0702",
+            "role": "staff",
+            "subjectPartyId": "019d2a05-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a05-0200-7000-8000-000000000002",
+            "authorityCheckedAt": "2026-11-10T09:00:00Z"
+          },
+          "reason": "attestation-sent",
+          "closureReason": "decided",
+          "noticeExhibitId": "019d2a05-0700-7000-8000-000000000002"
+        }
+      ],
+      "ownerHistory": [
+        {
+          "owner": {
+            "kind": "person",
+            "actorId": "agent-instruction-0702"
+          },
+          "at": "2026-09-07T08:00:00Z",
+          "actor": {
+            "actorId": "svc-case",
+            "role": "service",
+            "subjectPartyId": "019d2a05-0200-7000-8000-000000000001",
+            "assurance": "verified"
+          },
+          "reason": "assigned-by-rule"
+        }
+      ],
+      "closures": [
+        {
+          "at": "2026-11-10T09:30:00Z",
+          "reason": "decided",
+          "noticeExhibitId": "019d2a05-0700-7000-8000-000000000002",
+          "decisionRecordId": "019d2a05-0dec-7000-8000-000000000001"
+        }
+      ],
+      "firstActionAt": "2026-09-08T08:00:00Z",
+      "confidentialityLevel": "parties",
+      "clocks": [
+        {
+          "code": "silence",
+          "scope": "case",
+          "owedBy": "body",
+          "expiryEffect": "deemed-acceptance",
+          "history": {
+            "code": "silence",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-09-07T08:00:00Z"
+              },
+              {
+                "change": "stopped",
+                "at": "2026-11-07T23:00:00Z"
+              }
+            ]
+          },
+          "deadline": {
+            "date": "2026-11-07",
+            "recordedAt": "2026-09-07T08:00:00Z",
+            "referral": {
+              "code": "no-calendar",
+              "referredAt": "2026-09-07T08:00:00Z",
+              "setBy": {
+                "actorId": "agent-instruction-0702",
+                "role": "staff",
+                "subjectPartyId": "019d2a05-0200-7000-8000-000000000001",
+                "assurance": "verified",
+                "actingPartyId": "019d2a05-0200-7000-8000-000000000002",
+                "authorityCheckedAt": "2026-11-10T09:00:00Z"
+              },
+              "setAt": "2026-09-08T08:00:00Z"
+            }
+          },
+          "expiry": {
+            "at": "2026-11-07T23:00:00Z",
+            "effect": "deemed-acceptance",
+            "eventId": "019d2a05-0e00-7000-8000-000000000001"
+          }
+        }
+      ],
+      "decisionLinks": [
+        {
+          "decisionRecordId": "019d2a05-0dec-7000-8000-000000000001",
+          "decisionType": "demande-exemple-fr",
+          "linkedAt": "2026-11-10T09:00:00Z",
+          "linkedBy": {
+            "actorId": "agent-instruction-0702",
+            "role": "staff",
+            "subjectPartyId": "019d2a05-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a05-0200-7000-8000-000000000002",
+            "authorityCheckedAt": "2026-11-10T09:00:00Z"
+          },
+          "resultKind": "decided",
+          "outcome": "granted",
+          "adverse": false
+        }
+      ],
+      "retention": {
+        "retentionClass": "demande",
+        "scheduleRef": "tableau-de-gestion-exemple-item-7",
+        "closedAt": "2026-11-10T09:30:00Z",
+        "lastDocumentDate": "2026-11-10",
+        "finalDisposition": "transfer"
+      },
+      "createdAt": "2026-09-07T08:00:00Z",
+      "updatedAt": "2026-11-10T09:30:00Z"
+    }
+  ],
+  "participants": [
+    {
+      "id": "019d2a05-0500-7000-8000-000000000001",
+      "caseId": "019d2a05-0300-7000-8000-000000000001",
+      "role": "applicant",
+      "partyId": "019d2a05-0200-7000-8000-000000000001",
+      "validity": {
+        "start": "2026-09-07T08:00:00Z"
+      },
+      "language": "fr",
+      "createdAt": "2026-09-07T08:00:00Z",
+      "updatedAt": "2026-09-07T08:00:00Z"
+    },
+    {
+      "id": "019d2a05-0500-7000-8000-000000000002",
+      "caseId": "019d2a05-0300-7000-8000-000000000001",
+      "role": "handler",
+      "actorId": "agent-instruction-0702",
+      "validity": {
+        "start": "2026-09-07T08:00:00Z"
+      },
+      "createdAt": "2026-09-07T08:00:00Z",
+      "updatedAt": "2026-09-07T08:00:00Z"
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "019d2a05-0700-7000-8000-000000000001",
+      "caseId": "019d2a05-0300-7000-8000-000000000001",
+      "number": "D-1",
+      "kind": "request",
+      "versions": [
+        {
+          "version": 1,
+          "documentUri": "https://documents.example.org/store/019d2a05-07a0-7000-8000-000000000001",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "e2a3814eac525c402f7c71dccff86bec18295f1cd966fd1b7dc0628bab79f0ff"
+          },
+          "mediaType": "application/pdf",
+          "registeredAt": "2026-09-07T08:00:00Z"
+        }
+      ],
+      "provenance": {
+        "producedBy": "person",
+        "suppliedBy": {
+          "actorId": "acct-500101",
+          "role": "applicant",
+          "subjectPartyId": "019d2a05-0200-7000-8000-000000000001",
+          "assurance": "verified",
+          "actingPartyId": "019d2a05-0200-7000-8000-000000000001",
+          "authorityCheckedAt": "2026-09-07T08:00:00Z"
+        },
+        "channel": "digital",
+        "receivedAt": "2026-09-07T08:00:00Z",
+        "suppliedByParticipantId": "019d2a05-0500-7000-8000-000000000001"
+      },
+      "visibility": "parties",
+      "createdAt": "2026-09-07T08:00:00Z",
+      "updatedAt": "2026-09-07T08:00:00Z"
+    },
+    {
+      "id": "019d2a05-0700-7000-8000-000000000002",
+      "caseId": "019d2a05-0300-7000-8000-000000000001",
+      "number": "D-2",
+      "kind": "attestation",
+      "versions": [
+        {
+          "version": 1,
+          "documentUri": "https://documents.example.org/store/019d2a05-07a0-7000-8000-000000000002",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "e64339a28458595c0b2fcab4bccb18482c50c3345efc7f865e215dd0a28212fb"
+          },
+          "mediaType": "application/pdf",
+          "registeredAt": "2026-11-10T09:30:00Z"
+        }
+      ],
+      "provenance": {
+        "producedBy": "person",
+        "suppliedBy": {
+          "actorId": "agent-instruction-0702",
+          "role": "staff",
+          "subjectPartyId": "019d2a05-0200-7000-8000-000000000001",
+          "assurance": "verified",
+          "actingPartyId": "019d2a05-0200-7000-8000-000000000002",
+          "authorityCheckedAt": "2026-11-10T09:00:00Z"
+        },
+        "channel": "email",
+        "receivedAt": "2026-11-10T09:30:00Z"
+      },
+      "visibility": "parties",
+      "createdAt": "2026-11-10T09:30:00Z",
+      "updatedAt": "2026-11-10T09:30:00Z",
+      "disclosures": [
+        {
+          "participantId": "019d2a05-0500-7000-8000-000000000001",
+          "at": "2026-11-10T09:30:00Z",
+          "channel": "email",
+          "by": {
+            "actorId": "agent-instruction-0702",
+            "role": "staff",
+            "subjectPartyId": "019d2a05-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a05-0200-7000-8000-000000000002",
+            "authorityCheckedAt": "2026-11-10T09:00:00Z"
+          }
+        }
+      ]
+    }
+  ]
+}
