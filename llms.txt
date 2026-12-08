@@ -1,0 +1,36 @@
+# FPSOT case specification
+
+> What software must record and prove while a public body handles a case, from its opening to its closure, whatever opened it: case types that each body publishes as versioned data; cases with six core states, one owner at all times, a stalled flag, coded closures with a notice and reopenings that keep the closure; a move to decided only through a decision record; clocks that reuse the clocks of the applications specification, take their deadlines from calendars of profiles or from a person, never stop in silence and never decide on expiry; a notice of intent before an adverse decision when the regime asks for one; exhibits as references with provenance, versions, renditions and a log of each disclosure; recusal and independent review that block an assignment; hearings whose time and place are bookings of the appointments specification; reviews and appeals as new linked cases; and holds that block disposal.
+
+## Specification
+
+- [Overview](spec/en/index.adoc): scope, conformance classes, legal status, owners of the parts and conformance; CAS-001 to CAS-006.
+- [Jurisdiction profiles](spec/en/profiles.adoc): CAS-010 to CAS-014.
+- [Case types](spec/en/case-types.adoc): CAS-020 to CAS-024.
+- [Cases and states](spec/en/cases-and-states.adoc): CAS-030 to CAS-042.
+- [Participants](spec/en/participants.adoc): CAS-050 to CAS-057.
+- [Clocks and deadlines](spec/en/clocks-and-deadlines.adoc): CAS-060 to CAS-067.
+- [Exhibits](spec/en/exhibits.adoc): CAS-070 to CAS-078.
+- [Tasks](spec/en/tasks.adoc): CAS-080 to CAS-084.
+- [Hearings](spec/en/hearings.adoc): CAS-090 to CAS-098.
+- [Case links](spec/en/case-links.adoc): CAS-100 to CAS-106.
+- [Access, confidentiality and retention](spec/en/access-and-retention.adoc): CAS-110 to CAS-116.
+- [Interfaces, events and conformance](spec/en/conformance.adoc): CAS-120 to CAS-127.
+- [Alignment with other standards](spec/en/alignment.adoc): informative.
+- [Questions for counsel](spec/en/questions-for-counsel.adoc): informative, not legal advice.
+
+## Model, profiles and examples
+
+- [LinkML model](model/case.yaml)
+- [Concept schemes](vocabularies/)
+- [Profiles](profiles/)
+- [Event schemas](registry/events/)
+- Examples: [license cancellation](examples/license-cancellation/case.json), [case opened by an application](examples/application-case/case.json), [tribunal hearing](examples/tribunal-hearing/case.json), [revision case](examples/revision-case/case.json), [French-style silence clock](examples/french-silence-clock/case.json), [redacted exhibit and hold](examples/redacted-exhibit/case.json), [batch review](examples/batch-review/case.json), [stalled case](examples/stalled-case/case.json)
+- [Scenario](examples/features/en/case.feature)
+- [Case lifecycle diagram](diagrams/case-lifecycle-en.puml)
+- [How-to guide: handle cases under the specification](docs/modules/en/pages/index.adoc)
+
+## Optional
+
+- [Agent skill](skill/SKILL.md)
+- [Français](spec/fr/index.adoc)

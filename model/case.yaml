@@ -14,13 +14,15 @@ description: >-
   cases; the hold; the batch review; the status projection of a case that no
   application opened; the access event; and the jurisdiction profile of
   cases. Instants, dates, durations, intervals and multilingual text come from
-  the data types specification (DAT-010 to DAT-034), parties from the Party
+  the data types specification (DAT-004 to DAT-006, DAT-010, DAT-014, DAT-015,
+  DAT-020 to DAT-024, DAT-030 to DAT-034), parties from the Party
   model of the data models specification (DMO-040), legal sources, profile
   references and decision records from the decisions specification (DEC-010,
   DEC-031, DEC-040), the clock classes, the acting party, the digest, the
   media type, the channel, the request for information, the attachment, the
   application file, the status projection, the profile source and the profile
-  rule from the applications specification (APP-010 to APP-091), and the
+  rule from the applications specification (APP-010, APP-011, APP-050,
+  APP-054, APP-055, APP-062, APP-071, APP-080, APP-091), and the
   booking from the appointments specification (APT-035); this model
   redefines none of them. Each element cites its requirement IDs. The model
   says nothing about storage (DMO-003). The case, the participant, the

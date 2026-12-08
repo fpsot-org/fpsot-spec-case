@@ -1,0 +1,107 @@
+= Exhibits
+include::_fpsot-terms.adoc[]
+
+In the Post Office appeals, the court found that the prosecutor treated a shortfall from an unreliable system as proof.
+The supplier held records of known errors, and nobody disclosed them to the people accused.
+In the Netherlands, parents who finally got their files found most of the pages blacked out.
+The Québec administrative tribunal may rely only on evidence that the parties could comment on.
+This page sets the exhibit as a reference.
+It holds its provenance, its versions, its renditions and a log of each disclosure.
+
+== The exhibit
+
+[[CAS-070]]
+*CAS-070.* Each document of a case MUST be an `Exhibit` of `model/case.yaml`, with a number unique in its case.
+Its kind MUST be one that its case type lists.
+The case service MUST hold references, not the bytes.
+Each version MUST give the address of the bytes in the document store, a SHA-256 digest and a media type.
+Each version MUST NOT change once registered, as APP-064 sets for an attachment.
+The versions MUST count from 1, and a new version MUST NOT overwrite an older one.
+
+The digest follows APP-062, and the algorithm is always SHA-256.
+A store of documents and a seal under LOG-010 sit outside this specification.
+
+[[CAS-071]]
+*CAS-071.* Each exhibit MUST record its provenance: who supplied it, through which channel under APP-091, and when.
+When a system produced the exhibit, its provenance MUST name that system and its version.
+It SHOULD also link the list of known defects of that version.
+
+Machine output is evidence that a party can challenge, not a fact that the system sets.
+In the Post Office appeals, the supplier could alter branch data, and nobody disclosed its error logs.
+
+[[CAS-072]]
+*CAS-072.* When an application attachment becomes an exhibit, the exhibit MUST name that attachment, its version and its digest.
+The exhibit MUST NOT hold a copy that someone uploaded again.
+
+One integrity chain then runs from the receipt of the application to the decision.
+
+== Disclosure and redaction
+
+[[CAS-073]]
+*CAS-073.* Each exhibit MUST have one visibility class of REG-070: `public`, `parties`, `agency` or `restricted`.
+Each disclosure to a participant MUST be an entry of the exhibit.
+It holds the participant, the instant, the channel and the actor.
+A disclosure of a rendition MUST name that rendition.
+
+The log answers the first question of a party: what did the body hold, and when did I see it?
+
+[[CAS-074]]
+*CAS-074.* A redacted copy MUST be a new rendition, linked to its version, with its own address and digest.
+The rendition MUST NOT replace its original, which stays in the exhibit.
+Each redaction MUST give its place in the document, its author, its instant and its basis.
+The basis MUST come from the scheme `case-redaction-bases`, and the case type MUST allow it under its profiles.
+When a redacted rendition exists, a service MUST NOT disclose the original to a third party or an observer.
+
+The federal access act asks a body to disclose each part of a record that it can sever.
+The Québec access act gives access after the body removes only the protected information.
+
+[[CAS-075]]
+*CAS-075.* An exhibit that a decision relies on MUST reach each affected party before the decision links to the case.
+The affected parties are the applicant, the respondent and each interested party.
+The exhibit reaches a party through a disclosure on record, or because that party or its representative supplied it.
+Only a recorded confidentiality order of CAS-094 that covers the exhibit MAY withhold it.
+
+[[CAS-076]]
+*CAS-076.* Each submission and set of observations from a participant MUST be an exhibit, with its instant of receipt.
+A decision link MUST be able to name it among the exhibits relied on.
+
+The Supreme Court of Canada reads reasons in the light of the evidence and the submissions before the decision-maker.
+A reviewer can then rebuild what was before the person who decided.
+
+== Notes and exclusion
+
+[[CAS-077]]
+*CAS-077.* A working note of staff SHOULD be a `WorkingNote`, and not an exhibit.
+A note MUST NOT reach a participant unless someone promotes it to an exhibit.
+A promotion MUST be an event, with its instant, and the exhibit MUST name the note.
+
+Access law in Québec does not cover personal notes and drafts, and France keeps preparatory documents closed until the decision.
+Both rules are data of the profile, and the split between notes and exhibits makes them possible.
+
+[[CAS-078]]
+*CAS-078.* A body MAY mark an exhibit as excluded, with the instant, the actor and a reason code.
+The exhibit MUST stay in the record.
+A decision MUST NOT rely on an excluded exhibit.
+
+In Québec, a body that settles disputes must reject evidence obtained in breach of fundamental rights.
+Whether software should keep such evidence in the record is a question for counsel.
+
+== References
+
+=== Informative
+
+* link:https://www.judiciary.uk/wp-content/uploads/2022/07/Hamilton-Others-v-Post-Office-judgment-230421.pdf[Hamilton and others v Post Office Limited, 2021 EWCA Crim 577], Court of Appeal of England and Wales, 2021-04-23, paragraphs 15 to 18 and 137. link:https://web.archive.org/web/20260525100521/https://www.judiciary.uk/wp-content/uploads/2022/07/Hamilton-Others-v-Post-Office-judgment-230421.pdf[Archived copy]
+* link:https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Unprecedented injustice, report of the parliamentary inquiry into childcare benefits], House of Representatives of the Netherlands, 2020-12-17. link:https://web.archive.org/web/20261118002331/https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Archived copy]
+* link:https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/18078/index.do[Canada (Minister of Citizenship and Immigration) v. Vavilov, 2019 SCC 65], Supreme Court of Canada, 2019-12-19, paragraph 94. link:https://web.archive.org/web/20261102165922/https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/18078/index.do[Archived copy]
+* link:https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html[Access to Information Act, R.S.C. 1985, c. A-1], section 25, current to 2026-11-12. link:https://web.archive.org/web/20261202161843/https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html[Archived copy]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Loi sur l’accès aux documents des organismes publics et sur la protection des renseignements personnels, RLRQ, c. A-2.1], articles 9 and 14, current to 2026-10-15. link:https://web.archive.org/web/20261007185511/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Archived copy]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Loi sur la justice administrative, RLRQ, c. J-3], articles 11 and 142, current to 2026-10-15. link:https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Archived copy]
+* link:https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000031366350/[Code des relations entre le public et l’administration], article L311-2, to be verified. link:https://web.archive.org/web/20251226184302/https://codes.droit.org/PDF/Code%20des%20relations%20entre%20le%20public%20et%20l%27administration.pdf[Archived copy of a reproduction]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |Unreleased |First version.
+|===

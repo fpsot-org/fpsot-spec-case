@@ -1,11 +1,17 @@
 # Instructions for agents
 
-This repository holds an FPSOT specification.
-Replace this line with what the specification covers.
+This repository holds the FPSOT case specification: what software must record and prove while a public body handles a case, from its opening to its closure, whatever opened it. It covers case types that each body publishes as versioned data; the case with its states, its one owner, its stalled flag, its closures and reopenings, its reference and what a party sees; participants, representation, recusal, independent review and accommodation; clocks that reuse the clocks of the applications specification, with suspensions, extensions, expiry effects and the notice of intent; exhibits as references with provenance, versions, renditions and disclosures; thin tasks; hearings whose time and place are bookings of the appointments specification; links between cases, merges, duplicates and batch reviews; access, confidentiality, retention and holds. Decisions belong to the decisions specification, intake to the applications specification, scheduling to the appointments specification and money to the fees specification.
 
-- The normative text is in `spec/en/` and `spec/fr/`. Every rule has an ID such as `XYZ-001`.
-- Follow `skill/SKILL.md` when you work on this specification. The spec text wins on any difference.
+- The normative text is in `spec/en/` and `spec/fr/`. Every rule has an ID such as `CAS-001`.
+- Follow `skill/SKILL.md` when you write or review code that opens, moves, assigns, suspends, closes or reopens cases, runs their clocks, keeps their exhibits, tasks or hearings, links cases, places holds or emits case events. The spec text wins on any difference.
 - Every page exists in English and in French, with the same file name and the same IDs.
-- Terms and abbreviations come from the term base of `fpsot-spec-writing`. Add a missing term there first.
-- Do not copy text from outside standards. Summarize them in your own words and cite the exact version.
+- Terms and abbreviations come from the term base of `fpsot-spec-writing`. Add a missing term there first; `TERMS-NEEDED.md` lists the ones this spec waits for.
+- This is a layer 2 specification. It may cite every published layer 0, layer 1 and layer 2 specification by rule ID.
+- Other specifications own dates, durations and identifiers (data types), parties and roles (data models), reference numbers, clocks, calendars, requests for information, representation and status projections (applications), decision records and notices (decisions), bookings (appointments), visibility classes and tombstones (registry), fee orders (fees), seals (log), authorization (identity), access and business events and legal holds (observability), concept schemes (vocabularies), idempotency and events (api-restful) and scenarios (testing). Cite their rules; never redefine them.
+- MD5 and SHA-1 appear nowhere. The only digest is SHA-256, recorded as an algorithm and a value.
+- `model/case.yaml` is the source of the record forms. `model/imports/` holds unchanged copies of the data types, decisions, party, applications and appointments models at their released versions. `vocabularies/` holds the concept schemes, whose codes the enumerations of the model repeat. When you change the model, a scheme, a profile or a fixture, run `bash examples/test-examples.sh`.
+- Jurisdiction values live in `profiles/` and in case types, never in the model or the check script. A profile points to the calendars of the applications profiles by reference; never copy a holiday.
+- Examples hold synthetic data only: fictional people, bodies, programs, references and accounts, domains reserved for documentation.
+- Do not copy text from statutes, regulations or standards. Summarize in your own words and cite the exact version, with an archived copy. ZGW field names may appear as facts on the alignment page, with no copied description.
+- Do not state a legal point as a rule. Points that need a lawyer go in an informative note or in `questions-for-counsel.adoc`, and a text that nobody read at the source is marked "to be verified". France has comparison data and one comparison profile in an example, no normative profile.
 - Commits follow Conventional Commits and are signed. Pull requests are squash-merged.

@@ -1,12 +1,41 @@
 # Comparison data. The format is defined by fpsot-spec-doc (model/jurisdiction.yaml).
-# This example row compares requirement TPL-001. Replace it with the rows of this specification.
-# Add one file per jurisdiction, such as ca.yaml or ca/qc.yaml, only when a source exists.
+# The international column draws on the Dutch ZGW interfaces, the report of the Dutch parliamentary
+# inquiry into childcare benefits and the hearing service of HM Courts and Tribunals Service, which
+# bind no Canadian body. This file is informational and not legal advice.
 topics:
-  keywords: {en: Requirement keywords, fr: Mots clés des exigences}
+  clocks: {en: Clocks and silence, fr: Décomptes et silence}
+  fairness: {en: Notice before an adverse decision, fr: Préavis avant une décision défavorable}
+  independence: {en: Independence of review, fr: Indépendance de la révision}
+  hearings: {en: Publicity of hearings, fr: Publicité des audiences}
+  retention: {en: Retention and holds, fr: Conservation et préservation}
 rows:
-  - id: TPL-001
-    topic: keywords
-    requirement: {en: Use the BCP 14 keywords., fr: Utiliser les mots clés du BCP 14.}
-    international: {en: "BCP 14 defines MUST, SHOULD and MAY. Only the capital forms carry that meaning.", fr: "Le BCP 14 définit MUST, SHOULD et MAY. Seules les majuscules ont ce sens."}
-    international_source: {title: "RFC 8174, Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words (BCP 14)", version: "BCP 14", date: "2017-05", url: "https://www.rfc-editor.org/info/rfc8174", archive: "https://web.archive.org/web/20261103005743/https://www.rfc-editor.org/info/rfc8174/"}
-    fpsot: {en: "Keywords in capitals, with a fixed French mapping.", fr: "Mots clés en majuscules, avec une correspondance française fixe."}
+  - id: CAS-065
+    topic: clocks
+    requirement: {en: "On the expiry of a clock, state the effect that the law gives, and never record a decision in the case system.", fr: "À l’expiration d’un décompte, indiquer l’effet que la loi prévoit, et ne jamais consigner de décision dans le système de traitement des affaires."}
+    international: {en: "The Dutch case interfaces record the last date by which the law asks a case to end, and model no effect of its passing.", fr: "Les interfaces néerlandaises de traitement des affaires consignent la date limite que la loi fixe pour terminer une affaire, et ne modélisent aucun effet de son dépassement."}
+    international_source: {title: "Zaken API 1.8.0, openapi.yaml, VNG Realisatie, commit ab62b31", version: "1.8.0", date: "2026-11-23", url: "https://raw.githubusercontent.com/VNG-Realisatie/gemma-zaken/ab62b315fc901a04b5806b47131757de3cf74ea7/docs/standaard/zaken/zrc/1.8.x/1.8.0/openapi.yaml", archive: "https://raw.githubusercontent.com/VNG-Realisatie/gemma-zaken/ab62b315fc901a04b5806b47131757de3cf74ea7/docs/standaard/zaken/zrc/1.8.x/1.8.0/openapi.yaml"}
+    fpsot: {en: "No effect by default; a profile names the effect, and the body records any deemed decision through a person.", fr: "Aucun effet par défaut; un profil nomme l’effet, et l’organisme consigne toute décision implicite par une personne."}
+  - id: CAS-066
+    topic: fairness
+    requirement: {en: "Send a notice of intent, with its grounds and the complaints, and wait for the time to respond before an adverse decision, when the regime asks for it.", fr: "Envoyer un préavis, avec ses motifs et les plaintes, et attendre la fin du délai de réponse avant une décision défavorable, quand le régime l’exige."}
+    international: {en: "The Dutch inquiry found that the tax administration stopped childcare allowances en masse, sometimes without warning.", fr: "L’enquête néerlandaise a constaté que l’administration fiscale avait interrompu en masse des allocations de garde, parfois sans avertissement."}
+    international_source: {title: "Unprecedented injustice, report of the parliamentary inquiry into childcare benefits, House of Representatives of the Netherlands, page 15", date: "2020-12-17", url: "https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf", archive: "https://web.archive.org/web/20261118002331/https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf"}
+    fpsot: {en: "A notice of intent is a record, with a response clock owed by the addressee, before any adverse decision link when the regime rule asks for it.", fr: "Le préavis est une donnée, avec un décompte de réponse dû par le destinataire, avant tout lien vers une décision défavorable quand la règle du régime l’exige."}
+  - id: CAS-056
+    topic: independence
+    requirement: {en: "Refuse to assign a review to a person who took part in the decision under review, when the regime asks for it.", fr: "Refuser de confier une révision à une personne qui a pris part à la décision en cause, quand le régime l’exige."}
+    international: {en: "The Dutch inquiry found that objections were not handled independently of the first assessor.", fr: "L’enquête néerlandaise a constaté que les oppositions n’étaient pas traitées de façon indépendante du premier évaluateur."}
+    international_source: {title: "Unprecedented injustice, report of the parliamentary inquiry into childcare benefits, House of Representatives of the Netherlands, page 23", date: "2020-12-17", url: "https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf", archive: "https://web.archive.org/web/20261118002331/https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf"}
+    fpsot: {en: "The assignment blocks, and the case records the refusal with the case of the decision under review.", fr: "L’affectation est bloquée, et l’affaire consigne le refus avec l’affaire de la décision en cause."}
+  - id: CAS-093
+    topic: hearings
+    requirement: {en: "Take the publicity of a hearing from a policy of the profile, and record the order or the decision behind each exception.", fr: "Tirer la publicité d’une audience d’une politique du profil, et consigner l’ordonnance ou la décision qui fonde chaque exception."}
+    international: {en: "The hearing service of the courts of England and Wales carries a flag for a hearing that must sit in private.", fr: "Le service d’audiences des tribunaux d’Angleterre et du pays de Galles porte un indicateur pour une audience qui doit se tenir à huis clos."}
+    international_source: {title: "Hearing management service, HearingDetails.java, HM Courts and Tribunals Service, commit 265310c", date: "2026-12-01", url: "https://raw.githubusercontent.com/hmcts/hmc-cft-hearing-service/265310cb47e3617d432aba77956262f7e3de96d9/src/main/java/uk/gov/hmcts/reform/hmc/model/HearingDetails.java", archive: "https://raw.githubusercontent.com/hmcts/hmc-cft-hearing-service/265310cb47e3617d432aba77956262f7e3de96d9/src/main/java/uk/gov/hmcts/reform/hmc/model/HearingDetails.java"}
+    fpsot: {en: "No publicity in the core; each hearing policy of a profile gives the default, and an order or a decision makes each exception.", fr: "Aucune publicité dans le noyau; chaque politique d’audience d’un profil donne la valeur par défaut, et une ordonnance ou une décision fonde chaque exception."}
+  - id: CAS-115
+    topic: retention
+    requirement: {en: "Record each hold on a case, and dispose of nothing under an open hold.", fr: "Consigner chaque préservation sur une affaire, et n’éliminer rien sous une préservation ouverte."}
+    international: {en: "The Dutch case interfaces derive the date of the archive action from the result type of the case, and name no hold.", fr: "Les interfaces néerlandaises de traitement des affaires tirent la date de l’action d’archivage du type de résultat de l’affaire, et ne nomment aucune préservation."}
+    international_source: {title: "Catalogi API 1.4.0, openapi.yaml, VNG Realisatie, commit ab62b31", version: "1.4.0", date: "2026-11-23", url: "https://raw.githubusercontent.com/VNG-Realisatie/gemma-zaken/ab62b315fc901a04b5806b47131757de3cf74ea7/docs/standaard/catalogi/ztc/1.4.x/1.4.0/openapi.yaml", archive: "https://raw.githubusercontent.com/VNG-Realisatie/gemma-zaken/ab62b315fc901a04b5806b47131757de3cf74ea7/docs/standaard/catalogi/ztc/1.4.x/1.4.0/openapi.yaml"}
+    fpsot: {en: "A hold has a kind, a source and its dates, and blocks the disposal of the case and of its exhibits.", fr: "Une préservation a un genre, une source et ses dates, et bloque l’élimination de l’affaire et de ses pièces."}

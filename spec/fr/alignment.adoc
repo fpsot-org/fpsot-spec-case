@@ -1,0 +1,159 @@
+= Correspondance avec d’autres normes
+include::_fpsot-terms.adoc[]
+
+Cette page est informative, et elle ne fixe aucune règle.
+Aucune norme neutre et tenue à jour ne couvre l’affaire d’un organisme public dans son ensemble.
+Chaque source ci-dessous convient à une partie.
+Cette spécification établit donc une correspondance avec elles et ne déclare sa conformité à aucune.
+Les produits de cette page ne sont que des exemples, et aucune règle n’exige l’un d’eux.
+
+== Interfaces néerlandaises ZGW
+
+Les municipalités néerlandaises partagent une famille d’interfaces pour le travail par affaires, appelée ZGW.
+La recherche a lu la version de septembre 2026 dans son dépôt, au commit ab62b31 du 2026-11-23.
+Elle contient Zaken 1.8.0, Catalogi 1.4.0, Documenten 1.8.0 et Besluiten 1.1.0, sous la licence EUPL-1.2.
+Cette page nomme leurs champs comme des faits, et ne copie aucune de leurs descriptions.
+
+Leur découpage correspond à celui de la {abbr-fpsot-first}.
+Catalogi contient les types d’affaires, Zaken les affaires, Documenten les documents et Besluiten les décisions.
+ZGW n’a ni tâche, ni audience, ni échéance comme ressource.
+Une suspension contient un indicateur et un motif, sans dates, et une prolongation contient une seule durée.
+
+[cols="2,3",options="header"]
+|===
+|ZGW |Cette spécification
+|`Zaak` |`Case`
+|`identificatie` |`reference`, selon APP-045
+|`zaaktype` |`caseType` et `caseTypeVersion`
+|`registratiedatum`, `startdatum` |`openedAt`
+|`einddatum` |L’instant de la dernière fermeture, dans `closures`
+|`uiterlijkeEinddatumAfdoening` |L’échéance d’un décompte légal
+|`einddatumGepland` |L’échéance d’un décompte de norme de service
+|`opschorting` avec `indicatie` et `reden` |`Suspension`, avec des dates, une cause et un avis
+|`verlenging` avec `reden` et `duur` |`Extension`, avec une source juridique, les dates et un avis
+|`vertrouwelijkheidaanduiding` |`confidentialityLevel`
+|`archiefnominatie`, `archiefactiedatum` |`retention.finalDisposition`, `retention.eligibleOn`
+|`hoofdzaak`, `deelzaken` |Des liens du genre `part-of`
+|`relevanteAndereZaken` avec `aardRelatie` `vervolg` |Un lien du genre `follow-up-of`
+|`aardRelatie` `onderwerp`, `bijdrage` |Un lien du genre `related`
+|`kenmerken` |`externalIdentifiers`
+|`Status` |Une entrée de `stateHistory`
+|`Resultaat` |Un motif de fermeture, et un lien de décision
+|`Rol` |`CaseParticipant`
+|`ZaakInformatieObject`, `EnkelvoudigInformatieObject` |`Exhibit` et ses versions
+|`versie`, `integriteit` |`versions[].version`, `versions[].digest`, avec SHA-256 seulement
+|`tonenAanInitiator` |Les communications d’une pièce
+|`Besluit` |`DecisionRecord` de la spécification sur les décisions
+|`ZaakType` `concept` |Un type d’affaire au statut `draft`
+|`doorlooptijd`, `servicenorm` |Un décompte légal, et une norme de service
+|`opschortingEnAanhoudingMogelijk`, `verlengingMogelijk`, `verlengingstermijn` |`suspensionAllowed`, `extensionAllowed`, `maxExtensionDays`
+|===
+
+Les codes de rôle génériques de ZGW correspondent de près aux rôles de CAS-051.
+
+[cols="1,1",options="header"]
+|===
+|ZGW `omschrijvingGeneriek` |Rôle
+|`initiator`, `mede_initiator` |`applicant`
+|`belanghebbende` |`interested-party`
+|`behandelaar` |`handler`
+|`beslisser` |`decision-maker`
+|`adviseur` |`adviser`
+|`zaakcoordinator` |Le titulaire de l’affaire de CAS-037
+|`klantcontacter` |Aucun rôle : un point de contact n’est pas un participant
+|===
+
+ZGW emploie huit niveaux de confidentialité.
+Ils correspondent de près aux quatre catégories du schéma `core`, selon VOC-041.
+
+[cols="2,1",options="header"]
+|===
+|ZGW |Catégorie de base
+|`openbaar` |`public`
+|`beperkt_openbaar`, `zaakvertrouwelijk` |`parties`
+|`intern` |`agency`
+|`vertrouwelijk`, `confidentieel`, `geheim`, `zeer_geheim` |`restricted`
+|===
+
+== CMMN 1.1
+
+L’Object Management Group a publié Case Management Model and Notation 1.1 en décembre 2016.
+Elle n’en présente aucune version ultérieure.
+Cette spécification lui emprunte cinq idées sous forme de données, et rien de sa notation.
+
+[cols="2,3",options="header"]
+|===
+|CMMN 1.1 |Cette spécification
+|Case, avec un seul case file |`Case`, avec ses pièces
+|Case file item |`Exhibit`
+|Case role |Un rôle de CAS-051
+|Milestone |`Milestone`, selon CAS-039
+|Discretionary item d’une planning table |Un type de tâche discrétionnaire, selon CAS-082
+|Human task |`CaseTask`
+|État `Suspended` |`suspended`
+|État `Closed`, où le case file est en lecture seule |`closed`, selon CAS-034
+|Transition `re-activate` |Une réouverture, selon CAS-035
+|Sentries, plan item controls, expressions |Non retenus : ils relèvent du comportement d’un moteur
+|===
+
+== Audiences et liens entre affaires des tribunaux anglais
+
+HM Courts and Tribunals Service publie son service d’audiences et son registre de données des affaires sous la licence MIT.
+La recherche les a lus aux commits 265310c et 6444816.
+
+[cols="2,3",options="header"]
+|===
+|HMCTS |Cette spécification
+|`HearingDetails` |`Hearing`
+|`hearingChannels` |`format`
+|`privateHearingRequiredFlag` |`publicity`
+|`HearingDaySchedule` |`HearingSession`, avec un rendez-vous
+|`actualDayParties` avec `didNotAttendFlag` |`Attendance` avec `absent`
+|`HearingStatus` `ADJOURNED` |`adjourned`, avec un `Adjournment`
+|`PanelPreference` `EXCLUDE` |Une affectation refusée, selon CAS-055
+|`CaseLink` avec `reasons` |`CaseLink` avec son genre et son motif
+|===
+
+== Autres modèles
+
+* OASIS a publié Electronic Court Filing 5.01 en 2023, comme spécification de comité pour le dépôt auprès des tribunaux.
+Le dépôt auprès des tribunaux est hors de portée.
+Ses codes de rôle des participants sont proches des rôles de CAS-051.
+Ses opérations de calendrier sont proches des rendez-vous de APT-035.
+* Le Core Criterion and Core Evidence Vocabulary 2.2.0 de SEMIC définit `Evidence` et `EvidenceType`.
+Ils sont proches de la pièce et de son genre.
+* Le bloc de construction Workflow de GovStack, version 1.0.1, commande un moteur de processus.
+Une tâche d’un tel moteur est la référence externe de CAS-084, et CAS-126 permet un adaptateur.
+* Démarche Numérique, le service français des démarches en ligne, garde les états d’un dossier en instruction.
+Son état `sans_suite` correspond au motif de fermeture `no-further-action`.
+Son retour en instruction correspond à une réouverture.
+Ses avis d’experts correspondent aux tâches de CAS-083.
+* La Colombie-Britannique relie les systèmes d’affaires de son secteur de la justice par une intégration sur Quarkus et Camel.
+Elle relie des systèmes d’affaires judiciaires et de preuves, et n’a aucun modèle propre à faire correspondre.
+
+== Références
+
+=== Références informatives
+
+* link:https://raw.githubusercontent.com/VNG-Realisatie/gemma-zaken/ab62b315fc901a04b5806b47131757de3cf74ea7/docs/standaard/zaken/zrc/1.8.x/1.8.0/openapi.yaml[Zaken API 1.8.0, openapi.yaml], VNG Realisatie, commit ab62b31, 2026-11-23.
+* link:https://raw.githubusercontent.com/VNG-Realisatie/gemma-zaken/ab62b315fc901a04b5806b47131757de3cf74ea7/docs/standaard/catalogi/ztc/1.4.x/1.4.0/openapi.yaml[Catalogi API 1.4.0, openapi.yaml], VNG Realisatie, commit ab62b31, 2026-11-23.
+* link:https://raw.githubusercontent.com/VNG-Realisatie/gemma-zaken/ab62b315fc901a04b5806b47131757de3cf74ea7/docs/standaard/documenten/drc/1.8.x/1.8.0/openapi.yaml[Documenten API 1.8.0, openapi.yaml], VNG Realisatie, commit ab62b31, 2026-11-23.
+* link:https://raw.githubusercontent.com/VNG-Realisatie/gemma-zaken/ab62b315fc901a04b5806b47131757de3cf74ea7/docs/standaard/besluiten/brc/1.1.0/openapi.yaml[Besluiten API 1.1.0, openapi.yaml], VNG Realisatie, commit ab62b31, 2026-11-23.
+* link:https://www.omg.org/spec/CMMN/1.1/PDF[Case Management Model and Notation 1.1], Object Management Group, formal/16-12-01, 2016-12. link:https://web.archive.org/web/20261019010702/https://www.omg.org/spec/CMMN/1.1/PDF[Copie archivée]
+* link:https://raw.githubusercontent.com/hmcts/hmc-cft-hearing-service/265310cb47e3617d432aba77956262f7e3de96d9/src/main/java/uk/gov/hmcts/reform/hmc/model/HearingDetails.java[Hearing management service, HearingDetails.java], HM Courts and Tribunals Service, commit 265310c.
+* link:https://raw.githubusercontent.com/hmcts/hmc-cft-hearing-service/265310cb47e3617d432aba77956262f7e3de96d9/src/main/java/uk/gov/hmcts/reform/hmc/model/hearingactuals/HearingActual.java[Hearing management service, HearingActual.java], HM Courts and Tribunals Service, commit 265310c.
+* link:https://raw.githubusercontent.com/hmcts/hmc-cft-hearing-service/265310cb47e3617d432aba77956262f7e3de96d9/src/main/java/uk/gov/hmcts/reform/hmc/domain/model/enums/HearingStatus.java[Hearing management service, HearingStatus.java], HM Courts and Tribunals Service, commit 265310c.
+* link:https://raw.githubusercontent.com/hmcts/ccd-data-store-api/6444816cee31a13691f09cf67207abbddd109e94/src/main/java/uk/gov/hmcts/ccd/domain/model/caselinking/CaseLink.java[Core case data store, CaseLink.java], HM Courts and Tribunals Service, commit 6444816.
+* link:https://docs.oasis-open.org/legalxml-courtfiling/ecf/v5.01/cs01/ecf-v5.01-cs01.html[Electronic Court Filing Version 5.01], OASIS, Committee Specification 01, 2023-09-29. link:https://web.archive.org/web/20260929200658/https://docs.oasis-open.org/legalxml-courtfiling/ecf/v5.01/cs01/ecf-v5.01-cs01.html[Copie archivée]
+* link:https://raw.githubusercontent.com/SEMICeu/CCCEV/06510cbec372aec30ab3f2de530e080c41dcfc1c/releases/2.2.0/voc/cccev-ap.ttl[Core Criterion and Core Evidence Vocabulary 2.2.0, cccev-ap.ttl], SEMIC, commit 06510cb, 2026-05-12.
+* link:https://specs.govstack.global/workflow/workflow-1.0.1/[Workflow Building Block, version 1.0.1], GovStack. link:https://web.archive.org/web/20260128020611/https://specs.govstack.global/workflow/workflow-1.0.1[Copie archivée]
+* link:https://raw.githubusercontent.com/demarche-numerique/demarche.numerique.gouv.fr/a6a704511abc93ff71591187a049f2ea81bad8d8/app/models/dossier.rb[Démarche Numérique, dossier.rb], commit a6a7045.
+* link:https://raw.githubusercontent.com/bcgov/jpss-jade-ccm/bf14d2a4bf38fbdf82f2c7808ff8cb1eaf284276/README.md[JADE Court Case Management integration, README.md], gouvernement de la Colombie-Britannique, commit bf14d2a.
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

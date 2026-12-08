@@ -1,0 +1,15 @@
+@startuml case-clock-en
+' SPDX-License-Identifier: Community-Spec-1.0
+' State diagram of a clock of a case (spec/en/clocks-and-deadlines.adoc, CAS-060 to CAS-065).
+title State diagram of a clock of a case
+hide empty description
+skinparam monochrome true
+[*] --> running : started on its start event, deadline from a calendar of a profile or set by a person
+running --> suspended : Suspension with a reason, a cause and a notice
+suspended --> running : resumed, new deadline that counts the suspended days
+running --> running : Extension with a legal source, a new date and a notice when the profile asks
+running --> stopped : stop event
+running --> expired : deadline passed
+expired --> [*] : event clock.expired states the effect of the profile, never a decision
+stopped --> [*]
+@enduml

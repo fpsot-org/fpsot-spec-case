@@ -9,22 +9,53 @@ developmentStatus: concept
 softwareType: "standalone/other"
 description:
   en:
-    shortDescription: Template for FPSOT specification repositories.
+    shortDescription: Rules that record how a public body handles a case, from its opening to its closure.
     longDescription: >
-      Starting point for an FPSOT specification repository. It holds the
-      layout, the Community Specification License files, and the CI that
-      checks requirement IDs, links, languages and prose.
+      Rules for software that keeps the cases that a public body handles, in
+      any domain and any channel, whatever opened them. Each body publishes
+      its case types as versioned data. A case has one owner while open,
+      moves to decided only through a decision record, and closes with a
+      coded reason and a notice. Its clocks reuse the clocks of the
+      applications specification, never stop in silence and never decide on
+      expiry. Its exhibits are references with provenance, versions and a log
+      of each disclosure. Recusal and independent review block an assignment.
+      A hearing keeps its substance in the case, and its time and place are
+      bookings. A review or an appeal is a new linked case, and a hold blocks
+      disposal.
     features:
-      - Specification repository layout
+      - Case types as versioned data of each body
+      - One owner per open case and a stalled flag
+      - Decided only through a decision record
+      - Clocks that never stop in silence and never decide on expiry
+      - Exhibits with provenance, versions and a disclosure log
+      - Recusal and independent review that block an assignment
+      - Hearings with sessions as bookings
+      - Jurisdiction profiles for Canada and Québec
   fr:
-    shortDescription: Gabarit des dépôts de spécification de FPSOT.
+    shortDescription: Règles qui consignent comment un organisme public traite une affaire, de son ouverture à sa fermeture.
     longDescription: >
-      Point de départ d'un dépôt de spécification de FPSOT. Il contient la
-      structure, les fichiers de la Community Specification License, et
-      l'intégration continue qui vérifie les identifiants, les liens, les
-      langues et la rédaction.
+      Règles pour les logiciels qui tiennent les affaires que traite un
+      organisme public, dans tout domaine et par tout canal, quoi qui les ait
+      ouvertes. Chaque organisme publie ses types d’affaires en données
+      versionnées. Une affaire a un seul titulaire tant qu’elle est ouverte,
+      ne passe à l’état décidé que par un enregistrement de décision, et se
+      ferme avec un motif codé et un avis. Ses décomptes reprennent ceux de la
+      spécification sur les demandes, ne s’arrêtent jamais en silence et ne
+      décident jamais à leur expiration. Ses pièces sont des références avec
+      leur provenance, leurs versions et un journal de chaque communication.
+      La récusation et la révision indépendante bloquent une affectation. Une
+      audience garde son contenu dans l’affaire, et son heure et son lieu sont
+      des rendez-vous. Une révision ou un recours est une nouvelle affaire
+      liée, et une préservation bloque l’élimination.
     features:
-      - Structure d'un dépôt de spécification
+      - Types d’affaires en données versionnées de chaque organisme
+      - Un titulaire par affaire ouverte et un signalement des affaires en souffrance
+      - État décidé seulement par un enregistrement de décision
+      - Décomptes qui ne s’arrêtent jamais en silence et ne décident jamais à leur expiration
+      - Pièces avec provenance, versions et journal des communications
+      - Récusation et révision indépendante qui bloquent une affectation
+      - Audiences dont les séances sont des rendez-vous
+      - Profils juridictionnels pour le Canada et le Québec
 legal:
   license: Community-Spec-1.0
 maintenance:

@@ -1,0 +1,136 @@
+= Participants
+include::_fpsot-terms.adoc[]
+
+L’enquête néerlandaise sur les allocations de garde d’enfants a constaté que les oppositions revenaient à l’auteur de la première évaluation.
+Dans l’arrêt Baker, la Cour suprême du Canada a jugé que la règle de l’impartialité vise aussi l’agent qui recommande.
+Le Commissaire à la protection de la vie privée a trouvé des employés du fisc curieux qui lisaient des dossiers.
+Chacun de ces échecs pose une question que des rôles structurés peuvent trancher.
+Cette page fixe les participants d’une affaire et leurs rôles.
+Elle fixe aussi la représentation, la récusation, la révision indépendante et l’accommodement.
+
+== Participants et rôles
+
+[[CAS-050]]
+*CAS-050.* Chaque rôle d’une partie ou d’un membre du personnel dans une affaire DOIT être un `CaseParticipant` de `model/case.yaml`.
+Il contient l’affaire, le code du rôle et une période selon DMO-023, comme l’exige DMO-043.
+Une partie DOIT être une `Party` selon DMO-040.
+Un membre du personnel DOIT être le compte d’une personne, par un identifiant opaque selon IAM-057.
+Un service NE DOIT PAS supprimer un participant quand sa période prend fin, selon DMO-051 et DMO-052.
+
+Le pouvoir d’agir vient toujours du moteur d’autorisation, selon IAM-050, et jamais d’une ligne de participants.
+Cette ligne indique au contrôle des accès de CAS-111 qui tient un rôle dans l’affaire.
+
+[[CAS-051]]
+*CAS-051.* Chaque code de rôle DOIT venir du schéma de concepts `case-participant-roles`, conforme à VOC-001 à VOC-005.
+Chaque type d’affaire DOIT énumérer les rôles qu’emploient ses affaires.
+
+[cols="1,3",options="header"]
+|===
+|Rôle |Sens
+|`applicant` |La partie qui a demandé ce que traite l’affaire.
+|`respondent` |La partie qui répond à ce que l’organisme ou une autre partie soulève contre elle.
+|`interested-party` |Une partie dont l’issue touche l’intérêt propre.
+|`third-party` |Une personne ou un organisme dont l’affaire touche les renseignements ou les droits, sans en être partie.
+|`intervener` |Une personne ou un organisme que l’organisme autorise à prendre part pour donner son point de vue.
+|`representative` |Une personne qui agit pour une partie, selon CAS-052.
+|`designated-representative` |Une personne que l’organisme désigne pour une partie qui ne peut participer seule, selon CAS-053.
+|`handler` |Un membre du personnel qui traite le fond.
+|`recommending-officer` |Un membre du personnel qui prépare ou recommande la décision.
+|`decision-maker` |La personne qui prend la décision qui règle l’affaire.
+|`reviewer` |Un membre du personnel qui révise une décision ou une recommandation.
+|`adviser` |Un membre du personnel ou un expert de l’organisme qui donne un avis.
+|`member` |Un membre d’un tribunal ou d’une formation qui entend et tranche.
+|`interpreter` |Une personne qui interprète pour un participant.
+|`witness` |Une personne qui témoigne de faits.
+|`expert` |Une personne qui donne un avis d’expert.
+|`observer` |Une personne que la loi ou l’organisme autorise à assister sans prendre part.
+|===
+
+Le schéma sépare l’agent de traitement du décideur, comme le font les interfaces néerlandaises.
+Cette séparation permet à un organisme de vérifier l’indépendance et la double révision à partir des données de l’affaire.
+
+== Représentation
+
+[[CAS-052]]
+*CAS-052.* Un représentant DOIT nommer le participant pour qui il agit, et le fondement de son action.
+Ce fondement est une représentation selon IAM-061, un fondement légal ou une nomination, avec sa source juridique.
+Le participant DOIT indiquer sa catégorie et la portée de ses actes.
+Un acte d’un représentant DOIT suivre APP-070 à APP-074 et IAM-064.
+Un participant DEVRAIT consigner si quelqu’un paie le représentant, et quand quelqu’un a vérifié son titre.
+
+Quand le type d’affaire nomme une règle de représentation de ses profils, la règle DOIT permettre la catégorie.
+Un représentant rémunéré DOIT avoir une catégorie que la règle permet contre rémunération.
+
+Qui peut agir contre rémunération relève du droit.
+La loi fédérale sur l’immigration énumère les membres qui peuvent représenter une personne moyennant rétribution.
+La loi québécoise sur le Barreau réserve aux avocats la plaidoirie devant un organisme quasi judiciaire, avec des exceptions énumérées.
+
+[[CAS-053]]
+*CAS-053.* Un profil PEUT exiger un représentant désigné pour une partie, pour des motifs comme la minorité.
+Quand le type d’affaire nomme une telle règle, un participant qui répond à un motif DOIT avoir un représentant désigné.
+Ce représentant DOIT tenir le rôle avant chaque étape que nomme la règle.
+Cette étape est une séance d’audience, une décision, ou les deux.
+
+La loi fédérale sur l’immigration exige un représentant désigné pour une personne mineure.
+Elle l’exige aussi pour une personne incapable de comprendre la nature de la procédure.
+
+== Récusation et indépendance
+
+[[CAS-054]]
+*CAS-054.* Une affaire DOIT consigner chaque récusation dans un `Recusal`.
+Il contient la personne, le code du motif, le genre et l’instant.
+Le genre est `declared` quand la personne la déclare, et `requested` quand une partie la demande.
+Une demande DOIT nommer le participant qui l’a faite, et son issue, avec qui l’a tranchée et quand.
+Une déclaration prend effet sur-le-champ.
+
+Le Tribunal administratif du Québec demande à ses membres de déclarer par écrit au dossier une cause de récusation.
+Une partie peut aussi demander une récusation avant la décision.
+
+[[CAS-055]]
+*CAS-055.* La politique d’autorisation DOIT refuser tout acte d’une personne récusée sur l’affaire, selon IAM-050.
+Une personne est récusée dès que sa récusation prend effet.
+L’affectation DOIT refuser une telle personne, et consigner le refus avec son motif.
+Une personne dont la récusation a pris effet NE DOIT PAS garder un rôle du personnel dans l’affaire.
+
+[[CAS-056]]
+*CAS-056.* Une affaire qui révise ou réexamine une décision DOIT vérifier l’indépendance quand sa règle de régime l’exige.
+L’affectation DOIT alors refuser chaque personne qui a pris part à la décision en cause.
+Prendre part vise les rôles de décideur, de membre, de réviseur et d’agent de recommandation dans l’affaire antérieure.
+La vérification DOIT bloquer l’affectation, et NE DOIT PAS seulement avertir.
+L’affaire DOIT consigner chaque affectation refusée, avec l’affaire de la décision en cause.
+
+DEC-064 laisse la double révision à la spécification sur les décisions.
+Le tribunal québécois révise une décision pour un vice de fond ou de procédure, et pas avec les mêmes membres.
+L’enquête néerlandaise montre ce qui arrive quand une opposition revient à l’auteur de la première évaluation.
+
+== Accommodement
+
+[[CAS-057]]
+*CAS-057.* Une affaire DOIT consigner chaque demande d’accommodement d’un participant dans une `AccommodationRequest`.
+Elle contient la catégorie du besoin, la mesure, l’issue avec son motif, qui a décidé et quand.
+Elle nomme aussi chaque décompte que la mesure touche.
+Elle NE DOIT PAS contenir de diagnostic ni d’état de santé.
+Les avis et les tâches DEVRAIENT respecter la préférence de contact et les mesures que consigne l’affaire.
+
+Le Protecteur du citoyen a rapporté qu’une agente a appelé deux fois une demanderesse sourde, en connaissant son handicap.
+Une mesure consignée, comme le contact par écrit seulement, permet au service de prévenir un tel appel.
+
+== Références
+
+=== Références informatives
+
+* link:https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/1717/index.do[Baker c. Canada (Ministre de la Citoyenneté et de l’Immigration), 1999 2 RCS 817], Cour suprême du Canada, 1999-07-09, paragraphes 45 et 46. link:https://web.archive.org/web/20261119172457/https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/1717/index.do[Copie archivée]
+* link:https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Unprecedented injustice, report of the parliamentary inquiry into childcare benefits], Chambre des représentants des Pays-Bas, 2020-12-17, page 23. link:https://web.archive.org/web/20261118002331/https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Copie archivée]
+* link:https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-federal-institutions/2009-10/pa_200910_01/[Investigation into unauthorized access to taxpayer information at the Canada Revenue Agency], Commissariat à la protection de la vie privée du Canada, 2009-10. link:https://web.archive.org/web/20211004194057/https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-federal-institutions/2009-10/pa_200910_01/[Copie archivée]
+* link:https://laws-lois.justice.gc.ca/eng/acts/I-2.5/FullText.html[Loi sur l’immigration et la protection des réfugiés, L.C. 2001, ch. 27], articles 91 et 167, à jour au 2026-11-12. link:https://web.archive.org/web/20261201043459/https://laws-lois.justice.gc.ca/eng/acts/i-2.5/FullText.html[Copie archivée]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1[Loi sur le Barreau, RLRQ, c. B-1], articles 128 et 129, à jour au 2026-10-15. link:https://web.archive.org/web/20260524032216/https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1/[Copie archivée]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Loi sur la justice administrative, RLRQ, c. J-3], articles 143, 144 et 154, à jour au 2026-10-15. link:https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Copie archivée]
+* link:https://www.quebec.ca/nouvelles/actualites/details/rapport-annuel-2024-2025-du-protecteur-du-citoyen-communique-n-1-ministeres-et-organismes-porter-une-ecoute-attentive-et-constante-aux-besoins-des-citoyens-est-un-devoir-incontournable-pour-letat-66167[Rapport annuel 2024-2025 du Protecteur du citoyen, communiqué no 1], Gouvernement du Québec, 2025-10-02. link:https://web.archive.org/web/20260506073516/https://www.quebec.ca/nouvelles/actualites/details/rapport-annuel-2024-2025-du-protecteur-du-citoyen-communique-n-1-ministeres-et-organismes-porter-une-ecoute-attentive-et-constante-aux-besoins-des-citoyens-est-un-devoir-incontournable-pour-letat-66167[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

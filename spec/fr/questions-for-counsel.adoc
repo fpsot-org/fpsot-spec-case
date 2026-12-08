@@ -1,0 +1,110 @@
+= Questions pour les conseillers juridiques
+include::_fpsot-terms.adoc[]
+
+Cette page est informative.
+Elle ne fixe aucune règle, et elle ne constitue pas un avis juridique.
+Elle énumère les questions juridiques que soulève cette spécification sans pouvoir y répondre.
+Un avocat doit répondre à chacune avant que la {abbr-fpsot-first} ou un organisme qui traite des affaires s’y fie.
+
+La recherche a lu les textes fédéraux sur le site Web de la législation (Justice), à jour au 2026-11-12.
+Elle a lu les textes québécois sur LégisQuébec, à jour au 2026-10-15.
+Elle a lu deux arrêts de la Cour suprême du Canada à leur source.
+Elle a lu les codes français seulement dans des reproductions de données de Légifrance.
+Un point marqué _à vérifier_ repose sur une reproduction, un résumé ou un résultat de recherche.
+
+== Canada, fédéral
+
+. *Contenu de l’équité.* Quels facteurs de l’arrêt Baker un profil fédéral devrait-il traiter comme élevés par défaut?
+Ils visent une audience orale, une communication complète et des motifs écrits.
+Un profil peut-il énoncer des motifs écrits pour chaque décision défavorable comme règle fédérale par défaut?
+
+. *Agents qui recommandent.* L’arrêt Baker étend les règles sur la partialité aux agents qui jouent un rôle important.
+Un système de traitement des affaires doit-il appliquer la récusation à chaque rôle qui prépare ou recommande?
+Ou seulement aux rôles importants?
+Qui décide de ce qui est important?
+
+. *Retard déraisonnable.* La Cour fédérale peut ordonner à un organisme de faire ce qu’il a tardé déraisonnablement à faire.
+Quel retard est déraisonnable pour une affaire générique?
+Cette spécification n’émet aucun signal de risque à un seuil, car un tel signal pourrait induire en erreur.
+Ce choix est-il le bon?
+
+. *Communication avant une décision.* Un organisme fédéral doit-il remettre à une partie, sur demande, tout son dossier avant de décider?
+La question va au-delà de la preuve à réfuter.
+Cela vaut-il en dehors d’une demande faite selon la Loi sur la protection des renseignements personnels?
+
+. *Langues devant les tribunaux.* Le juge d’un tribunal fédéral doit comprendre la langue des parties sans interprète.
+L’article 3 de la loi compte un tribunal fédéral comme un tribunal au sens de la loi.
+Cette obligation vise-t-elle alors chacun de ces tribunaux?
+
+. *Catégories de sécurité.* La norme fédérale fixe-t-elle Protégé A, B et C comme le fait la correspondance du profil `ca-federal`?
+Quelle catégorie convient par défaut à un dossier d’affaire?
+La norme est _à vérifier_.
+
+== Québec
+
+[start=7]
+. *Portée de la Loi sur la justice administrative.* Quelles règles d’équité s’appliquent par défaut hors de l’Administration gouvernementale?
+Les municipalités, Santé Québec et les centres de services scolaires en sont des exemples.
+Suivent-ils seulement la common law, ou leurs propres lois?
+
+. *Organismes qui tranchent des litiges.* Quels organismes, outre le Tribunal administratif du Québec, relèvent du chapitre II?
+Existe-t-il une liste?
+
+. *Samedi.* Le samedi est-il un jour ouvrable selon l’article 52 de la Loi d’interprétation, hors des inscriptions au registre foncier?
+La spécification sur les demandes porte la même question.
+
+. *Français ou anglais.* L’article 7 de la Charte de la langue française vise-t-il les tribunaux administratifs?
+Une partie peut-elle alors y procéder en anglais?
+Comment l’article 11 s’applique-t-il aux organismes autres que le Tribunal?
+
+. *Représentants rémunérés.* Un organisme de l’Administration peut ne pas être clairement quasi judiciaire.
+Une personne rémunérée qui n’est pas avocate peut-elle y représenter quelqu’un?
+Un agent de révision interne en est un exemple.
+
+. *Preuve obtenue illégalement.* L’article 11 de la loi exige qu’un organisme qui tranche des litiges rejette une telle preuve.
+Un système devrait-il marquer la pièce comme écartée et la garder au dossier, comme le permet CAS-078?
+
+== Toutes les administrations
+
+[start=13]
+. *Même affaire ou nouvelle affaire.* Une révision, un réexamen ou un recours forment-ils le même dossier que l’original?
+La réponse compte pour l’accès, la conservation et les statistiques.
+Le délai de conservation court-il à partir de la dernière décision de la famille?
+
+. *Préservations.* Sans loi générale, quels événements doivent arrêter l’élimination d’une affaire?
+Les candidats sont une demande d’accès, une plainte à un commissaire et un recours en cours.
+Un autre est une poursuite qu’un organisme peut prévoir.
+
+== France, à titre de comparaison
+
+[start=15]
+. *Décisions implicites dans un logiciel.* Un logiciel peut-il consigner une acceptation implicite à l’expiration?
+Les articles L231-1 et L232-3 du code des relations entre le public et l’administration fixent la règle.
+Ou une personne doit-elle la confirmer, par exemple par une attestation?
+Les deux articles sont _à vérifier_.
+
+. *Computation.* Les articles 640 à 642 du code de procédure civile s’appliquent-ils aux délais administratifs?
+Le délai de deux mois d’un recours en justice se compte-t-il en jours francs?
+Ces textes sont _à vérifier_.
+
+== Références
+
+=== Références informatives
+
+* link:https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/1717/index.do[Baker c. Canada (Ministre de la Citoyenneté et de l’Immigration), 1999 2 RCS 817], Cour suprême du Canada, 1999-07-09, paragraphes 21 à 28 et 45. link:https://web.archive.org/web/20261119172457/https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/1717/index.do[Copie archivée]
+* link:https://laws-lois.justice.gc.ca/eng/acts/F-7/FullText.html[Loi sur les Cours fédérales, L.R.C. 1985, ch. F-7], article 18.1, à jour au 2026-11-12. link:https://web.archive.org/web/20261014154333/https://laws-lois.justice.gc.ca/eng/acts/f-7/FullText.html[Copie archivée]
+* link:https://laws-lois.justice.gc.ca/eng/acts/O-3.01/FullText.html[Loi sur les langues officielles, L.R.C. 1985, ch. 31 (4e suppl.)], articles 3 et 16, à jour au 2026-11-12. link:https://web.archive.org/web/20261017152438/https://laws-lois.justice.gc.ca/eng/acts/o-3.01/FullText.html[Copie archivée]
+* link:https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32614[Norme sur la catégorisation de sécurité], Secrétariat du Conseil du Trésor du Canada, à vérifier. link:https://web.archive.org/web/20261110200115/https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32614[Copie archivée]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Loi sur la justice administrative, RLRQ, c. J-3], articles 3, 9 et 11, à jour au 2026-10-15. link:https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Copie archivée]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/I-16[Loi d’interprétation, RLRQ, c. I-16], article 52, à jour au 2026-10-15. link:https://web.archive.org/web/20251107184320/https://www.legisquebec.gouv.qc.ca/fr/document/lc/I-16[Copie archivée]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11[Charte de la langue française, RLRQ, c. C-11], articles 7 et 11, à jour au 2026-10-15. link:https://web.archive.org/web/20261104193630/https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11[Copie archivée]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1[Loi sur le Barreau, RLRQ, c. B-1], article 128, à jour au 2026-10-15. link:https://web.archive.org/web/20260524032216/https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1/[Copie archivée]
+* link:https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000031366350/[Code des relations entre le public et l’administration], articles L231-1 et L232-3, à vérifier. link:https://web.archive.org/web/20251226184302/https://codes.droit.org/PDF/Code%20des%20relations%20entre%20le%20public%20et%20l%27administration.pdf[Copie archivée d’une reproduction]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

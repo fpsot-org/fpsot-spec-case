@@ -1,0 +1,109 @@
+= Questions for counsel
+include::_fpsot-terms.adoc[]
+
+This page is informative.
+It sets no rule, and it is not legal advice.
+It lists the legal questions that this specification raises but cannot answer.
+A lawyer must answer each one before {abbr-fpsot-first} or a body that handles cases relies on it.
+
+The research read the federal texts at the Justice Laws Website, current to 2026-11-12.
+It read the Québec texts at LégisQuébec, current to 2026-10-15.
+It read two judgments of the Supreme Court of Canada at their source.
+It read the French codes only in reproductions of data from Légifrance.
+A point marked _to be verified_ rests on a reproduction, a summary or a search result.
+
+== Canada, federal
+
+. *Content of fairness.* Which factors of Baker should a federal profile treat as high by default?
+They cover an oral hearing, full disclosure and written reasons.
+May a profile state written reasons for every adverse decision as the federal default?
+
+. *Officers who recommend.* Baker extends the rules on bias to officers who play a significant role.
+Must a case system apply recusal to every role that drafts or recommends, or only to the significant ones?
+Who decides what is significant?
+
+. *Unreasonable delay.* The Federal Court may order a body to do what it has unreasonably delayed.
+What delay counts as unreasonable for a generic case?
+This specification emits no signal of risk at a threshold, since such a signal could mislead.
+Is that the right choice?
+
+. *Disclosure before a decision.* Must a federal body give a party its whole file on request before it decides?
+The question goes beyond the case to meet.
+Does that hold outside a request under the Privacy Act?
+
+. *Languages before tribunals.* The adjudicator of a federal court must understand the language of the parties without an interpreter.
+The act counts a federal tribunal as a federal court in section 3.
+Does that duty then reach each such tribunal?
+
+. *Security categories.* Does the federal standard set Protected A, B and C as the `ca-federal` profile maps them?
+Which category fits a case file by default?
+The standard is _to be verified_.
+
+== Québec
+
+[start=7]
+. *Scope of the act on administrative justice.* Which rules of fairness apply by default outside the Administration gouvernementale?
+Examples are municipalities, Santé Québec and school service centers.
+Do they follow the common law only, or their own statutes?
+
+. *Bodies that settle disputes.* Which bodies besides the Tribunal administratif du Québec fall under chapter II?
+Is there a list?
+
+. *Saturday.* Is Saturday a working day under article 52 of the Loi d'interprétation, outside filings at the land register?
+The applications specification carries the same question.
+
+. *French or English.* Does article 7 of the Charter of the French language cover the administrative tribunals?
+May a party then proceed in English before them?
+How does article 11 apply to bodies other than the tribunal?
+
+. *Paid representatives.* A body of the Administration may not be plainly quasi-judicial.
+May a paid non-lawyer represent a person before it?
+An internal review officer is an example.
+
+. *Evidence obtained unlawfully.* Article 11 of the act asks a body that settles disputes to reject such evidence.
+Should a case system mark the exhibit excluded and keep it in the record, as CAS-078 allows?
+
+== All jurisdictions
+
+[start=13]
+. *Same case or new case.* Is a review, a reconsideration or an appeal the same file as the original?
+The answer matters for access, retention and statistics.
+Does the period of retention run from the last decision in the family?
+
+. *Legal holds.* Without a general statute, which events must stop the disposal of a case?
+Candidates are an access request, a complaint to a commissioner and a pending appeal.
+Another is a suit that a body can foresee.
+
+== France, for comparison
+
+[start=15]
+. *Deemed decisions in software.* May software record a deemed acceptance on expiry?
+Articles L231-1 and L232-3 of the code on relations with the administration set the rule.
+Or must a person confirm it, such as through an attestation?
+Both articles are _to be verified_.
+
+. *Counting.* Do articles 640 to 642 of the code of civil procedure apply to administrative time limits?
+Is the two-month period of a court appeal counted in clear days?
+These texts are _to be verified_.
+
+== References
+
+=== Informative
+
+* link:https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/1717/index.do[Baker v. Canada (Minister of Citizenship and Immigration), 1999 2 SCR 817], Supreme Court of Canada, 1999-07-09, paragraphs 21 to 28 and 45. link:https://web.archive.org/web/20261119172457/https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/1717/index.do[Archived copy]
+* link:https://laws-lois.justice.gc.ca/eng/acts/F-7/FullText.html[Federal Courts Act, R.S.C. 1985, c. F-7], section 18.1, current to 2026-11-12. link:https://web.archive.org/web/20261014154333/https://laws-lois.justice.gc.ca/eng/acts/f-7/FullText.html[Archived copy]
+* link:https://laws-lois.justice.gc.ca/eng/acts/O-3.01/FullText.html[Official Languages Act, R.S.C. 1985, c. 31 (4th Supp.)], sections 3 and 16, current to 2026-11-12. link:https://web.archive.org/web/20261017152438/https://laws-lois.justice.gc.ca/eng/acts/o-3.01/FullText.html[Archived copy]
+* link:https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32614[Standard on Security Categorization], Treasury Board of Canada Secretariat, to be verified. link:https://web.archive.org/web/20261110200115/https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32614[Archived copy]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Loi sur la justice administrative, RLRQ, c. J-3], articles 3, 9 and 11, current to 2026-10-15. link:https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Archived copy]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/I-16[Loi d’interprétation, RLRQ, c. I-16], article 52, current to 2026-10-15. link:https://web.archive.org/web/20251107184320/https://www.legisquebec.gouv.qc.ca/fr/document/lc/I-16[Archived copy]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11[Charte de la langue française, RLRQ, c. C-11], articles 7 and 11, current to 2026-10-15. link:https://web.archive.org/web/20261104193630/https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11[Archived copy]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1[Loi sur le Barreau, RLRQ, c. B-1], article 128, current to 2026-10-15. link:https://web.archive.org/web/20260524032216/https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1/[Archived copy]
+* link:https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000031366350/[Code des relations entre le public et l’administration], articles L231-1 and L232-3, to be verified. link:https://web.archive.org/web/20251226184302/https://codes.droit.org/PDF/Code%20des%20relations%20entre%20le%20public%20et%20l%27administration.pdf[Archived copy of a reproduction]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |Unreleased |First version.
+|===

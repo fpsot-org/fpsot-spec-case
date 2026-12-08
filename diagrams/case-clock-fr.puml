@@ -1,0 +1,19 @@
+@startuml case-clock-fr
+' SPDX-License-Identifier: Community-Spec-1.0
+' Diagramme d'états d'un décompte d'une affaire (spec/fr/clocks-and-deadlines.adoc, CAS-060 à CAS-065).
+title Diagramme d’états d’un décompte d’une affaire
+hide empty description
+skinparam monochrome true
+state "en cours" as running
+state "suspendu" as suspended
+state "arrêté" as stopped
+state "expiré" as expired
+[*] --> running : démarré par son événement, échéance tirée d’un calendrier d’un profil ou fixée par une personne
+running --> suspended : Suspension avec un motif, une cause et un avis
+suspended --> running : reprise, nouvelle échéance qui compte les jours suspendus
+running --> running : Extension avec une source juridique, une nouvelle date et un avis si le profil l’exige
+running --> stopped : événement d’arrêt
+running --> expired : échéance dépassée
+expired --> [*] : l’événement clock.expired indique l’effet du profil, jamais une décision
+stopped --> [*]
+@enduml

@@ -1,0 +1,31 @@
+# Comparison data. The format is defined by fpsot-spec-doc (model/jurisdiction.yaml).
+# The research read the French text of each act at LégisQuébec, current to 2026-10-15. The archived
+# copies are older and serve as copies only. This file is informational and not legal advice.
+code: CA-QC
+name: {en: Québec, fr: Québec}
+rows:
+  - id: CAS-065
+    text: {en: "No general deemed decision. A failure to answer an access request in time is deemed a refusal, and a failure to decide an internal review in time opens a recourse to the tribunal.", fr: "Aucune décision implicite générale. Le défaut de répondre à temps à une demande d’accès vaut refus, et le défaut de décider à temps une révision interne ouvre un recours au Tribunal."}
+    status: stricter
+    source: {title: "Loi sur la justice administrative, RLRQ, c. J-3, article 110", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3", archive: "https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3"}
+    last_checked: "2026-12-07"
+  - id: CAS-066
+    text: {en: "Before an order or an unfavorable decision on a permit, the authority tells the person of its intent and grounds and of the complaints, and lets the person answer.", fr: "Avant une ordonnance ou une décision défavorable sur un permis, l’autorité informe la personne de son intention, de ses motifs et des plaintes, et lui permet de répondre."}
+    status: stricter
+    source: {title: "Loi sur la justice administrative, RLRQ, c. J-3, article 5", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3", archive: "https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3"}
+    last_checked: "2026-12-07"
+  - id: CAS-056
+    text: {en: "The tribunal revises a decision for a defect of substance or procedure, and not with the members who made it.", fr: "Le Tribunal révise une décision pour un vice de fond ou de procédure, et non avec les membres qui l’ont rendue."}
+    status: stricter
+    source: {title: "Loi sur la justice administrative, RLRQ, c. J-3, article 154", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3", archive: "https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3"}
+    last_checked: "2026-12-07"
+  - id: CAS-093
+    text: {en: "Hearings of bodies that settle disputes are public, with in camera sittings for public order, and the decision states each order in camera or against publication.", fr: "Les audiences des organismes qui tranchent des litiges sont publiques, avec le huis clos pour l’ordre public, et la décision mentionne chaque ordonnance de huis clos ou de non-publication."}
+    status: same
+    source: {title: "Loi sur la justice administrative, RLRQ, c. J-3, articles 10 et 151", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3", archive: "https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3"}
+    last_checked: "2026-12-07"
+  - id: CAS-115
+    text: {en: "Nobody may dispose of an active or semi-active document of a public body except as its retention schedule provides.", fr: "Nul ne peut aliéner ou éliminer un document actif ou semi-actif d’un organisme public, sauf selon son calendrier de conservation."}
+    status: same
+    source: {title: "Loi sur les archives, RLRQ, c. A-21.1, article 13", date: "2026-10-15", url: "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-21.1", archive: "https://web.archive.org/web/20260421034248/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-21.1"}
+    last_checked: "2026-12-07"

@@ -1,0 +1,83 @@
+= Access, confidentiality and retention
+include::_fpsot-terms.adoc[]
+
+The Privacy Commissioner of Canada found tax agency staff who read the files of athletes out of curiosity.
+The agency then built monitoring that flags reads outside the work assigned to each employee.
+A closed case stays a record of the government.
+Federal law needs the written consent of the national archivist before its disposal.
+France counts the closure periods of a file from its most recent document.
+This page sets the authorization, the access events, the confidentiality, the holds and the destruction.
+
+== Access
+
+[[CAS-110]]
+*CAS-110.* A case service MUST ask the authorization engine on every request, and deny by default, under IAM-050 and IAM-051.
+It MUST check each case, each exhibit and each field that a request names, under API-092.
+It MUST answer `404 Not Found` for a case that the caller may not know of, as API-093 advises.
+
+A `403` would confirm that a case exists, which can itself reveal that a person deals with the body.
+
+[[CAS-111]]
+*CAS-111.* Each read of a case or of a restricted exhibit by staff MUST be an access event under OBS-042.
+The event MUST keep its purpose code, under OBS-095.
+It MUST also say whether the reader holds a role on the case at that instant, under CAS-050.
+
+That one flag separates a read by an assignee from a read by someone with no role on the case.
+A monitor of access needs it more than any other field.
+
+[[CAS-112]]
+*CAS-112.* Each change to a case MUST be an event with its actor.
+That holds for staff, a supplier, a back office and a service alike.
+A service MUST NOT change a record of a case in place without a trace.
+
+== Confidentiality
+
+[[CAS-113]]
+*CAS-113.* Each case MUST carry a confidentiality level from the scheme that its profiles publish.
+The `core` scheme is the four visibility classes of REG-070.
+The `ca-federal` profile maps the federal security categories, and that mapping is _to be verified_.
+The eight Dutch levels appear only on the page xref:alignment.adoc[Alignment].
+
+== Retention
+
+[[CAS-114]]
+*CAS-114.* Each case MUST record its retention class and the rule of the retention schedule, under OBS-102.
+It MUST also record its last closure, the date of its most recent exhibit, and its final disposition.
+The disposition is `destroy`, `transfer` or `keep`.
+A case service MUST NOT compute the schedule.
+
+A schedule belongs to each body and its archives.
+The case holds the references that the schedule needs, and nothing more.
+
+[[CAS-115]]
+*CAS-115.* Each hold on a case MUST be a `Hold`, with its kind, its source, who placed it and when.
+The kind is `access-request`, `review-or-appeal`, `litigation`, `investigation` or `order`.
+An open hold MUST block the disposal of the case and of its exhibits, under OBS-103.
+Placing and lifting a hold MUST each be an event.
+
+Federal law makes it an offense to destroy a record to deny a right of access.
+An access request about a case therefore holds the records that it covers.
+Which events must hold a record is a question for counsel.
+
+[[CAS-116]]
+*CAS-116.* A service MUST destroy a case only after its closure, once its schedule allows it.
+It MUST NOT destroy a case while a hold on it is open.
+A sealed record MUST follow LOG-081 when destroyed.
+Each destroyed case MUST leave a tombstone, as REG-094 sets for a filing.
+
+== References
+
+=== Informative
+
+* link:https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-federal-institutions/2009-10/pa_200910_01/[Investigation into unauthorized access to taxpayer information at the Canada Revenue Agency], Office of the Privacy Commissioner of Canada, 2009-10. link:https://web.archive.org/web/20211004194057/https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-federal-institutions/2009-10/pa_200910_01/[Archived copy]
+* link:https://laws-lois.justice.gc.ca/eng/acts/L-7.7/FullText.html[Library and Archives of Canada Act, S.C. 2004, c. 11], section 12, current to 2026-11-12. link:https://web.archive.org/web/20261201191149/https://laws-lois.justice.gc.ca/eng/acts/L-7.7/FullText.html[Archived copy]
+* link:https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html[Access to Information Act, R.S.C. 1985, c. A-1], section 67.1, current to 2026-11-12. link:https://web.archive.org/web/20261202161843/https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html[Archived copy]
+* link:https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074236/[Code du patrimoine], article L213-2, to be verified. link:https://web.archive.org/web/20261009073337/https://codes.droit.org/PDF/Code%20du%20patrimoine.pdf[Archived copy of a reproduction]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |Unreleased |First version.
+|===

@@ -1,0 +1,196 @@
+= Cases and states
+include::_fpsot-terms.adoc[]
+
+In 2023 the Auditor General of Canada found refugee applications that waited 15 to 20 months for a first look.
+The Dutch inquiry into childcare benefits found that objections lay untouched for long periods.
+A lost file in a modern system is rarely a lost object.
+It is a case with no owner, no next task and no running clock.
+This page sets the case, its states, its owner, its closure and its reopening.
+It also sets what a party sees of it.
+
+image::../../diagrams/case-lifecycle-en.svg["State diagram of a case: a case opens, goes in progress, may be suspended and resumed, waits for a decision, is decided only through a decision record, and closes with a coded reason and a notice; a closed case can reopen with a reason, and keeps its earlier closure. The table of CAS-032 lists every move."]
+
+== The case
+
+[[CAS-030]]
+*CAS-030.* Each case MUST be a record of the class `Case` of `model/case.yaml`.
+It MUST hold its id under DMO-021, its case type with its version, and its reference.
+It MUST name the body that handles it and the parties whose matter it is.
+It MUST also hold its opening cause, the instant it opened, its state and its history.
+The opening cause MUST be `application`, `own-motion`, `referral`, `appeal`, `review-request` or `complaint`.
+
+A case is about one matter of one or more named parties.
+CAS-105 forbids a case that stands for a group without names.
+
+[[CAS-031]]
+*CAS-031.* The `state` of a case MUST be one of these six values.
+A case type MAY add sub-states, and each sub-state MUST sit under one core state.
+
+[cols="1,3",options="header"]
+|===
+|State |Meaning
+|`open` |The body received or started the matter, and nobody handles it yet.
+|`in-progress` |Staff handle the matter.
+|`suspended` |The handling stopped for a reason on record, under CAS-062.
+|`awaiting-decision` |The file is ready, and the case waits for a decision.
+|`decided` |A decision record under DEC-040 decided the matter, under CAS-033.
+|`closed` |The case ended with a coded reason, under CAS-034. It stays read-only.
+|===
+
+A milestone such as `file-complete` is not a state.
+CAS-039 records it as a dated fact.
+
+[[CAS-032]]
+*CAS-032.* A case MUST move only along the moves of this table, or the subset that its case type allows.
+Each move MUST add an entry to `stateHistory`, with the new state, the instant and a reason code.
+The entry MUST also name the acting party, under APP-071.
+
+[cols="1,3",options="header"]
+|===
+|From |To
+|None |`open`
+|`open` |`in-progress`, `suspended`, `awaiting-decision`, `closed`
+|`in-progress` |`suspended`, `awaiting-decision`, `closed`
+|`suspended` |`in-progress`, `closed`
+|`awaiting-decision` |`decided`, `in-progress`, `closed`
+|`decided` |`closed`
+|`closed` |`in-progress`, only by a reopening under CAS-035
+|===
+
+The history keeps who moved the case and why, including a supplier or a back office.
+In the Post Office appeals in England, the court found that a supplier could change branch data in secret.
+
+[[CAS-033]]
+*CAS-033.* Only a decision record under DEC-040 MAY move a case to `decided`, as APP-032 does for a file.
+The move MUST name that record, and copy its result kind and its outcome, under DEC-024.
+A `referred` result MUST NOT move a case to `decided`, since a person still has to decide, under DEC-061.
+The case MUST link each record in `decisionLinks`, and MUST NOT hold its result beyond these codes, nor its reasons.
+
+The decision service owns the decision.
+The case knows only that a decision exists, of which kind, and which exhibits it relied on.
+
+== Closure and reopening
+
+[[CAS-034]]
+*CAS-034.* A move to `closed` MUST carry a closure reason from the scheme `case-closure-reasons`.
+The reasons are `decided`, `withdrawn`, `abandoned`, `agreement`, `no-further-action`, `merged` and `entered-in-error`.
+The move MUST also name the notice to the parties, as an exhibit, unless the reason is `entered-in-error`.
+The reason `decided` MUST follow a move to `decided`.
+A closed case stays read-only: no task starts on it and no decision links to it until a reopening.
+The case MUST keep each closure in `closures`.
+
+The Civil Resolution Tribunal of British Columbia publishes its closures each month by reason.
+A coded reason makes the count possible, and a free text never does.
+
+[[CAS-035]]
+*CAS-035.* A reopening MUST be a move from `closed` to `in-progress`, with its actor and a reason code.
+It MUST keep the closure that it ends, with the instant and the reason of the reopening.
+A reopening MUST NOT change or delete a decision record, under DEC-043.
+
+The French service Démarche Numérique has a move that sends a decided file back into processing.
+A review or an appeal is a new case under CAS-101, never a reopening.
+
+== Reference
+
+[[CAS-036]]
+*CAS-036.* Each case MUST have its own reference number under APP-045 and APP-046, with no prefix.
+The page or the message that shows it MUST say that it is the case reference.
+A case that an application opened MUST carry the reference of that application as a link.
+It MUST NOT replace that reference with its own.
+
+The appointments specification does the same for a booking, under APT-039.
+A person who holds the reference of an application still finds the case that it opened.
+
+== Owner
+
+[[CAS-037]]
+*CAS-037.* Every case that is not closed MUST have, at all times, one owner.
+The owner is a named person, or a named queue of a named unit.
+Each change of owner MUST be an entry of `ownerHistory`, with the instant, the actor and a reason code.
+
+The owner answers for the case, while the tasks of CAS-080 carry the work.
+The Auditor General found workloads given to offices without a check of their capacity.
+A recorded owner lets a body report its backlog by unit.
+
+[[CAS-038]]
+*CAS-038.* A case that is not closed MUST carry the flag `stalled` when it has no open task.
+The same holds only when no clock of the case runs or stands suspended.
+Raising and clearing the flag MUST each be an event under CAS-121.
+The service MUST clear the flag when a task opens or a clock starts.
+A case MAY also carry the flag `urgent`, with a reason.
+
+A stalled case is not an error of the data.
+It is a case that nothing moves, and the flag makes it visible to its owner and to the body.
+
+[[CAS-039]]
+*CAS-039.* A case SHOULD record its milestones as dated facts, apart from its states, such as `file-complete` or `hearing-held`.
+A case MUST record the instant of the first act of staff on it.
+
+The time to first action is the wait that the Auditor General measured.
+A milestone lets a service standard start at an event, under CAS-024.
+
+== Applications and what a party sees
+
+[[CAS-040]]
+*CAS-040.* A submitted application file MUST open at most one case.
+The case MUST name the file and its reference.
+The file MUST record the case as a handoff of the kind `case`.
+Applications v0.2.0 adds that kind to APP-101.
+Until its decision, the application remains the status channel of the person, under APP-080 to APP-083.
+Case events MUST feed that projection, such as an expected date from a clock of the case.
+
+A request for information inside such a case MUST be an `InformationRequest` of APP-050 to APP-053 on the file.
+
+The person then sees one status for one matter, from the first draft to the decision.
+
+[[CAS-041]]
+*CAS-041.* A case that no application opened MUST have its own status projection for its parties.
+The projection MUST be a `CaseStatusProjection`, with a label from this closed list.
+APP-080 to APP-083 set the same pattern for a file.
+
+[cols="1,1,2",options="header"]
+|===
+|State of the case |Label |Text in English and French
+|`open` |`received` |Received, Reçue
+|`in-progress`, `awaiting-decision` |`in-progress` |In progress, En traitement
+|`suspended` |`on-hold` |On hold, En suspens
+|`decided` |`decision-made` |Decision made, Décision rendue
+|`closed` |`closed` |Closed, Fermée
+|===
+
+A case that waits for an act of the party MUST show `action-needed`.
+It MUST then show what is due, by when and how to respond.
+A projection MUST NOT show a queue, a sub-state, a flag, an owner or a staff name.
+Its label MUST NOT show the outcome of a decision.
+It MUST show the case reference and the body that handles the case.
+
+The decision reaches the party in its notice, under DEC-057.
+
+[[CAS-042]]
+*CAS-042.* A party MUST be able to add an exhibit to an open case through any channel of the case.
+It MUST also be able to change its contact data that way.
+A front end SHOULD show the party the steps of its case, its deadlines and the exhibits disclosed to it.
+A service SHOULD export the data of a party on its own case, in a documented and structured format.
+The export leaves out what CAS-073 withholds from that party.
+
+The French rights defender found that people could not correct or complete a filed application in a national online service.
+The person then had no path but a complaint.
+
+== References
+
+=== Informative
+
+* link:https://www.canada.ca/en/auditor-general/our-work/audit-reports/parl-oag-202310-09-e.html[Report 9, Processing Applications for Permanent Residence, Immigration, Refugees and Citizenship Canada], Office of the Auditor General of Canada, 2023-10. link:https://web.archive.org/web/20261124012305/https://www.canada.ca/en/auditor-general/our-work/audit-reports/parl-oag-202310-09-e.html[Archived copy]
+* link:https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Unprecedented injustice, report of the parliamentary inquiry into childcare benefits], House of Representatives of the Netherlands, 2020-12-17, page 63. link:https://web.archive.org/web/20261118002331/https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Archived copy]
+* link:https://www.judiciary.uk/wp-content/uploads/2022/07/Hamilton-Others-v-Post-Office-judgment-230421.pdf[Hamilton and others v Post Office Limited, 2021 EWCA Crim 577], Court of Appeal of England and Wales, 2021-04-23, paragraph 16. link:https://web.archive.org/web/20260525100521/https://www.judiciary.uk/wp-content/uploads/2022/07/Hamilton-Others-v-Post-Office-judgment-230421.pdf[Archived copy]
+* link:https://civilresolutionbc.ca/blog/crt-key-statistics-october-2025/[CRT key statistics, October 2025], Civil Resolution Tribunal of British Columbia. link:https://web.archive.org/web/20260412054002/https://civilresolutionbc.ca/blog/crt-key-statistics-october-2025/[Archived copy]
+* link:https://raw.githubusercontent.com/demarche-numerique/demarche.numerique.gouv.fr/a6a704511abc93ff71591187a049f2ea81bad8d8/app/models/dossier.rb[Démarche Numérique, dossier.rb], commit a6a7045.
+* link:https://defenseurdesdroits.fr/sites/default/files/2024-12/ddd_rapport_ANEF_20241127.pdf[Report on the digital administration for foreigners in France], Défenseur des droits, 2024-11-27, recommendations 4-b to 4-f. link:https://web.archive.org/web/20261202150948/https://www.defenseurdesdroits.fr/sites/default/files/2024-12/ddd_rapport_ANEF_20241127.pdf[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |Unreleased |First version.
+|===

@@ -1,0 +1,143 @@
+= Décomptes et échéances
+include::_fpsot-terms.adoc[]
+
+Les interfaces néerlandaises des affaires consignent une suspension comme un indicateur et un motif, sans dates.
+L’enquête néerlandaise a trouvé des allocations arrêtées en cours d’année, parfois sans avertissement.
+La France change le silence d’un organisme en acceptation après deux mois.
+Le Canada ne change jamais le silence en décision.
+
+La spécification sur les demandes contient déjà un décompte solide.
+Il a un historique et une échéance tirée du calendrier d’un profil.
+Cette page reprend ce décompte.
+Elle ajoute ce dont une affaire a besoin : la suspension, la prolongation, l’expiration et le préavis.
+
+image::../../diagrams/case-clock-fr.svg["Diagramme d’états d’un décompte d’une affaire : il démarre sur un événement, peut être suspendu avec un motif, une cause et un avis, reprend avec une nouvelle échéance, peut être prolongé avec une source juridique et un avis, puis s’arrête ou expire; une expiration émet un événement qui indique l’effet du profil et ne décide jamais."]
+
+== Décomptes
+
+[[CAS-060]]
+*CAS-060.* Chaque décompte d’une affaire DOIT suivre APP-054, avec les classes du modèle des demandes telles quelles.
+Son historique DOIT être un `ClockState`, et chaque changement un `ClockChange` : `started`, `suspended`, `resumed` ou `stopped`.
+Le type d’affaire DOIT déclarer chaque décompte, avec son code, son genre et sa période.
+Il DOIT aussi déclarer ses événements de départ et d’arrêt.
+Chaque décompte DOIT aussi indiquer ces valeurs.
+
+* Sa portée : l’affaire, une tâche ou une audience.
+* Qui le doit : l’organisme, ou un participant dans un rôle du type d’affaire.
+* Sa source juridique selon DEC-031, pour un décompte légal.
+* La règle de ses profils qui fixe l’effet de son expiration, selon CAS-065.
+
+Une affaire peut faire courir plusieurs décomptes à la fois, comme le délai pour décider et le délai pour répondre.
+Chacun a son propre historique, de sorte que chacun peut s’arrêter pour son propre motif.
+
+[[CAS-061]]
+*CAS-061.* Un service DOIT calculer chaque échéance à partir d’un calendrier d’un profil, selon APP-055.
+L’échéance DOIT nommer le calendrier et sa version, le départ et la période.
+Elle DOIT contenir la date brute et la date après report.
+Le calendrier DOIT être un de ceux que nomme un profil du type d’affaire, selon CAS-012.
+Un service NE DOIT PAS calculer une échéance sur un calendrier qui lui est propre ou dans le code.
+
+Quand une valeur manque, une personne fixe l’échéance après un renvoi à une personne, selon CAS-013.
+Le décompte DOIT garder chaque échéance antérieure dans son historique.
+
+Un tribunal québécois a trois mois pour décider, et une période en mois n’a pas de nombre de jours.
+Le modèle des demandes compte des jours, de sorte qu’une personne fixe une telle échéance après un renvoi.
+
+== Suspension et prolongation
+
+[[CAS-062]]
+*CAS-062.* Chaque arrêt temporaire d’un décompte DOIT être une `Suspension`, avec un code de motif et sa cause.
+Le motif DOIT venir du schéma `case-suspension-reasons`.
+La cause DOIT être une demande, une tâche, une audience, une ordonnance, un accommodement ou une affaire liée.
+La suspension DOIT nommer son identifiant.
+La suspension DOIT aussi nommer l’avis envoyé aux participants, comme pièce, et son instant.
+
+Chaque changement `suspended` et `resumed` du décompte DOIT correspondre à une suspension consignée.
+Aucun décompte NE PEUT s’arrêter en silence, et un décompte PEUT s’arrêter seulement si son type d’affaire permet la suspension.
+
+Une demande de renseignements est la cause habituelle, comme dans l’exemple `examples/application-case/`.
+Un passage de l’affaire à `suspended` DOIT nommer les suspensions qu’il consigne.
+
+[[CAS-063]]
+*CAS-063.* Chaque prolongation d’un décompte DOIT être une `Extension`, seulement si son type d’affaire permet la prolongation.
+Elle contient sa source juridique selon DEC-031, un code de motif, et qui l’a décidée et quand.
+Elle contient aussi la date précédente et la nouvelle date.
+La nouvelle date NE DOIT PAS dépasser le plafond du type d’affaire.
+Quand la règle de prolongation du profil exige un avis, la prolongation DOIT nommer l’avis et son instant.
+
+Quand cette règle dit qu’une prolongation est une décision, la prolongation DOIT nommer son enregistrement de décision selon DEC-040.
+Une nouvelle échéance DOIT nommer la prolongation qui l’a fixée.
+
+La loi fédérale sur l’accès permet à un organisme de prolonger le délai de réponse, avec un avis au demandeur.
+La loi québécoise sur l’accès accorde dix jours de plus, avec un avis écrit.
+
+[[CAS-064]]
+*CAS-064.* Un décompte NE DOIT PAS courir pendant une suspension consignée.
+Le type d’affaire DOIT indiquer si une suspension met le décompte en pause ou le fait repartir à zéro.
+Quand prend fin une suspension qui met le décompte en pause, le service DOIT consigner une nouvelle échéance.
+Cette échéance compte les jours suspendus, et nomme chaque suspension dont elle tient compte.
+Un décompte NE DOIT PAS démarrer, s’arrêter ni expirer pendant une suspension.
+
+La France met en pause le délai d’un rejet implicite pendant qu’elle attend des pièces manquantes.
+Elle ne fait courir le délai d’une acceptation implicite qu’à la réception des pièces.
+Le texte est _à vérifier_, et l’effet est une donnée du type d’affaire, jamais du code.
+
+== Expiration
+
+[[CAS-065]]
+*CAS-065.* À l’expiration, un service DOIT consigner une `ClockExpiry` et émettre l’événement `org.fpsot.case.clock.expired`.
+L’événement indique l’effet que donne la règle du profil.
+Les effets sont `none`, `deemed-acceptance`, `deemed-rejection`, `opens-recourse` et `judicial-remedy`.
+Un service de traitement des affaires NE DOIT PAS créer, lier ni déduire un enregistrement de décision à l’expiration.
+Quand le profil prévoit une décision implicite, l’{term-deploying-body} la consigne selon DEC-040, par une personne.
+
+Un service de traitement des affaires DOIT lire chaque délai de recours dans l’avis de la décision, selon DEC-057.
+Il NE DOIT PAS calculer ce délai.
+
+Une acceptation implicite en droit français peut exiger une attestation que signe une personne.
+La question de savoir si un logiciel peut la consigner seul relève des conseillers juridiques.
+Au Canada, aucune expiration ne décide : le recours est une ordonnance de la Cour fédérale d’agir.
+Un service n’émet donc aucun signal sur le risque d’une telle ordonnance.
+
+== Préavis
+
+[[CAS-066]]
+*CAS-066.* Une affaire DOIT consigner un `NoticeOfIntent` avant une décision défavorable quand sa règle de régime en exige un.
+Il contient les destinataires, les motifs, le préavis comme pièce, les plaintes communiquées et l’instant d’envoi.
+Il nomme aussi un décompte de l’affaire que doit le destinataire, et les réponses reçues.
+Le service DOIT communiquer le préavis et chaque plainte à chaque destinataire quand il envoie le préavis.
+Une décision défavorable NE DOIT PAS être liée à l’affaire avant la fin de ce décompte.
+Le destinataire peut dire, dans une observation consignée, qu’il n’a rien à ajouter, et la décision peut alors suivre.
+
+La loi québécoise sur la justice administrative exige un tel préavis avant une ordonnance ou le refus d’un permis.
+Le règlement fédéral sur les petits bâtiments donne 30 jours pour présenter des observations.
+Ce délai précède certaines annulations d’un permis d’embarcation de plaisance.
+Le droit français exige une procédure contradictoire préalable avant de nombreuses décisions défavorables, dans un texte _à vérifier_.
+
+[[CAS-067]]
+*CAS-067.* Un décompte PEUT démarrer, s’arrêter ou se mettre en pause sur un événement d’une affaire liée, selon CAS-100.
+Le décompte DOIT alors nommer le lien et l’événement.
+
+En France, un recours administratif interrompt le délai d’un recours en justice contre la même décision.
+Le décompte d’une affaire dépend alors d’un événement d’une autre.
+
+== Références
+
+=== Références informatives
+
+* link:https://raw.githubusercontent.com/VNG-Realisatie/gemma-zaken/ab62b315fc901a04b5806b47131757de3cf74ea7/docs/standaard/zaken/zrc/1.8.x/1.8.0/openapi.yaml[Zaken API 1.8.0, openapi.yaml], VNG Realisatie, commit ab62b31, 2026-11-23.
+* link:https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Unprecedented injustice, report of the parliamentary inquiry into childcare benefits], Chambre des représentants des Pays-Bas, 2020-12-17, page 15. link:https://web.archive.org/web/20261118002331/https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Copie archivée]
+* link:https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html[Loi sur l’accès à l’information, L.R.C. 1985, ch. A-1], article 9, à jour au 2026-11-12. link:https://web.archive.org/web/20261202161843/https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html[Copie archivée]
+* link:https://laws-lois.justice.gc.ca/eng/acts/F-7/FullText.html[Loi sur les Cours fédérales, L.R.C. 1985, ch. F-7], article 18.1, à jour au 2026-11-12. link:https://web.archive.org/web/20261014154333/https://laws-lois.justice.gc.ca/eng/acts/f-7/FullText.html[Copie archivée]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Loi sur l’accès aux documents des organismes publics et sur la protection des renseignements personnels, RLRQ, c. A-2.1], articles 47 et 52, à jour au 2026-10-15. link:https://web.archive.org/web/20261007185511/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Copie archivée]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Loi sur la justice administrative, RLRQ, c. J-3], articles 5 et 146, à jour au 2026-10-15. link:https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Copie archivée]
+* link:https://gazette.gc.ca/rp-pr/p2/2025/2025-12-31/html/sor-dors272-eng.html[Règlement modifiant le Règlement sur les petits bâtiments, DORS/2025-272], Gazette du Canada, Partie II, 2025-12-31, article 107 du règlement modifié. link:https://web.archive.org/web/20260412123703/https://gazette.gc.ca/rp-pr/p2/2025/2025-12-31/html/sor-dors272-eng.html[Copie archivée]
+* link:https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000031366350/[Code des relations entre le public et l’administration], articles L114-5, L121-1, L231-1, L232-3 et L411-2, à vérifier. link:https://web.archive.org/web/20251226184302/https://codes.droit.org/PDF/Code%20des%20relations%20entre%20le%20public%20et%20l%27administration.pdf[Copie archivée d’une reproduction]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

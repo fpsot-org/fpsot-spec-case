@@ -1,0 +1,25 @@
+@startuml case-lifecycle-en
+' SPDX-License-Identifier: Community-Spec-1.0
+' State diagram of a case (spec/en/cases-and-states.adoc, CAS-031 to CAS-035).
+title State diagram of a case
+hide empty description
+skinparam monochrome true
+state "in-progress" as in_progress
+state "awaiting-decision" as awaiting
+[*] --> open : open, with an opening cause
+open --> in_progress : handling starts
+open --> suspended : suspension on record
+open --> awaiting : file ready
+in_progress --> suspended : suspension on record, with a notice
+suspended --> in_progress : resume, new deadline
+in_progress --> awaiting : file ready
+awaiting --> in_progress : more work needed
+awaiting --> decided : decision record of DEC-040 only
+decided --> closed : reason decided, notice
+open --> closed : coded reason, notice
+in_progress --> closed : coded reason, notice
+suspended --> closed : coded reason, notice
+awaiting --> closed : coded reason, notice
+closed --> in_progress : reopening with a reason, keeps the closure
+closed --> [*]
+@enduml

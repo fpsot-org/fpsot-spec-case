@@ -1,15 +1,75 @@
-= Guide
-:page-type: explanation
+= Handle cases under the case specification
+:page-type: how-to
 include::_fpsot-terms.adoc[]
 
-This page explains the specification for the people who adopt it.
-Each guide page has one type.
-It is a tutorial, a how-to guide, a reference or an explanation.
+This guide takes a public body from one program to conforming cases.
+Each step cites the rule that it meets.
+It is not legal advice, and the page of questions for counsel lists the points that a lawyer must settle.
+The files in `examples/` follow eight synthetic cases through every step.
+
+== Name the law
+
+Find the profile whose law applies to each case type, such as `ca-federal` or `ca-qc`, under CAS-010.
+If none fits, write one.
+Cite a source for each value, under CAS-011.
+Point to each calendar of the applications specification by reference, under CAS-012.
+Keep every legal value in the profile, never in code.
+
+== Describe the case type
+
+Write each kind of case as a case type, with a code and a version, under CAS-020.
+State its regime, its roles, its kinds of exhibits and its tasks, under CAS-021 and CAS-022.
+State its clocks and its decision types too.
+Publish its service standards with their start and stop events, under CAS-024.
+The file `examples/license-cancellation/case.json` holds a case type that cancels a pleasure craft license.
+
+== Open and own each case
+
+Give each case its own reference, and keep the reference of the application that opened it, under CAS-036 and CAS-040.
+Give each open case one owner, and record each change of owner, under CAS-037.
+Flag a case that nothing moves, under CAS-038.
+Show each party a status from a closed list, with no staff name and no outcome, under CAS-041.
+
+== Run the clocks
+
+Compute each deadline on a calendar of a profile, under CAS-061.
+Refer it to a person when a value is missing, under CAS-013.
+Record each suspension with its reason, its cause and its notice, under CAS-062.
+Never let a clock run during a suspension, under CAS-064.
+On expiry, emit the effect that the profile gives, and never record a decision, under CAS-065.
+Send a notice of intent before an adverse decision when the regime asks for one, under CAS-066.
+
+== Keep the evidence
+
+Keep each exhibit as a reference with its versions, its digest and its provenance, under CAS-070 and CAS-071.
+Log each disclosure, and keep each original beside its redacted copy, under CAS-073 and CAS-074.
+Disclose each exhibit that a decision relies on to each party before the decision, under CAS-075.
+
+== Hear and decide
+
+Book each session of a hearing through the appointments specification, under CAS-091.
+Take the publicity, the formats and the recording from the hearing policy of the profile, under CAS-092 to CAS-098.
+Refuse a recused person, and a person who took part in a decision under review, under CAS-055 and CAS-056.
+Link each decision record, and move the case to `decided` only through one, under CAS-033.
+
+== Close, review and keep
+
+Close each case with a coded reason and a notice, under CAS-034.
+Keep each closure when the case reopens, under CAS-035.
+Open a new case for each review or appeal, linked to the decision under challenge, under CAS-101.
+Place a hold when a request or a proceeding needs the records, under CAS-115.
+Dispose of nothing under a hold, under CAS-116.
+
+== Prove it
+
+Send the events of CAS-121, and publish the indicators of CAS-123.
+Run `bash examples/test-examples.sh` on your own fixtures, under CAS-124.
+A supplier that replaces another passes the same suite, under CAS-127.
 
 == Document history
 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.1.0 |2026-11-03 |First version.
+|0.1.0 |Unreleased |First version.
 |===

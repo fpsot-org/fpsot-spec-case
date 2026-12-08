@@ -1,0 +1,25 @@
+@startuml case-lifecycle-fr
+' SPDX-License-Identifier: Community-Spec-1.0
+' Diagramme d'états d'une affaire (spec/fr/cases-and-states.adoc, CAS-031 à CAS-035).
+title Diagramme d’états d’une affaire
+hide empty description
+skinparam monochrome true
+state "in-progress" as in_progress
+state "awaiting-decision" as awaiting
+[*] --> open : ouverture, avec une cause
+open --> in_progress : début du traitement
+open --> suspended : suspension consignée
+open --> awaiting : dossier prêt
+in_progress --> suspended : suspension consignée, avec un avis
+suspended --> in_progress : reprise, nouvelle échéance
+in_progress --> awaiting : dossier prêt
+awaiting --> in_progress : travail à compléter
+awaiting --> decided : seulement par un enregistrement de décision de DEC-040
+decided --> closed : motif decided, avis
+open --> closed : motif codé, avis
+in_progress --> closed : motif codé, avis
+suspended --> closed : motif codé, avis
+awaiting --> closed : motif codé, avis
+closed --> in_progress : réouverture motivée, qui garde la fermeture
+closed --> [*]
+@enduml

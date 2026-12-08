@@ -1,33 +1,42 @@
-= FPSOT specification template
+= FPSOT case specification
 
-This repository is the starting point for an FPSOT specification.
-Create a new repository from it, then replace this text.
-
-== Start a specification
-
-. Set `SPEC_PREFIX` in `.github/workflows/ci.yml` to the three-letter prefix of the requirement IDs.
-. Replace the titles in `spec/`, `docs/antora.yml`, `publiccode.yml`, `AGENTS.md`, `NOTICE` and `skill/SKILL.md`.
-. Replace the example requirement TPL-001 and the example row in `jurisdictions/baseline.yaml`.
-. List each spec page in `spec/<lang>/book.adoc`. The glossary stays the last include.
-
-Each page ends with a document history.
-Each guide page sets `:page-type:` to tutorial, how-to, reference or explanation.
-Write abbreviations and defined terms as `{abbr-…}` and `{term-…}` from the term base of `fpsot-spec-writing`.
-Write English in US spelling.
-Each page that cites outside sources ends with a References section, right before its document history.
-Each code block names its language, such as `[source,text]` or `[source,plantuml]`.
-The continuous integration writes `_fpsot-terms.adoc`, the glossaries and the comparison pages. Git ignores them.
+Rules for software that keeps the cases that a public body handles, in any domain and any channel, from the opening of a case to its closure.
+Each body publishes its case types as versioned data, with their regime, clocks, roles and decision types.
+A case has one owner while open, moves to decided only through a decision record, and closes with a coded reason and a notice.
+Its clocks reuse the clocks of the applications specification, never stop in silence, and never decide on expiry.
+Its exhibits are references with provenance, versions, renditions and a log of each disclosure, and a decision relies only on exhibits that each party saw.
+A hearing keeps its substance in the case, while its time and place stay bookings of the appointments specification.
+A review or an appeal is a new case linked to the decision under challenge, and a hold blocks disposal.
+Decisions belong to the decisions specification, intake to the applications specification, and every legal value to a jurisdiction profile.
+Version 0.1 is a draft.
 
 == Implement this spec
 
 Read the normative text in `spec/en/` or `spec/fr/`.
-Each requirement has an ID, such as `XYZ-001`.
-Check your implementation against every requirement.
+Each requirement has an ID from `CAS-001` to `CAS-127`.
+
+* State your conformance classes, and never claim that a case, a clock or a hearing meets a law (CAS-001 to CAS-006).
+* Take every calendar, regime, expiry effect, representation rule and hearing policy from a jurisdiction profile (CAS-010 to CAS-014). The profiles are data files in `profiles/`.
+* Publish each case type as versioned data, with its regime, its clocks and its service standards (CAS-020 to CAS-024).
+* Keep the states, the owner, the stalled flag, the closures and the reopenings of each case, and show each party a status from a closed list (CAS-030 to CAS-042).
+* Record the participants, representation, recusal, independent review and accommodation (CAS-050 to CAS-057).
+* Run clocks on calendars of profiles, record each suspension and extension, and never decide on expiry (CAS-060 to CAS-067).
+* Keep exhibits as references with provenance, versions, renditions and disclosures (CAS-070 to CAS-078).
+* Keep tasks thin and engine-independent (CAS-080 to CAS-084).
+* Record hearings, their sessions as bookings, their publicity, orders, languages and attendance (CAS-090 to CAS-098).
+* Link reviews, appeals, merges and duplicates, and run batch reviews case by case (CAS-100 to CAS-106).
+* Ask the authorization engine on every request, log each staff read, and keep retention data as references with holds (CAS-110 to CAS-116).
+* Offer interfaces that never delete a record, send the events, hand off to other specifications, publish indicators and test on synthetic fixtures (CAS-120 to CAS-127).
+* Run `bash examples/test-examples.sh` to check the example files, after `pip install --require-hashes -r examples/requirements.txt`.
 
 == Adopt this spec
 
-Read the guides in `docs/modules/en/pages/` or `docs/modules/fr/pages/`.
-They explain what the spec gives your organization and how to require it.
+Read the guide in `docs/modules/en/pages/index.adoc` or `docs/modules/fr/pages/index.adoc`.
+It takes one program through every step, with eight synthetic cases as examples.
+A request for proposals can require a case service, a front end, a profile or an operator to meet the conformance classes of CAS-002.
+The comparison data in `jurisdictions/` shows how Canada, Québec and France handle the same topics.
+The pages `alignment.adoc` and `questions-for-counsel.adoc` are informative, and the latter lists the legal questions that a lawyer must settle.
+This specification is not legal advice.
 
 == Layout
 
@@ -36,10 +45,25 @@ They explain what the spec gives your organization and how to require it.
 | Folder | Content
 
 | `spec/`
-| Normative text, in English and French. `book.adoc` joins the pages into one book.
+| Normative text, in English and French. `book.adoc` joins the pages into one book, published as PDF with each release.
 
 | `docs/`
 | Guides, in the Antora folder layout.
+
+| `model/`
+| The LinkML model of cases, and unchanged copies of the data types, decisions, party, applications and appointments models.
+
+| `profiles/`
+| The jurisdiction profiles, each released apart from the core rules.
+
+| `vocabularies/`
+| The concept schemes of participant roles, closure reasons, suspension reasons, link kinds, expiry effects, hearing formats, kinds of confidentiality orders and redaction bases.
+
+| `registry/`
+| The JSON Schemas of the data of each event type.
+
+| `examples/`
+| Synthetic case types, cases, participants, clocks, exhibits, tasks, hearings, links, holds and events, with their check, its test and scenarios in English and French.
 
 | `skill/`
 | The agent skill: a short summary that cites requirement IDs.
@@ -48,10 +72,10 @@ They explain what the spec gives your organization and how to require it.
 | Machine-checkable rules.
 
 | `diagrams/`
-| PlantUML sources and their rendered SVG files.
+| PlantUML sources of the state diagrams of a case and of a clock. The continuous integration renders the SVG files.
 
 | `jurisdictions/`
-| Comparison data per jurisdiction. `baseline.yaml` lists the compared requirements.
+| Comparison data: how each government handles the same topics.
 |===
 
 == License
