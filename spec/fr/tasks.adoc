@@ -53,7 +53,7 @@ Une suspension de cause `request` DOIT nommer cette tâche, selon CAS-062.
 
 La demande de renseignements d’APP-050 exige un dossier de demande.
 Une affaire ouverte d’office ou sur recours n’en a pas.
-La version v0.2.0 de la spécification sur les demandes pourrait permettre à cette demande de nommer une affaire.
+Une version ultérieure de la spécification sur les demandes pourrait permettre à cette demande de nommer une affaire.
 Une version ultérieure de cette spécification la reprendrait alors.
 
 == Moteurs

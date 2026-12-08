@@ -177,7 +177,7 @@ This release cites these versions of the other specifications.
 
 * Applications v0.2.0, appointments v0.1.0, decisions v0.2.0, data types v0.1.2 and data models v0.1.1.
 It imports their models.
-Applications v0.2.0 adds the handoff kind `case` to APP-101, and the model moves to it when that release exists.
+Applications v0.2.0 adds the handoff kind `case` to APP-101. The model still imports applications v0.1.1, as the appointments model does, and moves with it.
 * Registry v0.1.0, fees v0.1.0, signed records v0.1.1 and identity v0.1.0.
 * Observability v0.1.1, vocabularies v0.1.0, RESTful API v0.2.0 and testing v0.1.1.
 * Writing v0.2.13, naming v0.5.2 and documentation v0.3.1.

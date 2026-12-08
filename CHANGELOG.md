@@ -6,7 +6,7 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
-The first release, 0.1.0, will hold the entries below.
+## [0.1.0] - 2026-12-08
 
 ### Added
 
@@ -27,11 +27,14 @@ The first release, 0.1.0, will hold the entries below.
 
 ### Known gaps
 
-- Applications v0.2.0, which adds the handoff kind `case` to APP-101, is not released yet; `model/imports/applications.yaml` is the copy of v0.1.1 until it is.
-- A request for information of APP-050 needs an application file, so a case that no application opened has no request of its own in this release; a task of CAS-083 records such a request. Release v0.2.0 of the applications specification may add a case to `InformationRequest`, which a later release of this specification would then reuse.
+- The model imports applications v0.1.1, as the appointments model that it also imports does, so its copy does not yet hold the handoff kind `case` of applications v0.2.0 (APP-101); both move together in a later release.
+- A request for information of APP-050 needs an application file, so a case that no application opened has no request of its own in this release; a task of CAS-083 records such a request. A later release of the applications specification may add a case to `InformationRequest`, which a later release of this specification would then reuse.
 - The applications model counts deadlines in days, so a period in months is a missing value that a person sets.
 - The federal security categories and their mapping, the rules of procedure of the Tribunal administratif du Québec and every French article are to be verified.
 - The federal calendar of the applications profile holds the national holidays only, so each federal deadline is a referral to a person until a body publishes the calendar of its place.
 - A package to transfer a case between bodies is out of scope.
 - Several archived copies of the federal and Québec texts are older than the text read, and no later copy exists; the references and the profiles say so for each one.
 - The `examples` job installs neither LinkML nor rdflib, so the continuous integration runs neither `linkml-validate` nor the checks of the concept schemes; `examples/test-examples.sh` runs both where they are installed.
+
+[Unreleased]: https://github.com/fpsot-org/fpsot-spec-case/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/fpsot-org/fpsot-spec-case/releases/tag/v0.1.0

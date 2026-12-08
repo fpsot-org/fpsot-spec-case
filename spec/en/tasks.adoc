@@ -52,7 +52,7 @@ A suspension with the cause `request` MUST name that task, under CAS-062.
 
 The request of APP-050 needs an application file.
 A case opened on the body's own motion or on appeal has none.
-Release v0.2.0 of the applications specification may let that request name a case.
+A later release of the applications specification may let that request name a case.
 A later release of this specification would then reuse it.
 
 == Engines

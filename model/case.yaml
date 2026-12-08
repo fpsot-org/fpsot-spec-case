@@ -65,8 +65,8 @@ imports:
   - imports/party
   # A copy of model/applications.yaml, release v0.1.1 of the FPSOT applications specification, with
   # no change. Its own imports resolve from model/imports/imports/. Release v0.2.0 of the
-  # applications specification adds the handoff kind case (APP-101); this copy moves to it once
-  # that release exists.
+  # applications specification adds the handoff kind case (APP-101); this copy moves to it together
+  # with the appointments model, which imports v0.1.1 too.
   - imports/applications
   # A copy of model/appointments.yaml, release v0.1.0 of the FPSOT appointments specification, with
   # no change. Its imports resolve from model/imports/imports/, which holds unchanged copies of the

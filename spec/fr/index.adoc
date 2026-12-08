@@ -183,7 +183,7 @@ Cette version cite ces versions des autres spécifications.
 
 * Demandes v0.2.0, rendez-vous v0.1.0, décisions v0.2.0, types de données v0.1.2 et modèles de données v0.1.1.
 Elle importe leurs modèles.
-Demandes v0.2.0 ajoute le genre de transmission `case` à APP-101, et le modèle l’adopte dès que cette version existe.
+Demandes v0.2.0 ajoute le genre de transmission `case` à APP-101. Le modèle importe encore demandes v0.1.1, comme le modèle des rendez-vous, et change avec lui.
 * Registres v0.1.0, frais v0.1.0, données signées v0.1.1 et identité v0.1.0.
 * Observabilité v0.1.1, vocabulaires v0.1.0, API REST v0.2.0 et essais v0.1.1.
 * Rédaction v0.2.13, nommage v0.5.2 et documentation v0.3.1.
