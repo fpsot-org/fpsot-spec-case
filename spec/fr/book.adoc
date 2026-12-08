@@ -1,4 +1,4 @@
-= Titre de la spécification
+= Spécification FPSOT sur le traitement des affaires
 :doctype: book
 :toc:
 
