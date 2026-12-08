@@ -1,0 +1,84 @@
+= Case links
+include::_fpsot-terms.adoc[]
+
+The Dutch case interfaces link a case to its parent, to its follow-up and to related cases.
+The hearing service of the English courts links cases with a reason.
+The decisions specification already answers a review with a new decision record that names its predecessor, under DEC-043.
+The Dutch inquiry into childcare benefits found a "group-based" approach that replaced the circumstances of each family.
+This page sets the typed link between cases, the review as a new case, merges, duplicates and batch reviews.
+
+== Links
+
+[[CAS-100]]
+*CAS-100.* Each relation between two cases MUST be a `CaseLink`, with a kind from the scheme `case-link-kinds`.
+The kinds are `review-of`, `reconsideration-of`, `appeal-of`, `revision-of`, `judicial-review-of` and `referred-back-from`.
+The other kinds are `follow-up-of`, `part-of`, `merged-into`, `split-from`, `duplicate-of` and `related`.
+A link MUST record who created it and when.
+A service MUST NOT delete a link: a later link ends it, and names it.
+
+[[CAS-101]]
+*CAS-101.* A review, a reconsideration, an appeal or a revision MUST be a new case.
+Its link MUST name the earlier case and the decision record under challenge.
+The new case MUST NOT reopen the earlier case, nor change its records.
+
+APP-032 already forbids a review to reopen an application file.
+The earlier case keeps its closure, and the new case runs its own clocks, owner and participants.
+
+[[CAS-102]]
+*CAS-102.* A link to a case of another body MUST name it by an external identifier and its scheme.
+The value MUST keep the exact form of its issuer, under DAT-066.
+Examples are a court file number and an ECLI.
+This release defines no package to transfer a case between bodies.
+
+== Merges and duplicates
+
+[[CAS-103]]
+*CAS-103.* When one case takes over the matter of another, the other case MUST close with the reason `merged`.
+It MUST link to the case that took over, with the kind `merged-into`, and stay retrievable.
+A case that takes over part of the matter of another MUST link to it with the kind `split-from`.
+
+[[CAS-104]]
+*CAS-104.* A service SHOULD flag a second open case of the same case type for the same party and subject.
+The party comes from DMO-040.
+The service MUST NOT merge, close or refuse that case on its own.
+A service MUST NOT merge two cases unless a person decides the merge, as APP-095 sets for files.
+
+== Groups and batch reviews
+
+[[CAS-105]]
+*CAS-105.* A case MUST NOT stand for a group of parties without names.
+An action on many cases MUST create one event, one record and one notice per case.
+
+[[CAS-106]]
+*CAS-106.* A service SHOULD find every case that a faulty rule version, a decision type or a defect touched.
+It SHOULD then open one review task for each case found.
+A `BatchReview` names each case found, each new review case and each task.
+
+A batch review MUST NOT reopen a case that a decision record decided.
+For such a case, it MUST open a new case of a review kind under CAS-101.
+That case MUST link to the decided case and to the decision record under challenge.
+The review task then goes on that new case.
+For a case that no decision record decided, the review task MUST go on the case itself.
+A closed case of that kind reopens under CAS-035.
+
+The review of each case stays individual, so each party gets its own record and its own notice.
+A decided case keeps its decision, its closure and its status.
+The party sees a new case that names the decision under review.
+The Post Office in England needed such a reversal at scale.
+
+== References
+
+=== Informative
+
+* link:https://raw.githubusercontent.com/VNG-Realisatie/gemma-zaken/ab62b315fc901a04b5806b47131757de3cf74ea7/docs/standaard/zaken/zrc/1.8.x/1.8.0/openapi.yaml[Zaken API 1.8.0, openapi.yaml], VNG Realisatie, commit ab62b31, 2026-11-23.
+* link:https://raw.githubusercontent.com/hmcts/ccd-data-store-api/6444816cee31a13691f09cf67207abbddd109e94/src/main/java/uk/gov/hmcts/ccd/domain/model/caselinking/CaseLink.java[Core case data store, CaseLink.java], HM Courts and Tribunals Service, commit 6444816.
+* link:https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Unprecedented injustice, report of the parliamentary inquiry into childcare benefits], House of Representatives of the Netherlands, 2020-12-17. link:https://web.archive.org/web/20261118002331/https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Archived copy]
+* link:https://www.judiciary.uk/wp-content/uploads/2022/07/Hamilton-Others-v-Post-Office-judgment-230421.pdf[Hamilton and others v Post Office Limited, 2021 EWCA Crim 577], Court of Appeal of England and Wales, 2021-04-23. link:https://web.archive.org/web/20260525100521/https://www.judiciary.uk/wp-content/uploads/2022/07/Hamilton-Others-v-Post-Office-judgment-230421.pdf[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |Unreleased |First version.
+|===

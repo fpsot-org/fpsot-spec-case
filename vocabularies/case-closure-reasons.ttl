@@ -1,0 +1,90 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme case-closure-reasons of the FPSOT case specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; case-closure-reasons.jsonld and case-closure-reasons.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/case-closure-reasons/concepts/abandoned> a skos:Concept ;
+    skos:definition "The party stopped taking part, and the body closed the case under its rules."@en,
+        "La partie a cessé de participer, et l’organisme a fermé l’affaire selon ses règles."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-closure-reasons> ;
+    skos:notation "abandoned" ;
+    skos:prefLabel "Abandoned"@en,
+        "Abandonnée"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-closure-reasons> .
+
+<https://fpsot.org/vocabularies/case-closure-reasons/concepts/agreement> a skos:Concept ;
+    skos:definition "The parties settled the matter."@en,
+        "Les parties ont réglé l’affaire."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-closure-reasons> ;
+    skos:notation "agreement" ;
+    skos:prefLabel "Agreement"@en,
+        "Entente"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-closure-reasons> .
+
+<https://fpsot.org/vocabularies/case-closure-reasons/concepts/decided> a skos:Concept ;
+    skos:definition "A decision record ended the matter."@en,
+        "Un enregistrement de décision a réglé l’affaire."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-closure-reasons> ;
+    skos:notation "decided" ;
+    skos:prefLabel "Decided"@en,
+        "Décidée"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-closure-reasons> .
+
+<https://fpsot.org/vocabularies/case-closure-reasons/concepts/entered-in-error> a skos:Concept ;
+    skos:definition "Staff opened the case by mistake."@en,
+        "Le personnel a ouvert l’affaire par erreur."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-closure-reasons> ;
+    skos:notation "entered-in-error" ;
+    skos:prefLabel "Entered in error"@en,
+        "Créée par erreur"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-closure-reasons> .
+
+<https://fpsot.org/vocabularies/case-closure-reasons/concepts/merged> a skos:Concept ;
+    skos:definition "Another case took over the matter, under a merged-into link."@en,
+        "Une autre affaire a repris l’affaire, selon un lien merged-into."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-closure-reasons> ;
+    skos:notation "merged" ;
+    skos:prefLabel "Merged"@en,
+        "Jointe"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-closure-reasons> .
+
+<https://fpsot.org/vocabularies/case-closure-reasons/concepts/no-further-action> a skos:Concept ;
+    skos:definition "The body closed the matter without a decision on it."@en,
+        "L’organisme a fermé l’affaire sans décision sur le fond."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-closure-reasons> ;
+    skos:notation "no-further-action" ;
+    skos:prefLabel "No further action"@en,
+        "Sans suite"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-closure-reasons> .
+
+<https://fpsot.org/vocabularies/case-closure-reasons/concepts/withdrawn> a skos:Concept ;
+    skos:definition "The party who started the matter withdrew it."@en,
+        "La partie qui a lancé l’affaire l’a retirée."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-closure-reasons> ;
+    skos:notation "withdrawn" ;
+    skos:prefLabel "Withdrawn"@en,
+        "Retirée"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-closure-reasons> .
+
+<https://fpsot.org/vocabularies/case-closure-reasons> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-08"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "Why a case closed (CAS-034)."@en,
+        "Pourquoi une affaire a été fermée (CAS-034)."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/case-closure-reasons/concepts/abandoned>,
+        <https://fpsot.org/vocabularies/case-closure-reasons/concepts/agreement>,
+        <https://fpsot.org/vocabularies/case-closure-reasons/concepts/decided>,
+        <https://fpsot.org/vocabularies/case-closure-reasons/concepts/entered-in-error>,
+        <https://fpsot.org/vocabularies/case-closure-reasons/concepts/merged>,
+        <https://fpsot.org/vocabularies/case-closure-reasons/concepts/no-further-action>,
+        <https://fpsot.org/vocabularies/case-closure-reasons/concepts/withdrawn> ;
+    skos:prefLabel "Closure reasons of a case"@en,
+        "Motifs de fermeture d’une affaire"@fr ;
+    skos:scopeNote "Closed list: a minor release cannot add concepts, since the rules of the case specification name each one."@en,
+        "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur le traitement des affaires nomment chacun d’eux."@fr .
+

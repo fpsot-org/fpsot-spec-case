@@ -1,0 +1,90 @@
+= Accès, confidentialité et conservation
+include::_fpsot-terms.adoc[]
+
+Le Commissariat à la protection de la vie privée du Canada a relevé des lectures faites par curiosité.
+Des employés de l’agence fiscale lisaient les dossiers d’athlètes.
+L’agence a ensuite mis en place une surveillance qui signale les lectures hors du travail confié à chaque employé.
+Une affaire fermée reste un document de l’État.
+La loi fédérale exige le consentement écrit de l’archiviste national avant son élimination.
+
+La France compte les délais de communicabilité d’un dossier à partir de son document le plus récent.
+Cette page fixe l’autorisation, les événements d’accès, la confidentialité, les préservations et la destruction.
+
+== Accès
+
+[[CAS-110]]
+*CAS-110.* Un service de traitement des affaires DOIT interroger le moteur d’autorisation à chaque requête, et refuser par défaut.
+Il le fait selon IAM-050 et IAM-051.
+Il DOIT vérifier chaque affaire, chaque pièce et chaque champ que nomme une requête, selon API-092.
+Il DOIT répondre `404 Not Found` pour une affaire dont l’appelant ne peut connaître l’existence, comme le conseille API-093.
+
+Une réponse `403` confirmerait l’existence d’une affaire, ce qui peut révéler qu’une personne fait affaire avec l’organisme.
+
+[[CAS-111]]
+*CAS-111.* Chaque lecture d’une affaire ou d’une pièce restreinte DOIT être un événement d’accès selon OBS-042.
+Cela vaut pour tout lecteur autre qu’une partie ou son représentant.
+Cela vise le personnel, un fournisseur, un service interne et un compte de service.
+L’événement DOIT garder son code de finalité, selon OBS-095.
+Il DOIT aussi indiquer si le lecteur tient un rôle dans l’affaire à cet instant, selon CAS-050.
+
+Ce seul indicateur distingue la lecture par une personne affectée de la lecture par une personne sans rôle dans l’affaire.
+Un outil de surveillance des accès en a besoin plus que de tout autre champ.
+
+[[CAS-112]]
+*CAS-112.* Chaque modification d’une affaire DOIT être un événement avec son auteur.
+Cela vaut pour le personnel, un fournisseur, un service interne et un service automatisé.
+L’événement DOIT nommer l’auteur par un identifiant opaque et un rôle, selon CAS-121.
+Un service NE DOIT PAS modifier une donnée d’une affaire sur place sans laisser de trace.
+
+== Confidentialité
+
+[[CAS-113]]
+*CAS-113.* Chaque affaire DOIT porter un niveau de confidentialité du schéma que publient ses profils.
+Le schéma `core` est formé des quatre catégories de visibilité de REG-070.
+Le profil `ca-federal` établit la correspondance avec les catégories de sécurité fédérales, et cette correspondance est _à vérifier_.
+Les huit niveaux néerlandais figurent seulement à la page xref:alignment.adoc[Correspondance avec d’autres normes].
+
+== Conservation
+
+[[CAS-114]]
+*CAS-114.* Chaque affaire DOIT consigner sa catégorie de conservation et la règle du calendrier de conservation, selon OBS-102.
+Elle DOIT aussi consigner sa dernière fermeture, la date de sa pièce la plus récente et son sort final.
+Le sort final est `destroy`, `transfer` ou `keep`.
+Un service de traitement des affaires NE DOIT PAS calculer le calendrier.
+
+Un calendrier appartient à chaque organisme et à ses archives.
+L’affaire contient les références dont le calendrier a besoin, et rien de plus.
+
+[[CAS-115]]
+*CAS-115.* Chaque préservation visant une affaire DOIT être un `Hold`, avec son genre et sa source.
+Elle DOIT nommer la personne qui l’a placée et l’instant.
+Le genre est `access-request`, `review-or-appeal`, `litigation`, `investigation` ou `order`.
+Une préservation ouverte DOIT bloquer l’élimination de l’affaire et de ses pièces, selon OBS-103.
+La mise en place et la levée d’une préservation DOIVENT chacune être un événement.
+
+La loi fédérale fait une infraction de la destruction d’un document dans le but de nier un droit d’accès.
+Une demande d’accès sur une affaire préserve donc les documents qu’elle vise.
+Les événements qui doivent préserver un document relèvent des conseillers juridiques.
+
+[[CAS-116]]
+*CAS-116.* Un service DOIT détruire une affaire seulement après sa fermeture, une fois que son calendrier le permet.
+Il NE DOIT PAS détruire une affaire tant qu’une préservation qui la vise est ouverte.
+Un document scellé DOIT suivre LOG-081 lors de sa destruction.
+Chaque affaire détruite DOIT laisser une trace de destruction, comme REG-094 le fixe pour une déclaration.
+
+== Références
+
+=== Références informatives
+
+* link:https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-federal-institutions/2009-10/pa_200910_01/[Enquête sur l’accès non autorisé à des renseignements de contribuables à l’Agence du revenu du Canada], Commissariat à la protection de la vie privée du Canada, 2009-10. link:https://web.archive.org/web/20211004194057/https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-federal-institutions/2009-10/pa_200910_01/[Copie archivée]
+* link:https://laws-lois.justice.gc.ca/eng/acts/L-7.7/FullText.html[Loi sur la Bibliothèque et les Archives du Canada, L.C. 2004, ch. 11], article 12, à jour au 2026-11-12. link:https://web.archive.org/web/20261201191149/https://laws-lois.justice.gc.ca/eng/acts/L-7.7/FullText.html[Copie archivée]
+* link:https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html[Loi sur l’accès à l’information, L.R.C. 1985, ch. A-1], article 67.1, à jour au 2026-11-12. link:https://web.archive.org/web/20261202161843/https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html[Copie archivée]
+* link:https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000006074236/[Code du patrimoine], article L213-2, à vérifier. link:https://web.archive.org/web/20261009073337/https://codes.droit.org/PDF/Code%20du%20patrimoine.pdf[Copie archivée d’une reproduction]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

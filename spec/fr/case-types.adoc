@@ -1,0 +1,95 @@
+= Types d’affaire
+include::_fpsot-terms.adoc[]
+
+Les municipalités néerlandaises publient un catalogue de types d’affaire, et chaque affaire pointe vers la version de son type.
+Chaque type indique son délai de traitement et si ce traitement peut s’arrêter ou se prolonger.
+Il indique aussi ses rôles, ses documents et ses types de décision.
+Le Tribunal de la sécurité sociale du Canada publie neuf normes de service.
+Chacune a un événement qui la fait commencer, un événement qui l’arrête et une cible.
+
+Cette page fixe le type d’affaire comme artefact publié de chaque organisme.
+Il porte le régime, les décomptes et les normes de ses affaires.
+
+== Le type d’affaire
+
+[[CAS-020]]
+*CAS-020.* Chaque {term-deploying-body} DOIT décrire chaque genre d’affaire qu’il traite dans un `CaseType` de `model/case.yaml`.
+Le type d’affaire DOIT avoir un code, une version selon Semantic Versioning 2.0.0 et un statut.
+Son statut DOIT être `draft`, `active` ou `retired`.
+Un type d’affaire NE DOIT PAS ouvrir une nouvelle affaire sauf si son statut est `active`.
+Le type d’affaire DOIT nommer les profils dont la loi s’applique, avec leurs versions, selon CAS-010.
+
+Chaque organisme publie ses propres types d’affaire.
+La {abbr-fpsot-first} ne publie que des exemples, dans `examples/`.
+L’un d’eux annule un permis d’embarcation de plaisance.
+
+[[CAS-021]]
+*CAS-021.* Un type d’affaire DOIT déclarer ces valeurs en données.
+
+* Son régime procédural et la règle de son profil qui le fixe, selon CAS-022.
+* Les sous-états qu’il ajoute sous les états de base, et les transitions de CAS-032 qu’il permet.
+* Les rôles de ses participants, tirés du schéma de CAS-051.
+* Les genres de ses pièces, et ses types de tâche avec les tâches discrétionnaires, selon CAS-082.
+* Ses décomptes, selon CAS-060, et si une suspension ou une prolongation peut arrêter ou déplacer chacun.
+* Les types de décision de DEC-010 qui peuvent trancher ses affaires, chacun avec ses issues d’acceptation totale, selon CAS-066.
+* Les rôles qui peuvent recevoir une pièce de la catégorie `restricted`, selon CAS-073, quand ses pièces emploient cette catégorie.
+* Son niveau de confidentialité par défaut, sa catégorie de conservation et la règle du calendrier de conservation.
+Ces valeurs suivent CAS-113 et CAS-114.
+
+Quand ses affaires peuvent avoir des audiences, le type d’affaire DOIT nommer une politique d’audience de ses profils, selon CAS-092.
+Un type d’affaire DEVRAIT indiquer la durée sans acte au-delà de laquelle une affaire est en souffrance, selon CAS-038.
+Quand il permet des caviardages ou des ordonnances de confidentialité, il DOIT énumérer les motifs qu’il emploie.
+Chacun vient de ses profils.
+
+Un type d’affaire porte les valeurs d’un programme.
+Un profil porte le droit que plusieurs programmes partagent.
+
+== Régime
+
+[[CAS-022]]
+*CAS-022.* Chaque type d’affaire DOIT indiquer son régime procédural : `administrative` ou `adjudicative`.
+Il DOIT nommer la règle de régime d’un profil qui fixe les étapes que le régime exige.
+Ces étapes comprennent un préavis selon CAS-066, et une révision indépendante selon CAS-056.
+
+Le Québec fixe deux régimes dans une même loi.
+Une autorité de l’Administration a le devoir d’agir équitablement.
+Un organisme qui tranche des litiges agit de façon impartiale et tient des audiences publiques.
+Le régime est une propriété du type d’affaire, de sorte qu’un seul profil québécois sert les deux.
+
+== Versions
+
+[[CAS-023]]
+*CAS-023.* Une affaire DOIT garder la version du type d’affaire sous laquelle elle s’est ouverte.
+Une nouvelle version d’un type d’affaire DOIT s’appliquer seulement aux nouvelles affaires.
+L’exception est une affaire ouverte que l’organisme y fait passer.
+Ce passage DOIT être une migration consignée, avec les deux versions, l’instant, l’acteur et un code de motif.
+
+Une affaire peut durer plus longtemps que la version de son type.
+Un réviseur doit tout de même savoir quels décomptes et quelles étapes s’y appliquaient.
+
+== Normes de service
+
+[[CAS-024]]
+*CAS-024.* Un type d’affaire DEVRAIT déclarer ses normes de service.
+Chaque norme DOIT nommer l’événement qui la fait commencer et l’événement qui l’arrête.
+Elle DOIT aussi donner une durée cible et la proportion des affaires qui devraient la respecter.
+Un type d’affaire qui soustrait ses affaires à une norme publiée DEVRAIT le dire publiquement.
+
+Une norme que ses événements définissent peut commencer à la dernière échéance de dépôt plutôt qu’au dépôt.
+C’est un arrêt légitime du décompte, et la norme publiée le dit en termes simples.
+
+== Références
+
+=== Références informatives
+
+* link:https://raw.githubusercontent.com/VNG-Realisatie/gemma-zaken/ab62b315fc901a04b5806b47131757de3cf74ea7/docs/standaard/catalogi/ztc/1.4.x/1.4.0/openapi.yaml[Catalogi API 1.4.0, openapi.yaml], VNG Realisatie, révision ab62b31, 2026-11-23.
+* link:https://www.sst-tss.gc.ca/en/our-work-our-people/service-standards-results[Service standards results], Tribunal de la sécurité sociale du Canada, lu le 2026-12-07. link:https://web.archive.org/web/20260713151712/https://www.sst-tss.gc.ca/en/our-work-our-people/service-standards-results[Copie archivée du 2026-07-13, antérieure au texte lu]
+* link:https://semver.org/spec/v2.0.0.html[Semantic Versioning 2.0.0], Tom Preston-Werner. link:https://web.archive.org/web/20261101110429/https://semver.org/spec/v2.0.0.html[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

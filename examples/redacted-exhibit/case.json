@@ -1,0 +1,400 @@
+{
+  "caseTypes": [
+    {
+      "code": "plainte-exemple",
+      "version": "1.0.0",
+      "status": "active",
+      "title": {
+        "en": "Example complaint",
+        "fr": "Plainte d’exemple"
+      },
+      "deployingBodyPartyId": "019d2a06-0100-7000-8000-000000000001",
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-qc",
+          "version": "0.1.0"
+        }
+      ],
+      "regime": "administrative",
+      "regimeRule": "lja-administrative",
+      "roles": [
+        "applicant",
+        "witness",
+        "third-party",
+        "handler"
+      ],
+      "exhibitKinds": [
+        "complaint",
+        "statement",
+        "notice"
+      ],
+      "decisionTypes": [
+        {
+          "code": "plainte-exemple",
+          "version": "1.0.0",
+          "fullGrantOutcomes": [
+            "complaint-upheld"
+          ]
+        }
+      ],
+      "redactionBases": [
+        "third-party-personal-information"
+      ],
+      "confidentialityLevel": "agency",
+      "retentionClass": "plainte",
+      "retentionScheduleRef": "calendrier-exemple-2026-regle-210",
+      "restrictedRoles": [
+        "handler"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "019d2a06-0300-7000-8000-000000000001",
+      "reference": "K6TR-3W8E-3",
+      "caseType": "plainte-exemple",
+      "caseTypeVersion": "1.0.0",
+      "handlingBodyPartyId": "019d2a06-0100-7000-8000-000000000001",
+      "subjectPartyIds": [
+        "019d2a06-0200-7000-8000-000000000001"
+      ],
+      "openingCause": "complaint",
+      "openedAt": "2026-01-20T15:00:00Z",
+      "state": "closed",
+      "stateHistory": [
+        {
+          "state": "open",
+          "at": "2026-01-20T15:00:00Z",
+          "actor": {
+            "actorId": "svc-case",
+            "role": "service",
+            "subjectPartyId": "019d2a06-0200-7000-8000-000000000001",
+            "assurance": "verified"
+          },
+          "reason": "complaint-received"
+        },
+        {
+          "state": "in-progress",
+          "at": "2026-01-21T15:00:00Z",
+          "actor": {
+            "actorId": "agent-plaintes-0311",
+            "role": "staff",
+            "subjectPartyId": "019d2a06-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a06-0200-7000-8000-000000000004",
+            "authorityCheckedAt": "2026-11-16T14:00:00Z"
+          },
+          "reason": "handling-started"
+        },
+        {
+          "state": "closed",
+          "at": "2026-03-02T15:00:00Z",
+          "actor": {
+            "actorId": "agent-plaintes-0311",
+            "role": "staff",
+            "subjectPartyId": "019d2a06-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a06-0200-7000-8000-000000000004",
+            "authorityCheckedAt": "2026-11-16T14:00:00Z"
+          },
+          "reason": "no-breach-found",
+          "closureReason": "no-further-action",
+          "noticeExhibitId": "019d2a06-0700-7000-8000-000000000003"
+        }
+      ],
+      "ownerHistory": [
+        {
+          "owner": {
+            "kind": "person",
+            "actorId": "agent-plaintes-0311"
+          },
+          "at": "2026-01-20T15:00:00Z",
+          "actor": {
+            "actorId": "svc-case",
+            "role": "service",
+            "subjectPartyId": "019d2a06-0200-7000-8000-000000000001",
+            "assurance": "verified"
+          },
+          "reason": "assigned-by-rule"
+        }
+      ],
+      "closures": [
+        {
+          "at": "2026-03-02T15:00:00Z",
+          "reason": "no-further-action",
+          "noticeExhibitId": "019d2a06-0700-7000-8000-000000000003"
+        }
+      ],
+      "firstActionAt": "2026-01-21T15:00:00Z",
+      "confidentialityLevel": "agency",
+      "retention": {
+        "retentionClass": "plainte",
+        "scheduleRef": "calendrier-exemple-2026-regle-210",
+        "closedAt": "2026-03-02T15:00:00Z",
+        "lastDocumentDate": "2026-03-02",
+        "finalDisposition": "destroy",
+        "eligibleOn": "2026-12-01"
+      },
+      "createdAt": "2026-01-20T15:00:00Z",
+      "updatedAt": "2026-11-17T15:00:00Z"
+    }
+  ],
+  "participants": [
+    {
+      "id": "019d2a06-0500-7000-8000-000000000001",
+      "caseId": "019d2a06-0300-7000-8000-000000000001",
+      "role": "applicant",
+      "partyId": "019d2a06-0200-7000-8000-000000000001",
+      "validity": {
+        "start": "2026-01-20T15:00:00Z"
+      },
+      "createdAt": "2026-01-20T15:00:00Z",
+      "updatedAt": "2026-01-20T15:00:00Z"
+    },
+    {
+      "id": "019d2a06-0500-7000-8000-000000000002",
+      "caseId": "019d2a06-0300-7000-8000-000000000001",
+      "role": "witness",
+      "partyId": "019d2a06-0200-7000-8000-000000000002",
+      "validity": {
+        "start": "2026-02-03T15:00:00Z"
+      },
+      "createdAt": "2026-02-03T15:00:00Z",
+      "updatedAt": "2026-02-03T15:00:00Z"
+    },
+    {
+      "id": "019d2a06-0500-7000-8000-000000000003",
+      "caseId": "019d2a06-0300-7000-8000-000000000001",
+      "role": "third-party",
+      "partyId": "019d2a06-0200-7000-8000-000000000003",
+      "validity": {
+        "start": "2026-11-15T14:00:00Z"
+      },
+      "createdAt": "2026-11-15T14:00:00Z",
+      "updatedAt": "2026-11-15T14:00:00Z"
+    },
+    {
+      "id": "019d2a06-0500-7000-8000-000000000004",
+      "caseId": "019d2a06-0300-7000-8000-000000000001",
+      "role": "handler",
+      "actorId": "agent-plaintes-0311",
+      "validity": {
+        "start": "2026-01-20T15:00:00Z"
+      },
+      "createdAt": "2026-01-20T15:00:00Z",
+      "updatedAt": "2026-01-20T15:00:00Z"
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "019d2a06-0700-7000-8000-000000000001",
+      "caseId": "019d2a06-0300-7000-8000-000000000001",
+      "number": "C-1",
+      "kind": "complaint",
+      "versions": [
+        {
+          "version": 1,
+          "documentUri": "https://documents.example.org/store/019d2a06-07a0-7000-8000-000000000001",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "82b689f60cac89253c7a775ab3824b6c15a5da81586bcca4835f02cfb86acc59"
+          },
+          "mediaType": "application/pdf",
+          "registeredAt": "2026-01-20T15:00:00Z"
+        }
+      ],
+      "provenance": {
+        "producedBy": "person",
+        "suppliedBy": {
+          "actorId": "acct-600101",
+          "role": "applicant",
+          "subjectPartyId": "019d2a06-0200-7000-8000-000000000001",
+          "assurance": "verified",
+          "actingPartyId": "019d2a06-0200-7000-8000-000000000001",
+          "authorityCheckedAt": "2026-01-20T15:00:00Z"
+        },
+        "channel": "digital",
+        "receivedAt": "2026-01-20T15:00:00Z",
+        "suppliedByParticipantId": "019d2a06-0500-7000-8000-000000000001"
+      },
+      "visibility": "parties",
+      "createdAt": "2026-01-20T15:00:00Z",
+      "updatedAt": "2026-01-20T15:00:00Z"
+    },
+    {
+      "id": "019d2a06-0700-7000-8000-000000000002",
+      "caseId": "019d2a06-0300-7000-8000-000000000001",
+      "number": "C-2",
+      "kind": "statement",
+      "versions": [
+        {
+          "version": 1,
+          "documentUri": "https://documents.example.org/store/019d2a06-07a0-7000-8000-000000000002",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "2547685dd222519c45a73955602a7d32d9b7d1859d758e9707e289415d0eee0a"
+          },
+          "mediaType": "application/pdf",
+          "registeredAt": "2026-02-03T15:00:00Z"
+        }
+      ],
+      "provenance": {
+        "producedBy": "person",
+        "suppliedBy": {
+          "actorId": "acct-600202",
+          "role": "applicant",
+          "subjectPartyId": "019d2a06-0200-7000-8000-000000000002",
+          "assurance": "verified",
+          "actingPartyId": "019d2a06-0200-7000-8000-000000000002",
+          "authorityCheckedAt": "2026-02-03T15:00:00Z"
+        },
+        "channel": "paper",
+        "receivedAt": "2026-02-03T15:00:00Z",
+        "suppliedByParticipantId": "019d2a06-0500-7000-8000-000000000002"
+      },
+      "visibility": "restricted",
+      "createdAt": "2026-02-03T15:00:00Z",
+      "updatedAt": "2026-11-17T15:00:00Z",
+      "renditions": [
+        {
+          "id": "019d2a06-07b0-7000-8000-000000000001",
+          "ofVersion": 1,
+          "kind": "redacted",
+          "documentUri": "https://documents.example.org/store/019d2a06-07c0-7000-8000-000000000001",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "b1b3da309546edfcd20d01aba8528acb067ee9e57cd29b4f6cab70bfcfe1a8e5"
+          },
+          "mediaType": "application/pdf",
+          "createdAt": "2026-11-17T14:00:00Z",
+          "redactions": [
+            {
+              "basis": "third-party-personal-information",
+              "location": "page 2, paragraphs 3 to 5",
+              "author": {
+                "actorId": "agent-plaintes-0311",
+                "role": "staff",
+                "subjectPartyId": "019d2a06-0200-7000-8000-000000000001",
+                "assurance": "verified",
+                "actingPartyId": "019d2a06-0200-7000-8000-000000000004",
+                "authorityCheckedAt": "2026-11-16T14:00:00Z"
+              },
+              "at": "2026-11-17T14:00:00Z"
+            }
+          ],
+          "visibility": "parties"
+        }
+      ],
+      "disclosures": [
+        {
+          "participantId": "019d2a06-0500-7000-8000-000000000003",
+          "at": "2026-11-17T15:00:00Z",
+          "channel": "email",
+          "renditionId": "019d2a06-07b0-7000-8000-000000000001",
+          "by": {
+            "actorId": "agent-plaintes-0311",
+            "role": "staff",
+            "subjectPartyId": "019d2a06-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a06-0200-7000-8000-000000000004",
+            "authorityCheckedAt": "2026-11-16T14:00:00Z"
+          },
+          "allowedByDecisionRecordId": "019d2a06-0dec-7000-8000-000000000001"
+        }
+      ]
+    },
+    {
+      "id": "019d2a06-0700-7000-8000-000000000003",
+      "caseId": "019d2a06-0300-7000-8000-000000000001",
+      "number": "C-3",
+      "kind": "notice",
+      "versions": [
+        {
+          "version": 1,
+          "documentUri": "https://documents.example.org/store/019d2a06-07a0-7000-8000-000000000003",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "128a1011c0d3a89a2b86dfd07b50659eda701143381ed0cab7ca11edb6b00afe"
+          },
+          "mediaType": "application/pdf",
+          "registeredAt": "2026-03-02T15:00:00Z"
+        }
+      ],
+      "provenance": {
+        "producedBy": "person",
+        "suppliedBy": {
+          "actorId": "agent-plaintes-0311",
+          "role": "staff",
+          "subjectPartyId": "019d2a06-0200-7000-8000-000000000001",
+          "assurance": "verified",
+          "actingPartyId": "019d2a06-0200-7000-8000-000000000004",
+          "authorityCheckedAt": "2026-11-16T14:00:00Z"
+        },
+        "channel": "email",
+        "receivedAt": "2026-03-02T15:00:00Z"
+      },
+      "visibility": "parties",
+      "createdAt": "2026-03-02T15:00:00Z",
+      "updatedAt": "2026-03-02T15:00:00Z",
+      "disclosures": [
+        {
+          "participantId": "019d2a06-0500-7000-8000-000000000001",
+          "at": "2026-03-02T15:00:00Z",
+          "channel": "email",
+          "by": {
+            "actorId": "agent-plaintes-0311",
+            "role": "staff",
+            "subjectPartyId": "019d2a06-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a06-0200-7000-8000-000000000004",
+            "authorityCheckedAt": "2026-11-16T14:00:00Z"
+          }
+        }
+      ]
+    }
+  ],
+  "holds": [
+    {
+      "id": "019d2a06-0b10-7000-8000-000000000001",
+      "caseId": "019d2a06-0300-7000-8000-000000000001",
+      "kind": "access-request",
+      "sourceRef": "access-request-2026-0193",
+      "placedAt": "2026-11-15T14:00:00Z",
+      "placedBy": {
+        "actorId": "agent-plaintes-0311",
+        "role": "staff",
+        "subjectPartyId": "019d2a06-0200-7000-8000-000000000001",
+        "assurance": "verified",
+        "actingPartyId": "019d2a06-0200-7000-8000-000000000004",
+        "authorityCheckedAt": "2026-11-16T14:00:00Z"
+      },
+      "createdAt": "2026-11-15T14:00:00Z",
+      "updatedAt": "2026-11-15T14:00:00Z"
+    }
+  ],
+  "statusProjections": [
+    {
+      "caseId": "019d2a06-0300-7000-8000-000000000001",
+      "reference": "K6TR-3W8E-3",
+      "label": "closed",
+      "since": "2026-03-02T15:00:00Z",
+      "handlingBodyPartyId": "019d2a06-0100-7000-8000-000000000001",
+      "updatedAt": "2026-03-02T15:00:00Z"
+    }
+  ],
+  "accessEvents": [
+    {
+      "id": "019d2a06-0acc-7000-8000-000000000001",
+      "caseId": "019d2a06-0300-7000-8000-000000000001",
+      "exhibitId": "019d2a06-0700-7000-8000-000000000002",
+      "actorId": "agent-plaintes-0311",
+      "at": "2026-11-16T14:00:00Z",
+      "purpose": "access-request",
+      "holdsRoleOnCase": true
+    }
+  ]
+}

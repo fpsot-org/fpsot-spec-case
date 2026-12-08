@@ -1,0 +1,90 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme case-suspension-reasons of the FPSOT case specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; case-suspension-reasons.jsonld and case-suspension-reasons.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/case-suspension-reasons/concepts/accommodation> a skos:Concept ;
+    skos:definition "An accommodation of a participant needs more time."@en,
+        "Un accommodement d’un participant demande plus de temps."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-suspension-reasons> ;
+    skos:notation "accommodation" ;
+    skos:prefLabel "Accommodation"@en,
+        "Accommodement"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-suspension-reasons> .
+
+<https://fpsot.org/vocabularies/case-suspension-reasons/concepts/consultation-pending> a skos:Concept ;
+    skos:definition "The body waits for an opinion that it asked for."@en,
+        "L’organisme attend un avis qu’il a demandé."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-suspension-reasons> ;
+    skos:notation "consultation-pending" ;
+    skos:prefLabel "Consultation pending"@en,
+        "Consultation en cours"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-suspension-reasons> .
+
+<https://fpsot.org/vocabularies/case-suspension-reasons/concepts/hearing-pending> a skos:Concept ;
+    skos:definition "The clock waits for a hearing."@en,
+        "Le décompte attend une audience."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-suspension-reasons> ;
+    skos:notation "hearing-pending" ;
+    skos:prefLabel "Hearing pending"@en,
+        "Audience en attente"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-suspension-reasons> .
+
+<https://fpsot.org/vocabularies/case-suspension-reasons/concepts/information-requested> a skos:Concept ;
+    skos:definition "The body asked a participant for information."@en,
+        "L’organisme a demandé des renseignements à un participant."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-suspension-reasons> ;
+    skos:notation "information-requested" ;
+    skos:prefLabel "Information requested"@en,
+        "Renseignements demandés"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-suspension-reasons> .
+
+<https://fpsot.org/vocabularies/case-suspension-reasons/concepts/order> a skos:Concept ;
+    skos:definition "An order of a body or a court suspended the clock."@en,
+        "Une ordonnance d’un organisme ou d’un tribunal a suspendu le décompte."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-suspension-reasons> ;
+    skos:notation "order" ;
+    skos:prefLabel "Order"@en,
+        "Ordonnance"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-suspension-reasons> .
+
+<https://fpsot.org/vocabularies/case-suspension-reasons/concepts/party-request> a skos:Concept ;
+    skos:definition "A party asked for the suspension."@en,
+        "Une partie a demandé la suspension."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-suspension-reasons> ;
+    skos:notation "party-request" ;
+    skos:prefLabel "Party request"@en,
+        "Demande d’une partie"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-suspension-reasons> .
+
+<https://fpsot.org/vocabularies/case-suspension-reasons/concepts/related-case-pending> a skos:Concept ;
+    skos:definition "The clock waits for an event in a linked case."@en,
+        "Le décompte attend un événement d’une affaire liée."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-suspension-reasons> ;
+    skos:notation "related-case-pending" ;
+    skos:prefLabel "Related case pending"@en,
+        "Affaire liée en cours"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-suspension-reasons> .
+
+<https://fpsot.org/vocabularies/case-suspension-reasons> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-08"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "Why a clock of a case stopped for a while (CAS-062)."@en,
+        "Pourquoi un décompte d’une affaire s’est arrêté un temps (CAS-062)."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/case-suspension-reasons/concepts/accommodation>,
+        <https://fpsot.org/vocabularies/case-suspension-reasons/concepts/consultation-pending>,
+        <https://fpsot.org/vocabularies/case-suspension-reasons/concepts/hearing-pending>,
+        <https://fpsot.org/vocabularies/case-suspension-reasons/concepts/information-requested>,
+        <https://fpsot.org/vocabularies/case-suspension-reasons/concepts/order>,
+        <https://fpsot.org/vocabularies/case-suspension-reasons/concepts/party-request>,
+        <https://fpsot.org/vocabularies/case-suspension-reasons/concepts/related-case-pending> ;
+    skos:prefLabel "Suspension reasons of a clock"@en,
+        "Motifs de suspension d’un décompte"@fr ;
+    skos:scopeNote "Open list: a minor release can add concepts."@en,
+        "Liste ouverte : une version mineure peut ajouter des concepts."@fr .
+

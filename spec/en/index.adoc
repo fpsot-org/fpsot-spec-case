@@ -1,8 +1,207 @@
 = FPSOT case specification
 include::_fpsot-terms.adoc[]
 
-Replace this page with the normative text of the specification.
-Start with the scope, then the conformance classes, then the requirements.
+This specification sets what software must record and prove while a public body handles a case.
+A case is the matter that the body works on until it closes, whatever opened it.
+An application, the body's own motion, a referral, a complaint or an appeal can open one.
+The rules cover the case type and the case, with its states, its owner and its closure.
+They cover the participants, the clocks, the exhibits, the tasks, the hearings and the links between cases.
+Access, confidentiality and retention complete the list.
+
+The rules leave to jurisdiction profiles every value and every rule that a law sets.
+
+The research compared case handling in Canada, Québec and France.
+Federal fairness comes from the common law.
+Québec writes it in the Loi sur la justice administrative, and France writes it in a code.
+
+France turns the silence of a body into a decision after two months.
+No general Canadian statute does so, though some program acts do, such as the federal access acts.
+Yet the auditors, ombudsmen and inquiries of all three describe the same failures.
+A file waits with nobody accountable for it, or a clock stops in silence.
+A party never sees the evidence that decides the matter, or an objection goes back to the first assessor.
+
+The rules therefore rest on a few records that work under any law.
+
+* The case type: a versioned artifact of the body, which states its regime, clocks, roles and decision types as data.
+* The case: one matter for named parties, with its states, its one owner, its closures and a reference.
+* The clock: the clock of the applications specification, with a scope, a debtor, a legal basis and an expiry effect.
+* The exhibit: a reference with its provenance, its versions, its renditions and a log of each disclosure.
+* The hearing: its substance, while its time and place stay bookings of the appointments specification.
+* The link: a typed link that turns each review or appeal into a new case.
+
+Decisions belong to the decisions specification, and intake to the applications specification.
+Scheduling belongs to the appointments specification, and money to the fees specification.
+The rules reuse the other specifications of the {abbr-fpsot-first} and redefine none of their parts.
+
+== Scope
+
+[[CAS-001]]
+*CAS-001.* These rules apply to software that keeps the cases of a public body, in any domain and any channel.
+A system MUST apply them to each case and case type that it keeps.
+It MUST also apply them to the participants, the clocks, the exhibits and the tasks of each case.
+The same holds for its hearings and its links.
+
+Workflow engines, process notations and form builders are out of scope.
+So are the decision with its reasons and its notice, intake, scheduling, money and the records schedule itself.
+A transfer of a case between bodies, court filing and a document store are out of scope too.
+So is the way a body spreads work among its staff, beyond the owner and the assignee of a task.
+
+The specification starts where intake hands a file over, or where a body opens a matter on its own.
+It stops when the case closes, and keeps what the retention rules ask for after that.
+The rules say "case" for the record of one matter.
+They say "party" for each person or body whose matter it is.
+
+== Roles and conformance classes
+
+[[CAS-002]]
+*CAS-002.* Each party that claims conformance MUST state which of these four {term-conformance-class} names it claims.
+A party can claim more than one.
+
+[cols="1,2,3",options="header"]
+|===
+|Class |Who claims it |Rules
+|`case-service` |A service that keeps cases, case types, participants, clocks, exhibits, tasks, hearings and links |The rules of every page, except those that bind only a front end, a profile or an operator
+|`front-end` |A screen of staff, a portal of a party or a kiosk |CAS-041, CAS-042, CAS-057, CAS-073, CAS-095 and CAS-110
+|`profile` |The author of a jurisdiction profile or of a case type |CAS-010 to CAS-014 and CAS-020 to CAS-024
+|`operator` |A {term-deploying-body} that handles cases for its programs |CAS-003, CAS-020, CAS-037, CAS-054, CAS-056, CAS-106, CAS-114 to CAS-116 and CAS-123
+|===
+
+A rule in several classes binds each class for the sentences that name what that class does.
+A rule listed for another class still binds the `case-service` class for its sentences on the service.
+
+A buyer can then ask each supplier for the class it delivers.
+A vendor of a portal can claim its class without the rest of the case service.
+
+== Legal status
+
+[[CAS-003]]
+*CAS-003.* A conformance claim MUST NOT state or suggest that a case, a clock or a hearing meets a law.
+Conformance shows that the software keeps the records that several laws ask for.
+Only the body, with its counsel, can say what its law asks.
+
+This specification states the practice of {abbr-fpsot}, and it is not legal advice.
+Jurisdiction facts sit in the profile files and the comparison data, never in a rule.
+Legal questions sit on the page xref:questions-for-counsel.adoc[Questions for counsel].
+
+A legal text that the research did not read at its source carries the mark _to be verified_.
+The research read the federal and Québec texts at their sources.
+It read the French codes only in reproductions of data from Légifrance.
+Each French article is therefore _to be verified_.
+
+== Owners of the parts
+
+[[CAS-004]]
+*CAS-004.* An implementation MUST take each part of this table from the specification that owns it.
+It MUST NOT define its own.
+
+[cols="2,3",options="header"]
+|===
+|Part |Owner and rules
+|Instants, dates, durations, intervals, time zones, identifiers, multilingual text |Data types: DAT-004 to DAT-006, DAT-010, DAT-014, DAT-015, DAT-020 to DAT-024, DAT-030 to DAT-034, DAT-060 to DAT-067
+|Parties, roles of parties, periods, history and extensions |Data models: DMO-021 to DMO-023, DMO-030, DMO-031, DMO-040 to DMO-047, DMO-050 to DMO-056
+|Intake, reference numbers, requests for information, clocks and calendars, attachments, representation, status projection, channels and handoffs |Applications: APP-012, APP-013, APP-030 to APP-032, APP-037, APP-045, APP-046, APP-050 to APP-057, APP-062 to APP-065, APP-070 to APP-074, APP-080 to APP-088, APP-090, APP-091, APP-095, APP-101
+|Decision types, decision records, legal sources, notices and review steps |Decisions: DEC-010, DEC-024, DEC-031, DEC-040 to DEC-046, DEC-057, DEC-060 to DEC-064, DEC-071 to DEC-073
+|The time and place of a hearing |Appointments: APT-020, APT-021, APT-027, APT-032, APT-034 to APT-037, APT-039, APT-074 to APT-077, APT-095
+|Visibility classes, orders as filings, retention classes, destruction and tombstones |Registry: REG-028, REG-070, REG-074, REG-090, REG-093 to REG-096
+|Fee orders and remissions |Fees: FEE-040, FEE-064
+|Seals, proofs and destruction of sealed records |Signed records: LOG-010, LOG-013, LOG-019, LOG-050 to LOG-052, LOG-080 to LOG-082
+|Authorization, representation and the audit of access |Identity: IAM-050, IAM-051, IAM-057, IAM-061 to IAM-064, IAM-090 to IAM-092
+|Access events, business events, process mining, retention and legal holds |Observability: OBS-042, OBS-070 to OBS-079, OBS-086, OBS-087, OBS-095, OBS-100 to OBS-104
+|Concept schemes and their mappings |Vocabularies: VOC-001 to VOC-005, VOC-030 to VOC-037, VOC-040 to VOC-042, VOC-050 to VOC-052, VOC-060 to VOC-063
+|Collections, idempotency, concurrency, security and events |RESTful API: API-008, API-009, API-040 to API-049, API-060 to API-063, API-092, API-093, API-100 to API-104
+|Scenarios, conformance suites and synthetic data |Testing: TST-020 to TST-036, TST-043 to TST-045, TST-050
+|===
+
+The model in `model/case.yaml` imports unchanged copies of five models.
+They are the models of the data types, the decisions, the party, the applications and the appointments.
+It adds only what no other specification defines, such as the case, the exhibit and the hearing.
+
+== Versions and conformance testing
+
+[[CAS-005]]
+*CAS-005.* An implementation MUST follow the versions of the other specifications and outside standards that this page lists.
+It MAY follow a later version of the same standard when the parts that it uses keep their meaning.
+A case can last for years, and a reviewer must know which text applied to each step.
+
+[[CAS-006]]
+*CAS-006.* A conformance suite of this specification MUST check the output of an implementation, under TST-044.
+The output is the case types, the cases, the participants and the clocks.
+It also holds the exhibits, the tasks, the hearings and the links.
+It holds the projections, the events and the profiles too.
+The suite MUST NOT need the source code of the implementation.
+
+The folders `model/`, `profiles/`, `vocabularies/`, `registry/` and `examples/` hold the first fixtures.
+The script `examples/check-examples.py` checks them.
+
+== Parts
+
+The rules come in eleven parts, and two informative pages follow them.
+
+* xref:profiles.adoc[Jurisdiction profiles] sets the profile files with their sources, calendars and defaults.
+* xref:case-types.adoc[Case types] sets the case type of a body as a versioned artifact, with its regime and its service standards.
+* xref:cases-and-states.adoc[Cases and states] sets the case, its states, its owner, its closure, its reopening and what a party sees.
+* xref:participants.adoc[Participants] sets the roles, the representation, the recusal, the independent review and the accommodation.
+* xref:clocks-and-deadlines.adoc[Clocks and deadlines] sets the clocks, suspension, extension, expiry and the notice of intent.
+* xref:exhibits.adoc[Exhibits] sets the provenance, the versions, the disclosure, the redaction, the evidence relied on and the exclusion.
+* xref:tasks.adoc[Tasks] sets the task, discretionary tasks, consultations and workflow engines.
+* xref:hearings.adoc[Hearings] sets the hearing, its sessions, its publicity, its orders, its languages and its attendance.
+* xref:case-links.adoc[Case links] sets reviews and appeals, merges, duplicates and batch reviews.
+* xref:access-and-retention.adoc[Access, confidentiality and retention] sets the authorization, the access events, the confidentiality, the holds and the destruction.
+* xref:conformance.adoc[Interfaces, events and conformance] sets the interfaces, the events, the handoffs, the statistics and the fixtures.
+* xref:alignment.adoc[Alignment with other standards] is informative.
+It maps the model to the Dutch ZGW interfaces, CMMN and the hearing service of the English courts.
+It maps it to other models too.
+* xref:questions-for-counsel.adoc[Questions for counsel] is informative, and lists the legal points that a lawyer must settle.
+
+== Related specifications
+
+This specification builds on other {abbr-fpsot} specifications, and cites their rules by number.
+
+* The applications specification sets the reference number under APP-045 and APP-046, and the clocks and calendars under APP-054 and APP-055.
+It sets requests for information under APP-050 to APP-053, and representation under APP-070 to APP-074.
+It also sets the status projection under APP-080 to APP-083, and handoffs under APP-101.
+* The decisions specification sets the decision type under DEC-010 and the decision record under DEC-040.
+It sets the notice and its recourse channels under DEC-057, and the review steps under DEC-060 to DEC-064.
+* The appointments specification sets the booking under APT-035, which holds the time and place of a hearing.
+* The registry specification sets the visibility classes under REG-070, and the tombstone under REG-094.
+* The identity specification sets authorization under IAM-050 and IAM-051, and representation under IAM-061 to IAM-064.
+* The observability specification sets the access event under OBS-042, and the business events under OBS-070 to OBS-079.
+It sets the legal hold under OBS-103.
+* The signed records specification sets seals under LOG-010 and destruction under LOG-081.
+* The vocabularies specification sets the concept schemes under VOC-001 to VOC-005 and VOC-030 to VOC-037.
+It sets their files under VOC-050 to VOC-052.
+* The RESTful API specification sets idempotency under API-060 to API-063, and events under API-100 to API-104.
+* The naming specification sets the names of fields, events and codes, under NAM-010, NAM-050 and NAM-060.
+
+This release cites these versions of the other specifications.
+
+* Applications v0.2.0, appointments v0.1.0, decisions v0.2.0, data types v0.1.2 and data models v0.1.1.
+It imports their models.
+Applications v0.2.0 adds the handoff kind `case` to APP-101. The model still imports applications v0.1.1, as the appointments model does, and moves with it.
+* Registry v0.1.0, fees v0.1.0, signed records v0.1.1 and identity v0.1.0.
+* Observability v0.1.1, vocabularies v0.1.0, RESTful API v0.2.0 and testing v0.1.1.
+* Writing v0.2.13, naming v0.5.2 and documentation v0.3.1.
+It follows their rules.
+
+== Examples
+
+The folder `examples/` holds eight synthetic examples under the profiles `ca-federal` and `ca-qc`, and one comparison profile.
+Every person, number, body and program in it is fictional, except the texts of law that the profiles cite.
+
+* `license-cancellation/` holds a pleasure craft license that the body cancels after a notice of intent and 30 days for representations.
+* `application-case/` holds a case that an application opened, and a request for information that suspends its clock.
+The case references the clock of the file.
+* `tribunal-hearing/` holds a hearing with two sessions, interpretation, an order in camera, a sound recording, an adjournment and a recusal.
+* `revision-case/` holds a revision case linked to its source, and the member who decided the source refused at assignment.
+* `french-silence-clock/` holds a clock whose expiry has the effect of a deemed acceptance, under a comparison profile.
+* `redacted-exhibit/` holds a redacted exhibit disclosed to a third party, and a hold that blocks disposal.
+* `batch-review/` holds three cases that a faulty rule version touched, each with its own review task.
+Each decided case gets a new review case.
+* `stalled-case/` holds cases flagged as stalled, and a change of owner that ends a stall.
+One of them waits for an answer to a request for information.
+* `features/` holds the scenarios in English and in French.
+
+The script `examples/test-examples.sh` checks that `examples/check-examples.py` rejects broken copies of these files.
 
 == Conformance
 
@@ -11,35 +210,30 @@ ____
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 (link:https://www.rfc-editor.org/info/rfc2119[RFC 2119], link:https://www.rfc-editor.org/info/rfc8174[RFC 8174]) when, and only when, they appear in all capitals, as shown here.
 ____
 
-The keywords follow requirement WRT-010 of the {abbr-fpsot-first} writing specification.
+The keywords follow requirement WRT-010 of the {abbr-fpsot} writing specification.
 The French version uses the French keywords of WRT-011.
 
-== Requirements
+== Standards
 
-Give each requirement an anchor line with its ID, directly above its paragraph.
-The anchor looks like `+[[XYZ-001]]+`.
-The example below shows the form. Replace it with the first requirement.
-
-[[TPL-001]]
-*TPL-001.* A normative statement MUST use one of the {abbr-bcp-first} 14 keywords in capitals.
-The keyword gives the rule its strength.
+The rules summarize outside standards in their own words and take no text from them.
+The model follows link:https://linkml.io/linkml/[LinkML], and the events follow the versions that the RESTful API specification pins.
+The concept schemes in `vocabularies/` follow the versions that the vocabularies specification pins.
 
 == References
-
-List here each outside source that this page cites, with the same address as its link in the text.
-Each entry gives the title, publisher, version, date and an archived copy.
 
 === Normative
 
 * link:https://www.rfc-editor.org/info/rfc2119[RFC 2119, Key words for use in RFCs to Indicate Requirement Levels], IETF, BCP 14, 1997-03. link:https://web.archive.org/web/20261103005705/https://www.rfc-editor.org/info/rfc2119/[Archived copy]
 * link:https://www.rfc-editor.org/info/rfc8174[RFC 8174, Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words], IETF, BCP 14, 2017-05. link:https://web.archive.org/web/20261103005743/https://www.rfc-editor.org/info/rfc8174/[Archived copy]
 
-== Document history
+=== Informative
 
-Add one row for each version that changes this page.
+* link:https://linkml.io/linkml/[LinkML documentation], Linked Data Modeling Language. link:https://web.archive.org/web/20261107221213/https://linkml.io/linkml/[Archived copy]
+
+== Document history
 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.1.0 |2026-11-03 |First version.
+|0.1.0 |Unreleased |First version.
 |===

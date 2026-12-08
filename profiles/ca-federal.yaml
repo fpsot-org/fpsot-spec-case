@@ -1,0 +1,186 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Jurisdiction profile of the FPSOT case specification (CAS-010 to CAS-013), in the form of the
+# class CaseProfile of model/case.yaml. Released apart from the core rules (CAS-011). Cases of
+# federal bodies of Canada.
+# The research read the federal statutes and regulations at the Justice Laws Website, current to
+# 2026-11-12, the amending regulations SOR/2025-272 in the Canada Gazette, and the Baker judgment
+# of the Supreme Court of Canada. Where an archived copy is older than the text read, a comment on
+# the source says so: such a copy is not a proof of that text. Not legal advice.
+# No general federal statute sets the procedure of an administrative case. Procedural fairness
+# comes from the common law, whose content depends on the context of each case, and from each
+# program statute; the regime rules below name a program where the text read sets a step. No
+# general federal statute turns silence into a decision. The access acts do for a request: when the
+# head of an institution misses the time limit, the head is deemed to have refused access, which
+# opens a complaint to the commissioner (Access to Information Act s. 10(3), Privacy Act s. 16(3)).
+# Program statutes without such a provision have none: the remedy is then an order of the Federal
+# Court to act on what a body has unreasonably delayed. No case service records a decision on
+# expiry (CAS-065).
+# The calendar is the national calendar of the applications profile ca-federal 0.1.0, by reference.
+# That profile marks it incomplete, since it lacks the days of each province and place, so a
+# deadline on it is a missing value that a person sets (CAS-013, APP-013).
+# Section 29 of the Interpretation Act reads times as standard time; which place counts for a
+# calendar is a question for counsel, as in the applications profile.
+# The confidentiality levels follow the federal security categories; the standard that sets them
+# was not read, so its source is to be verified, and the mapping to them is too.
+code: ca-federal
+version: 0.1.0
+title: {en: Canada federal profile, fr: Profil fédéral canadien}
+jurisdiction: CA
+sources:
+  - id: interpretation-act
+    title: "Interpretation Act, R.S.C. 1985, c. I-21, sections 26 to 29 and 35, current to 2026-11-12"
+    url: "https://laws-lois.justice.gc.ca/eng/acts/I-21/FullText.html"
+    archive: "https://web.archive.org/web/20261204024950/https://laws-lois.justice.gc.ca/eng/acts/i-21/FullText.html"
+    date: "2026-11-12"
+    verification: read
+  - id: baker
+    title: "Baker v. Canada (Minister of Citizenship and Immigration), [1999] 2 SCR 817, paragraphs 21 to 28 and 43 to 46"
+    url: "https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/1717/index.do"
+    archive: "https://web.archive.org/web/20261119172457/https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/1717/index.do"
+    date: "1999-07-09"
+    verification: read
+  # The archived copy dates from 2026-10-14, older than the text read; no later copy exists.
+  - id: federal-courts-act
+    title: "Federal Courts Act, R.S.C. 1985, c. F-7, section 18.1, current to 2026-11-12"
+    url: "https://laws-lois.justice.gc.ca/eng/acts/F-7/FullText.html"
+    archive: "https://web.archive.org/web/20261014154333/https://laws-lois.justice.gc.ca/eng/acts/f-7/FullText.html"
+    date: "2026-11-12"
+    verification: read
+  - id: sor-2025-272
+    title: "Regulations Amending the Small Vessel Regulations, SOR/2025-272, Canada Gazette, Part II, section 107 of the amended regulations"
+    url: "https://gazette.gc.ca/rp-pr/p2/2025/2025-12-31/html/sor-dors272-eng.html"
+    archive: "https://web.archive.org/web/20260412123703/https://gazette.gc.ca/rp-pr/p2/2025/2025-12-31/html/sor-dors272-eng.html"
+    date: "2025-12-31"
+    verification: read
+  - id: irpa
+    title: "Immigration and Refugee Protection Act, S.C. 2001, c. 27, sections 91 and 166 to 168, current to 2026-11-12"
+    url: "https://laws-lois.justice.gc.ca/eng/acts/I-2.5/FullText.html"
+    archive: "https://web.archive.org/web/20261201043459/https://laws-lois.justice.gc.ca/eng/acts/i-2.5/FullText.html"
+    date: "2026-11-12"
+    verification: read
+  # The archived copy dates from 2026-05-10, older than the text read; no later copy exists.
+  - id: sst-regulations
+    title: "Social Security Tribunal Regulations, 2022, SOR/2022-255, sections 2 and 3, current to 2026-11-12"
+    url: "https://laws-lois.justice.gc.ca/eng/regulations/SOR-2022-255/FullText.html"
+    archive: "https://web.archive.org/web/20260510212049/https://laws-lois.justice.gc.ca/eng/regulations/SOR-2022-255/FullText.html"
+    date: "2026-11-12"
+    verification: read
+  # The archived copy dates from 2026-02-08, older than the text read; no later copy exists.
+  - id: ei-act
+    title: "Employment Insurance Act, S.C. 1996, c. 23, section 112, current to 2026-11-12"
+    url: "https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-112.html"
+    archive: "https://web.archive.org/web/20260208010455/https://laws-lois.justice.gc.ca/eng/acts/E-5.6/section-112.html"
+    date: "2026-11-12"
+    verification: read
+  # The archived copy dates from 2026-11-09, older than the text read; no later copy exists.
+  - id: privacy-act
+    title: "Privacy Act, R.S.C. 1985, c. P-21, sections 12 to 17, including subsection 16(3), current to 2026-11-12"
+    url: "https://laws-lois.justice.gc.ca/eng/acts/P-21/FullText.html"
+    archive: "https://web.archive.org/web/20261109115451/https://laws-lois.justice.gc.ca/eng/acts/P-21/FullText.html"
+    date: "2026-11-12"
+    verification: read
+  - id: access-to-information-act
+    title: "Access to Information Act, R.S.C. 1985, c. A-1, sections 4, 9, 10, 19, 20, 25, 27 and 67.1, current to 2026-11-12"
+    url: "https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html"
+    archive: "https://web.archive.org/web/20261202161843/https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html"
+    date: "2026-11-12"
+    verification: read
+  - id: library-archives-act
+    title: "Library and Archives of Canada Act, S.C. 2004, c. 11, section 12, current to 2026-11-12"
+    url: "https://laws-lois.justice.gc.ca/eng/acts/L-7.7/FullText.html"
+    archive: "https://web.archive.org/web/20261201191149/https://laws-lois.justice.gc.ca/eng/acts/L-7.7/FullText.html"
+    date: "2026-11-12"
+    verification: read
+  - id: official-languages-act
+    title: "Official Languages Act, R.S.C. 1985, c. 31 (4th Supp.), Part III, sections 3 and 14 to 20, current to 2026-11-12"
+    url: "https://laws-lois.justice.gc.ca/eng/acts/O-3.01/FullText.html"
+    archive: "https://web.archive.org/web/20261204033516/https://laws-lois.justice.gc.ca/eng/acts/o-3.01/FullText.html"
+    date: "2026-11-12"
+    verification: read
+  - id: accessible-canada-act
+    title: "Accessible Canada Act, S.C. 2019, c. 10, sections 5 and 6, current to 2026-11-12"
+    url: "https://laws-lois.justice.gc.ca/eng/acts/A-0.6/FullText.html"
+    archive: "https://web.archive.org/web/20261112004014/https://laws-lois.justice.gc.ca/eng/acts/a-0.6/FullText.html"
+    date: "2026-11-12"
+    verification: read
+  - id: security-categorization
+    title: "Standard on Security Categorization, Treasury Board of Canada Secretariat (to be verified: the research did not read it)"
+    url: "https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32614"
+    archive: "https://web.archive.org/web/20261110200115/https://www.tbs-sct.canada.ca/pol/doc-eng.aspx?id=32614"
+    verification: to-be-verified
+calendars:
+  - code: ca-federal-national
+    applicationsProfile: ca-federal
+    applicationsProfileVersion: 0.1.0
+    url: "https://raw.githubusercontent.com/fpsot-org/fpsot-spec-applications/939d7f689f8098b690995637cb2117fc593d5631/profiles/ca-federal.yaml"
+    complete: false
+    validity: {start: "2026-01-01", end: "2027-01-01"}
+    timeZone: America/Toronto
+regimes:
+  # The common law sets the content of fairness case by case; a program statute may add a step.
+  - {code: common-law-fairness, regime: administrative, noticeOfIntent: false, independentReview: false, sourceIds: [baker]}
+  # A cancellation of a pleasure craft license that rests on false information comes with a written
+  # notice and 30 days for representations.
+  - {code: pleasure-craft-license-cancellation, regime: administrative, noticeOfIntent: true, independentReview: false, sourceIds: [sor-2025-272]}
+  # A federal tribunal, with the Immigration and Refugee Board as the example that the research read.
+  - {code: federal-tribunal, regime: adjudicative, noticeOfIntent: false, independentReview: false, sourceIds: [irpa, sst-regulations]}
+expiryEffects:
+  - {code: no-deemed-decision, effect: judicial-remedy, sourceIds: [federal-courts-act]}
+  # A failure to answer an access request in time is deemed a refusal, which opens a complaint.
+  - {code: access-deemed-refusal, effect: deemed-rejection, sourceIds: [access-to-information-act, privacy-act]}
+extensionRules:
+  # Extensions of the time to answer an access request come with a notice to the requester.
+  - {code: access-request-extension, noticeRequired: true, decisionRequired: false, sourceIds: [access-to-information-act, privacy-act]}
+representationRules:
+  # Only the listed members may represent or advise a person for consideration in a proceeding
+  # under the act; others may act without pay.
+  - code: irpa-representation
+    categories: [lawyer, notary, paralegal, licensed-consultant, relative, non-profit, other-person]
+    paidCategories: [lawyer, notary, paralegal, licensed-consultant]
+    sourceIds: [irpa]
+designatedRepresentativeRules:
+  - {code: irpa-designated-representative, grounds: [minor, unable-to-appreciate-proceedings], before: [hearing, decision], sourceIds: [irpa]}
+hearingPolicies:
+  - {code: irb-public, publicityDefault: public, formats: [in-person, video, telephone], recordingRequired: false, ordersStatedInDecision: false, sourceIds: [irpa]}
+  - {code: irb-refugee-private, publicityDefault: private, formats: [in-person, video, telephone], recordingRequired: false, ordersStatedInDecision: false, sourceIds: [irpa]}
+  # The appellant chooses the format, and the tribunal may override it for listed reasons.
+  - {code: sst-hearing, publicityDefault: public, formats: [written, telephone, video, in-person], formatChosenByRole: applicant, recordingRequired: false, ordersStatedInDecision: false, sourceIds: [sst-regulations]}
+  - {code: written-representations, publicityDefault: private, formats: [written], recordingRequired: false, ordersStatedInDecision: false, sourceIds: [sor-2025-272]}
+confidentialityLevels:
+  - {code: unclassified, rank: 1, label: {en: Unclassified, fr: Non classifié}, sourceId: security-categorization}
+  - {code: protected-a, rank: 2, label: {en: Protected A, fr: Protégé A}, sourceId: security-categorization}
+  - {code: protected-b, rank: 3, label: {en: Protected B, fr: Protégé B}, sourceId: security-categorization}
+  - {code: protected-c, rank: 4, label: {en: Protected C, fr: Protégé C}, sourceId: security-categorization}
+redactionBases:
+  - {basis: third-party-personal-information, sourceIds: [access-to-information-act, privacy-act]}
+  - {basis: third-party-business-information, sourceIds: [access-to-information-act]}
+orderGrounds:
+  - {code: risk-to-life-liberty-or-security, sourceId: irpa}
+  - {code: risk-to-fairness, sourceId: irpa}
+  - {code: public-security, sourceId: irpa}
+  - {code: undue-hardship-personal-information, sourceId: sst-regulations}
+rules:
+  - code: day-counting
+    summary: {en: "A time limit that ends on a holiday moves to the next day that is not one; the first day is excluded and the last included, unless the text says clear days.", fr: "Un délai qui prend fin un jour férié passe au jour suivant qui ne l’est pas; le premier jour est exclu et le dernier inclus, sauf si le texte parle de jours francs."}
+    sourceIds: [interpretation-act]
+  - code: unreasonable-delay-remedy
+    summary: {en: "The Federal Court may order a federal body to do what it has unreasonably delayed; judicial review is filed within 30 days after the decision is first communicated to the party.", fr: "La Cour fédérale peut ordonner à un organisme fédéral de faire ce qu’il a tardé à faire de façon déraisonnable; la demande de contrôle judiciaire se dépose dans les 30 jours de la première communication de la décision à la partie."}
+    sourceIds: [federal-courts-act]
+  - code: languages-of-proceedings
+    summary: {en: "Before a federal body with adjudicative functions, each party may use either official language, with interpretation on request.", fr: "Devant un organisme fédéral qui exerce des fonctions judiciaires, chaque partie peut employer l’une ou l’autre langue officielle, avec interprétation sur demande."}
+    sourceIds: [official-languages-act]
+  - code: reconsideration-within-30-days
+    summary: {en: "A request to reconsider an employment insurance decision comes within 30 days of its communication, or a further time allowed.", fr: "Une demande de révision d’une décision d’assurance-emploi se fait dans les 30 jours de sa communication, ou dans un délai supplémentaire accordé."}
+    sourceIds: [ei-act]
+  - code: disposal-needs-consent
+    summary: {en: "No government record is disposed of without the written consent of the Librarian and Archivist.", fr: "Aucun document fédéral n’est éliminé sans le consentement écrit du bibliothécaire et archiviste."}
+    sourceIds: [library-archives-act]
+  - code: no-destruction-to-deny-access
+    summary: {en: "Destroying or hiding a record to deny a right of access is an offense, so an access request holds the records it covers.", fr: "Détruire ou cacher un document pour nier un droit d’accès est une infraction, de sorte qu’une demande d’accès retient les documents qu’elle vise."}
+    sourceIds: [access-to-information-act]
+  - code: own-information-access
+    summary: {en: "A person has a right of access to personal information about them, in an alternative format for a sensory disability.", fr: "Une personne a droit d’accès aux renseignements personnels qui la concernent, sur un support de substitution en cas de déficience sensorielle."}
+    sourceIds: [privacy-act]
+  - code: barrier-free-services
+    summary: {en: "Programs and services are designed and delivered without barriers.", fr: "Les programmes et les services sont conçus et offerts sans obstacles."}
+    sourceIds: [accessible-canada-act]

@@ -1,0 +1,21 @@
+{
+  "specversion": "1.0",
+  "id": "019d2a01-0e00-7000-8000-000000000010",
+  "source": "/v1/cases",
+  "type": "org.fpsot.case.notice-of-intent.changed",
+  "time": "2026-11-02T15:00:00Z",
+  "datacontenttype": "application/json",
+  "subject": "019d2a01-0300-7000-8000-000000000001",
+  "dataschema": "https://fpsot.org/schemas/case/events/org.fpsot.case.notice-of-intent.changed.schema.json",
+  "data": {
+    "caseId": "019d2a01-0300-7000-8000-000000000001",
+    "noticeId": "019d2a01-0600-7000-8000-000000000001",
+    "change": "sent",
+    "exhibitId": "019d2a01-0700-7000-8000-000000000003",
+    "at": "2026-11-02T15:00:00Z",
+    "actor": {
+      "actorId": "staff-licensing-0412",
+      "role": "staff"
+    }
+  }
+}

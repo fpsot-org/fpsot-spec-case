@@ -1,0 +1,295 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/case-suspension-reasons",
+      "@type": "skos:ConceptScheme",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "dct:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-08"
+      },
+      "dct:publisher": {
+        "@id": "https://fpsot.org/"
+      },
+      "owl:versionInfo": "0.1.0",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "Why a clock of a case stopped for a while (CAS-062)."
+        },
+        {
+          "@language": "fr",
+          "@value": "Pourquoi un décompte d’une affaire s’est arrêté un temps (CAS-062)."
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/case-suspension-reasons/concepts/accommodation"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-suspension-reasons/concepts/consultation-pending"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-suspension-reasons/concepts/hearing-pending"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-suspension-reasons/concepts/information-requested"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-suspension-reasons/concepts/order"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-suspension-reasons/concepts/party-request"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-suspension-reasons/concepts/related-case-pending"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Suspension reasons of a clock"
+        },
+        {
+          "@language": "fr",
+          "@value": "Motifs de suspension d’un décompte"
+        }
+      ],
+      "skos:scopeNote": [
+        {
+          "@language": "en",
+          "@value": "Open list: a minor release can add concepts."
+        },
+        {
+          "@language": "fr",
+          "@value": "Liste ouverte : une version mineure peut ajouter des concepts."
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-suspension-reasons/concepts/accommodation",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "An accommodation of a participant needs more time."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un accommodement d’un participant demande plus de temps."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-suspension-reasons"
+      },
+      "skos:notation": "accommodation",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Accommodation"
+        },
+        {
+          "@language": "fr",
+          "@value": "Accommodement"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-suspension-reasons"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-suspension-reasons/concepts/consultation-pending",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The body waits for an opinion that it asked for."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’organisme attend un avis qu’il a demandé."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-suspension-reasons"
+      },
+      "skos:notation": "consultation-pending",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Consultation pending"
+        },
+        {
+          "@language": "fr",
+          "@value": "Consultation en cours"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-suspension-reasons"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-suspension-reasons/concepts/hearing-pending",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The clock waits for a hearing."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le décompte attend une audience."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-suspension-reasons"
+      },
+      "skos:notation": "hearing-pending",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Hearing pending"
+        },
+        {
+          "@language": "fr",
+          "@value": "Audience en attente"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-suspension-reasons"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-suspension-reasons/concepts/information-requested",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The body asked a participant for information."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’organisme a demandé des renseignements à un participant."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-suspension-reasons"
+      },
+      "skos:notation": "information-requested",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Information requested"
+        },
+        {
+          "@language": "fr",
+          "@value": "Renseignements demandés"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-suspension-reasons"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-suspension-reasons/concepts/order",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "An order of a body or a court suspended the clock."
+        },
+        {
+          "@language": "fr",
+          "@value": "Une ordonnance d’un organisme ou d’un tribunal a suspendu le décompte."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-suspension-reasons"
+      },
+      "skos:notation": "order",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Order"
+        },
+        {
+          "@language": "fr",
+          "@value": "Ordonnance"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-suspension-reasons"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-suspension-reasons/concepts/party-request",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A party asked for the suspension."
+        },
+        {
+          "@language": "fr",
+          "@value": "Une partie a demandé la suspension."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-suspension-reasons"
+      },
+      "skos:notation": "party-request",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Party request"
+        },
+        {
+          "@language": "fr",
+          "@value": "Demande d’une partie"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-suspension-reasons"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-suspension-reasons/concepts/related-case-pending",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The clock waits for an event in a linked case."
+        },
+        {
+          "@language": "fr",
+          "@value": "Le décompte attend un événement d’une affaire liée."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-suspension-reasons"
+      },
+      "skos:notation": "related-case-pending",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Related case pending"
+        },
+        {
+          "@language": "fr",
+          "@value": "Affaire liée en cours"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-suspension-reasons"
+      }
+    }
+  ]
+}

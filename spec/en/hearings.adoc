@@ -1,0 +1,112 @@
+= Hearings
+include::_fpsot-terms.adoc[]
+
+The Dutch case interfaces hold no hearing at all.
+The hearing service of the courts of England and Wales separates the request, the listing and what actually happened.
+It records each day, each party and whether that party attended.
+
+In Québec, the administrative tribunal sits in public, and keeps a sound recording of the debates.
+It may sit in camera for public order.
+This page keeps what happens at a hearing in the case.
+The time and place stay bookings of the appointments specification.
+
+== The hearing
+
+[[CAS-090]]
+*CAS-090.* Each hearing MUST be a `Hearing` of `model/case.yaml`, which names the cases that it hears.
+It holds its kind, its status, its format, its publicity, its sessions and its languages.
+The status MUST be `requested`, `scheduled`, `postponed`, `adjourned`, `held` or `cancelled`.
+The case type MUST name a hearing policy of its profiles, under CAS-092.
+The members of a panel MUST be participants in the role `member` or `decision-maker`.
+
+One hearing MAY hear several cases, as when a tribunal joins matters with the same issues.
+Each case keeps its own exhibits, visibility and clocks.
+
+[[CAS-091]]
+*CAS-091.* Each session that takes a room, a panel or a virtual service point MUST be a booking under APT-035.
+The session MUST name the booking, and MAY copy its instant, which APT-027 sets.
+A written hearing needs no booking.
+This release needs no change to the appointments specification.
+
+APT-032 then takes the room, the members and the interpreter in one atomic step.
+APT-095 notifies each person when the body moves or cancels a session.
+
+== Format and publicity
+
+[[CAS-092]]
+*CAS-092.* The format of a hearing MUST be one that the hearing policy of the profile allows.
+The formats come from the scheme `case-hearing-formats`: `in-person`, `video`, `telephone`, `written` and `hybrid`.
+When the policy names the role that chooses the format, the hearing MUST record the participant who chose it.
+When the body sets another format, it MUST record the override with its reason, its actor and its instant.
+
+The Social Security Tribunal of Canada lets the appellant choose the format.
+It may set another one for a full and fair hearing, for security or health, or in extraordinary circumstances.
+
+[[CAS-093]]
+*CAS-093.* A hearing MUST take the publicity that its policy gives by default.
+A hearing MUST NOT be private where the policy makes hearings public, unless an order in camera covers it.
+A hearing MUST NOT be public where the policy makes hearings private, unless a decision on record opens it.
+
+The federal immigration board holds its refugee proceedings in private by default, and most others in public.
+The default is data of the profile, and the exception is a record of the case.
+
+[[CAS-094]]
+*CAS-094.* Each confidentiality order MUST be a `ConfidentialityOrder`, with its kind, its scope, its ground, who ordered it and when.
+Its kind comes from the scheme `case-confidentiality-order-kinds`, and its ground from the profile.
+Its scope is the whole case, a hearing, an exhibit or the identity of a participant.
+When the policy says so, the decision MUST state each order, and the order MUST name that decision record.
+
+The Québec act on administrative justice asks that the decision state each order in camera or against publication.
+The decision service holds the text, and the order names the record.
+
+== Languages, attendance and records
+
+[[CAS-095]]
+*CAS-095.* A hearing MUST record its languages, and each interpretation for a participant.
+An interpretation holds the two languages, when someone asked for it, and whether it took place.
+When it took place, it MUST name the interpreter as a participant.
+
+Before a federal body that decides like a court, each party may use either official language, with interpretation on request.
+In Québec, any person may use French or English before the tribunals.
+Whether that covers administrative tribunals is a question for counsel.
+
+[[CAS-096]]
+*CAS-096.* Each held session MUST record, for each participant who had to attend, `present`, `absent` or `excused`.
+An absence MUST NOT have an effect of its own.
+Any effect that follows an absence MUST be a decision under DEC-040.
+
+APT-042 records a no-show for an appointment.
+A hearing differs, since the law may let the body go on without the party.
+That choice is a decision.
+
+[[CAS-097]]
+*CAS-097.* Each postponement or adjournment MUST record the session, the instant, who asked, the reason code and who decided.
+When a new session replaces it, the adjournment MUST name that session.
+
+[[CAS-098]]
+*CAS-098.* A recording, a transcript or the minutes of a hearing MUST be exhibits, with their digests.
+When the policy asks for a recording, a held hearing MUST name its recording or its transcript.
+
+The rules of the Québec administrative tribunal keep the debates on a sound recording.
+The minutes name who made it.
+Those rules are _to be verified_, since their page shows no date of currency.
+
+== References
+
+=== Informative
+
+* link:https://raw.githubusercontent.com/hmcts/hmc-cft-hearing-service/265310cb47e3617d432aba77956262f7e3de96d9/src/main/java/uk/gov/hmcts/reform/hmc/model/hearingactuals/HearingActual.java[Hearing management service, HearingActual.java], HM Courts and Tribunals Service, commit 265310c.
+* link:https://laws-lois.justice.gc.ca/eng/regulations/SOR-2022-255/FullText.html[Social Security Tribunal Regulations, 2022, SOR/2022-255], section 2, current to 2026-11-12. link:https://web.archive.org/web/20260510212049/https://laws-lois.justice.gc.ca/eng/regulations/SOR-2022-255/FullText.html[Archived copy of 2026-05-10, older than the text read]
+* link:https://laws-lois.justice.gc.ca/eng/acts/I-2.5/FullText.html[Immigration and Refugee Protection Act, S.C. 2001, c. 27], section 166, current to 2026-11-12. link:https://web.archive.org/web/20261201043459/https://laws-lois.justice.gc.ca/eng/acts/i-2.5/FullText.html[Archived copy]
+* link:https://laws-lois.justice.gc.ca/eng/acts/O-3.01/FullText.html[Official Languages Act, R.S.C. 1985, c. 31 (4th Supp.)], sections 3, 14 and 15, current to 2026-11-12. link:https://web.archive.org/web/20261204033516/https://laws-lois.justice.gc.ca/eng/acts/o-3.01/FullText.html[Archived copy]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Loi sur la justice administrative, RLRQ, c. J-3], articles 10, 118, 131 and 151, current to 2026-10-15. link:https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Archived copy of 2025-11-07, older than the text read]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11[Charte de la langue française, RLRQ, c. C-11], article 7, current to 2026-10-15. link:https://web.archive.org/web/20261104193630/https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11[Archived copy]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/rc/J-3,%20r.%203[Règles de procédure du Tribunal administratif du Québec, RLRQ, c. J-3, r. 3], articles 31 and 32, to be verified. link:https://web.archive.org/web/20251012114839/https://www.legisquebec.gouv.qc.ca/fr/document/rc/J-3,%20r.%203[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |Unreleased |First version.
+|===

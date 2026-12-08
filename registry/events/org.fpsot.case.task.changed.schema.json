@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fpsot.org/schemas/case/events/org.fpsot.case.task.changed.schema.json",
+  "$comment": "SPDX-License-Identifier: Community-Spec-1.0. FPSOT case event data (CAS-121). The data holds identifiers, codes and instants only, never a party id, a reference number, a name, an address, a staff name or the outcome of a decision. A consumer reads the record by its id, with its own authority. The CloudEvents attributes follow API-101, and the subject is the id of the case.",
+  "title": "org.fpsot.case.task.changed",
+  "description": "A task of a case moved to another state (CAS-080, CAS-121).",
+  "type": "object",
+  "required": [
+    "caseId",
+    "taskId",
+    "taskType",
+    "to",
+    "at",
+    "actor"
+  ],
+  "properties": {
+    "caseId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The case (CAS-030)."
+    },
+    "taskId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The task (CAS-080)."
+    },
+    "taskType": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "The task type (CAS-080)."
+    },
+    "to": {
+      "type": "string",
+      "enum": [
+        "open",
+        "in-progress",
+        "completed",
+        "cancelled"
+      ],
+      "description": "The new state (CAS-080)."
+    },
+    "at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$",
+      "description": "When (CAS-080)."
+    },
+    "actor": {
+      "type": "object",
+      "required": [
+        "actorId",
+        "role"
+      ],
+      "properties": {
+        "actorId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._~-]+$",
+          "description": "The account that acted, by an opaque id, never a name (IAM-057)."
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "applicant",
+            "representative",
+            "staff",
+            "service"
+          ],
+          "description": "The role of the actor under APP-071."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Who acted: an opaque account id and a role, no personal data (CAS-112, CAS-121)."
+    }
+  },
+  "additionalProperties": false
+}

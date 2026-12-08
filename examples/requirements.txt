@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0
+# The packages that examples/check-examples.py needs. Pinned with hashes;
+# CI installs with --require-hashes. The PyYAML wheel hash is for CPython 3.14 on Linux x86-64.
+# tzdata 2026.6 holds release 2026f of the time zone database, the release that the fixtures
+# record (DAT-033); the check reads its zones from this package when it is installed.
+PyYAML==6.0.3 \
+    --hash=sha256:c458b6d084f9b935061bc36216e8a69a7e293a2f1e68bf956dcd9e6cbcd143f5 \
+    --hash=sha256:d76623373421df22fb4cf8817020cbb7ef15c725b9d5e45f17e189bfc384190f
+tzdata==2026.6 \
+    --hash=sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec \
+    --hash=sha256:85d2cd9c09f81f0bb29db27759fc83af4f1e620efb814f8c5bf8b4cc4feece6d

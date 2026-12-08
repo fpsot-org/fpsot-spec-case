@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fpsot.org/schemas/case/events/org.fpsot.case.case.flagged.schema.json",
+  "$comment": "SPDX-License-Identifier: Community-Spec-1.0. FPSOT case event data (CAS-121). The data holds identifiers, codes and instants only, never a party id, a reference number, a name, an address, a staff name or the outcome of a decision. A consumer reads the record by its id, with its own authority. The CloudEvents attributes follow API-101, and the subject is the id of the case.",
+  "title": "org.fpsot.case.case.flagged",
+  "description": "A flag of a case was raised or cleared (CAS-038, CAS-121).",
+  "type": "object",
+  "required": [
+    "caseId",
+    "flag",
+    "action",
+    "at",
+    "actor"
+  ],
+  "properties": {
+    "caseId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "description": "The case (CAS-030)."
+    },
+    "flag": {
+      "type": "string",
+      "enum": [
+        "stalled",
+        "urgent"
+      ],
+      "description": "The flag (CAS-038)."
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "raised",
+        "cleared"
+      ],
+      "description": "What happened to the flag (CAS-038)."
+    },
+    "at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$",
+      "description": "When (CAS-038)."
+    },
+    "actor": {
+      "type": "object",
+      "required": [
+        "actorId",
+        "role"
+      ],
+      "properties": {
+        "actorId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._~-]+$",
+          "description": "The account that acted, by an opaque id, never a name (IAM-057)."
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "applicant",
+            "representative",
+            "staff",
+            "service"
+          ],
+          "description": "The role of the actor under APP-071."
+        }
+      },
+      "additionalProperties": false,
+      "description": "Who acted: an opaque account id and a role, no personal data (CAS-112, CAS-121)."
+    }
+  },
+  "additionalProperties": false
+}

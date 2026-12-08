@@ -1,0 +1,130 @@
+= Interfaces, events and conformance
+include::_fpsot-terms.adoc[]
+
+A body may change its case product, its engine or its portal, and keep its cases.
+This page sets the interface of a case service, its events and its handoffs to other specifications.
+It also sets the statistics and the fixtures that prove them.
+
+== Interfaces
+
+[[CAS-120]]
+*CAS-120.* An interface MUST create each case and each move with `POST`.
+The same holds for each link, exhibit, task and hearing.
+It MUST accept an `Idempotency-Key` on each, under API-060 to API-063.
+A change to a case MUST carry `If-Match` with its last entity tag, under API-008 and API-009.
+A closure, a withdrawal or an end of a link MUST be a new record, never a `DELETE`.
+A search on personal information MUST use `POST`, under API-049.
+
+A closure as a record keeps its instant, its actor and its reason.
+A `DELETE` would erase that trace.
+
+== Events
+
+[[CAS-121]]
+*CAS-121.* The service MUST send the events of this table as CloudEvents, under API-100 to API-104.
+The data of each type MUST follow its JSON Schema in `registry/events/`, under API-103.
+The `subject` of each event MUST be the id of the case.
+
+The data MUST hold ids, codes and instants only.
+It MUST NOT hold a party id, a reference number, a name or an address.
+It MUST NOT hold a staff name or the outcome of a decision.
+
+The data of each event MUST name its actor by an opaque id under OBS-092.
+It MUST also give the role of the actor, under APP-071.
+Each event MUST also be a business event under OBS-070, whose main object is the case, under OBS-079.
+The business event MUST carry the same actor in `org.fpsot.actor.id` and `org.fpsot.actor.role`, the attributes of OBS-027.
+
+[cols="2,3",options="header"]
+|===
+|Type |When
+|`org.fpsot.case.case.changed` |A case opens, moves to another state, or moves to another version of its case type, under CAS-023 and CAS-032.
+|`org.fpsot.case.case.flagged` |A flag is raised or cleared, under CAS-038.
+|`org.fpsot.case.owner.changed` |The owner changes, under CAS-037.
+|`org.fpsot.case.participant.changed` |A participant joins the case, or its role changes or ends, under CAS-050 to CAS-053.
+|`org.fpsot.case.assignment.refused` |The service refuses to give a person a role on the case, under CAS-055 and CAS-056.
+|`org.fpsot.case.recusal.changed` |A recusal is declared, requested or decided, under CAS-054.
+|`org.fpsot.case.accommodation.changed` |An accommodation is requested or decided, under CAS-057.
+|`org.fpsot.case.clock.changed` |A clock starts, stops, is suspended, resumes or gets a new date, under CAS-060 to CAS-064.
+|`org.fpsot.case.clock.expired` |A clock expires, with the effect of its profile, under CAS-065.
+|`org.fpsot.case.notice-of-intent.changed` |A notice of intent is sent, gets a response or is waived, under CAS-066.
+|`org.fpsot.case.exhibit.changed` |An exhibit is added, gets a version or a rendition, or someone discloses, excludes or promotes it.
+|`org.fpsot.case.task.changed` |A task opens or moves, under CAS-080.
+|`org.fpsot.case.hearing.changed` |A hearing or one of its sessions changes status, under CAS-090 and CAS-097.
+|`org.fpsot.case.order.changed` |A confidentiality order is made, changed or ended, under CAS-094.
+|`org.fpsot.case.case-link.created` |A link to another case appears, under CAS-100.
+|`org.fpsot.case.case-link.ended` |A later link ends a link, which stays on record, under CAS-100.
+|`org.fpsot.case.batch-review.opened` |A batch review finds the case and opens its review task, under CAS-106.
+|`org.fpsot.case.decision.linked` |A decision record links to the case, under CAS-033.
+|`org.fpsot.case.hold.changed` |A hold is placed or released, under CAS-115.
+|===
+
+A consumer reads the case by its id, with its own authority.
+An export for process mining follows OBS-086 and OBS-087.
+It links the case, the application, the booking and the decision record.
+
+== Handoffs
+
+[[CAS-122]]
+*CAS-122.* A case service MUST hand each record to the specification that owns it.
+A decision goes to the decision service under DEC-040, and a fee to a fee order under FEE-040.
+A remission rests on its own decision record, under FEE-064.
+
+A session goes to a booking under APT-035.
+An order of a tribunal that changes a register goes to a filing under REG-028.
+The case service MUST NOT set the result of a decision.
+It MUST NOT set the payment status of a fee order or the status of a booking either.
+
+== Statistics
+
+[[CAS-123]]
+*CAS-123.* A {term-deploying-body} SHOULD publish, for each case type, at least each quarter, these indicators.
+
+* The inflow of new cases.
+* The closures, by closure reason.
+* The count of open cases, and their age.
+* The time from the opening to the first act of staff.
+* The share of cases within each service standard of CAS-024.
+
+The business events of OBS-070 to OBS-079 carry the data, and a service stores nothing new for them.
+The Social Security Tribunal of Canada publishes its standards each quarter.
+The Civil Resolution Tribunal of British Columbia publishes its closures by reason each month.
+
+== Fixtures
+
+[[CAS-124]]
+*CAS-124.* A conformance suite MUST hold a case type, the cases and their participants and clocks.
+It MUST hold the exhibits, the tasks, the hearings and the links too.
+It MUST also hold scenarios in English and in French, under TST-020 to TST-036.
+Each scenario MUST state its dates, its states and its references.
+A producer SHOULD test each event against the schema of its type, under TST-043.
+
+The folder `examples/` holds the first such fixtures, and `examples/test-examples.sh` checks that the check rejects broken copies.
+
+[[CAS-125]]
+*CAS-125.* Fixtures, examples and tests MUST use synthetic data only, under TST-050.
+Persons, accounts, references and bodies MUST be fictional.
+Domains MUST be those that standards reserve for documentation.
+
+[[CAS-126]]
+*CAS-126.* A service MAY offer an adapter to the Dutch ZGW interfaces or to the Workflow building block of GovStack.
+Such an adapter MUST map each requirement that it claims to a rule of this specification.
+
+[[CAS-127]]
+*CAS-127.* A case service or a front end that replaces another MUST pass the same suite, under TST-045.
+
+A body can then change its supplier without a change to its cases.
+
+== References
+
+=== Informative
+
+* link:https://www.sst-tss.gc.ca/en/our-work-our-people/service-standards-results[Service standards results], Social Security Tribunal of Canada, read 2026-12-07. link:https://web.archive.org/web/20260713151712/https://www.sst-tss.gc.ca/en/our-work-our-people/service-standards-results[Archived copy of 2026-07-13, older than the text read]
+* link:https://civilresolutionbc.ca/blog/crt-key-statistics-october-2025/[CRT key statistics, October 2025], Civil Resolution Tribunal of British Columbia. link:https://web.archive.org/web/20260412054002/https://civilresolutionbc.ca/blog/crt-key-statistics-october-2025/[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |Unreleased |First version.
+|===

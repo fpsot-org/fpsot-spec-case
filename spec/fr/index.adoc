@@ -1,8 +1,216 @@
 = Spécification FPSOT sur le traitement des affaires
 include::_fpsot-terms.adoc[]
 
-Remplacez cette page par le texte normatif de la spécification.
-Commencez par la portée, puis les classes de conformité, puis les exigences.
+Cette spécification fixe ce qu’un logiciel doit consigner et prouver pendant qu’un organisme public traite une affaire.
+Une affaire est ce que l’organisme traite jusqu’à sa fermeture, quelle qu’en soit l’origine.
+Une demande, l’initiative de l’organisme, un renvoi, une plainte ou un recours peut en ouvrir une.
+Les règles visent le type d’affaire et l’affaire, avec ses états, son titulaire et sa fermeture.
+Elles visent les participants, les décomptes, les pièces, les tâches, les audiences et les liens entre affaires.
+L’accès, la confidentialité et la conservation complètent la liste.
+
+Les règles laissent aux profils juridictionnels chaque valeur et chaque règle qu’une loi fixe.
+
+La recherche a comparé le traitement des affaires au Canada, au Québec et en France.
+Au fédéral, l’équité procédurale vient de la common law.
+Le Québec l’inscrit dans la Loi sur la justice administrative, et la France dans un code.
+
+La France fait du silence d’un organisme une décision après deux mois.
+Aucune loi générale au Canada ne le fait.
+Certaines lois de programme le font, comme les lois fédérales sur l’accès.
+Pourtant, les vérificateurs, les ombudsmans et les enquêtes des trois décrivent les mêmes échecs.
+Un dossier attend sans que personne n’en réponde, ou un décompte s’arrête en silence.
+Une partie ne voit jamais la preuve qui tranche l’affaire, ou une opposition retourne au premier évaluateur.
+
+Les règles reposent donc sur quelques données qui fonctionnent sous toute loi.
+
+* Le type d’affaire : un artefact versionné de l’organisme, qui déclare en données son régime, ses décomptes et ses rôles.
+Il déclare aussi ses types de décision.
+* L’affaire : un objet pour des parties nommées, avec ses états, son titulaire unique, ses fermetures et un numéro.
+* Le décompte : celui de la spécification sur les demandes, avec une portée, un débiteur et un fondement juridique.
+Il porte aussi un effet à l’expiration.
+* La pièce : une référence avec sa provenance, ses versions, ses versions dérivées et un journal de chaque communication.
+* L’audience : son contenu, alors que son heure et son lieu restent des rendez-vous de la spécification sur les rendez-vous.
+* Le lien : un lien typé qui fait de chaque révision ou recours une nouvelle affaire.
+
+Les décisions relèvent de la spécification sur les décisions, et la réception de la spécification sur les demandes.
+Les rendez-vous relèvent de la spécification sur les rendez-vous, et l’argent de la spécification sur les frais.
+Les règles réutilisent les autres spécifications de la {abbr-fpsot-first} et n’en redéfinissent aucun élément.
+
+== Portée
+
+[[CAS-001]]
+*CAS-001.* Ces règles visent les logiciels qui tiennent les affaires d’un organisme public, dans tout domaine et par tout canal.
+Un système DOIT les appliquer à chaque affaire et à chaque type d’affaire qu’il tient.
+Il DOIT aussi les appliquer aux participants, aux décomptes, aux pièces et aux tâches de chaque affaire.
+Il en va de même pour ses audiences et ses liens.
+
+Les moteurs de flux de travail, les notations de processus et les générateurs de formulaires sont hors de portée.
+La décision avec ses motifs et son avis l’est aussi, comme la réception, les rendez-vous et l’argent.
+Le calendrier de conservation lui-même l’est aussi.
+Le transfert d’une affaire entre organismes, le dépôt auprès des tribunaux et le magasin de documents le sont aussi.
+La répartition du travail entre les membres du personnel l’est aussi, au-delà du titulaire et de l’assigné d’une tâche.
+
+La spécification commence là où la réception remet un dossier, ou là où un organisme ouvre une affaire de lui-même.
+Elle s’arrête à la fermeture de l’affaire, et garde ensuite ce que les règles de conservation exigent.
+Les règles disent « affaire » pour la donnée d’un objet traité.
+Elles disent « partie » pour chaque personne ou organisme que l’affaire concerne.
+
+== Rôles et classes de conformité
+
+[[CAS-002]]
+*CAS-002.* Chaque partie qui déclare sa conformité DOIT indiquer chaque {term-conformance-class} qu’elle déclare, parmi les quatre de ce tableau.
+Une partie peut en déclarer plus d’une.
+
+[cols="1,2,3",options="header"]
+|===
+|Classe |Qui la déclare |Règles
+|`case-service` |Un service qui tient les affaires, les types d’affaire, les participants, les décomptes, les pièces, les tâches, les audiences et les liens |Les règles de chaque page, sauf celles qui ne visent qu’une interface utilisateur, un profil ou un exploitant
+|`front-end` |Un écran du personnel, un portail d’une partie ou une borne |CAS-041, CAS-042, CAS-057, CAS-073, CAS-095 et CAS-110
+|`profile` |L’auteur d’un profil juridictionnel ou d’un type d’affaire |CAS-010 à CAS-014 et CAS-020 à CAS-024
+|`operator` |Un {term-deploying-body} qui traite les affaires de ses programmes |CAS-003, CAS-020, CAS-037, CAS-054, CAS-056, CAS-106, CAS-114 à CAS-116 et CAS-123
+|===
+
+Une règle de plusieurs classes lie chaque classe pour les phrases qui nomment ce que fait cette classe.
+Une règle énumérée pour une autre classe lie quand même la classe `case-service` pour ses phrases sur le service.
+
+Un acheteur peut alors demander à chaque fournisseur la classe qu’il livre.
+Un fournisseur de portail peut déclarer sa classe sans le reste du service de traitement des affaires.
+
+== Statut juridique
+
+[[CAS-003]]
+*CAS-003.* Une déclaration de conformité NE DOIT PAS affirmer qu’une affaire, un décompte ou une audience respecte une loi.
+Elle NE DOIT PAS non plus le laisser entendre.
+La conformité montre que le logiciel garde les données que plusieurs lois exigent.
+Seul l’organisme, avec ses conseillers juridiques, peut dire ce que sa loi exige.
+
+Cette spécification énonce la pratique de la {abbr-fpsot}, et elle ne constitue pas un avis juridique.
+Les faits propres à chaque administration figurent dans les fichiers de profil et les données comparatives, jamais dans une règle.
+Les questions juridiques figurent à la page xref:questions-for-counsel.adoc[Questions pour les conseillers juridiques].
+
+Un texte juridique que la recherche n’a pas lu à sa source porte la mention _à vérifier_.
+La recherche a lu les textes fédéraux et québécois à leur source.
+Elle n’a lu les codes français que dans des reproductions de données de Légifrance.
+Chaque article français est donc _à vérifier_.
+
+== Responsables des éléments
+
+[[CAS-004]]
+*CAS-004.* Une mise en œuvre DOIT prendre chaque élément de ce tableau de la spécification qui en est responsable.
+Elle NE DOIT PAS définir le sien.
+
+[cols="2,3",options="header"]
+|===
+|Élément |Responsable et règles
+|Instants, dates, durées, intervalles, fuseaux horaires, identifiants, texte multilingue |Types de données : DAT-004 à DAT-006, DAT-010, DAT-014, DAT-015, DAT-020 à DAT-024, DAT-030 à DAT-034, DAT-060 à DAT-067
+|Parties, rôles des parties, périodes, historique et extensions |Modèles de données : DMO-021 à DMO-023, DMO-030, DMO-031, DMO-040 à DMO-047, DMO-050 à DMO-056
+|Réception, numéros de référence, demandes de renseignements, décomptes et calendriers, pièces jointes, représentation, projection d’état, canaux et transmissions |Demandes : APP-012, APP-013, APP-030 à APP-032, APP-037, APP-045, APP-046, APP-050 à APP-057, APP-062 à APP-065, APP-070 à APP-074, APP-080 à APP-088, APP-090, APP-091, APP-095, APP-101
+|Types de décision, enregistrements de décision, sources juridiques, avis et étapes de révision |Décisions : DEC-010, DEC-024, DEC-031, DEC-040 à DEC-046, DEC-057, DEC-060 à DEC-064, DEC-071 à DEC-073
+|L’heure et le lieu d’une audience |Rendez-vous : APT-020, APT-021, APT-027, APT-032, APT-034 à APT-037, APT-039, APT-074 à APT-077, APT-095
+|Catégories de visibilité, ordonnances comme déclarations, catégories de conservation, destruction et traces de destruction |Registres : REG-028, REG-070, REG-074, REG-090, REG-093 à REG-096
+|Demandes de paiement et remises |Frais : FEE-040, FEE-064
+|Cachets, preuves et destruction des données scellées |Données signées : LOG-010, LOG-013, LOG-019, LOG-050 à LOG-052, LOG-080 à LOG-082
+|Autorisation, représentation et audit des accès |Identité : IAM-050, IAM-051, IAM-057, IAM-061 à IAM-064, IAM-090 à IAM-092
+|Événements d’accès, événements d’affaires, exploration de processus, conservation et préservation de la preuve |Observabilité : OBS-042, OBS-070 à OBS-079, OBS-086, OBS-087, OBS-095, OBS-100 à OBS-104
+|Schémas de concepts et leurs correspondances |Vocabulaires : VOC-001 à VOC-005, VOC-030 à VOC-037, VOC-040 à VOC-042, VOC-050 à VOC-052, VOC-060 à VOC-063
+|Collections, idempotence, concurrence, sécurité et événements |API REST : API-008, API-009, API-040 à API-049, API-060 à API-063, API-092, API-093, API-100 à API-104
+|Scénarios, suites de conformité et données synthétiques |Essais : TST-020 à TST-036, TST-043 à TST-045, TST-050
+|===
+
+Le modèle de `model/case.yaml` importe des copies inchangées de cinq modèles.
+Ce sont ceux des types de données, des décisions, des parties, des demandes et des rendez-vous.
+Il n’ajoute que ce qu’aucune autre spécification ne définit, comme l’affaire, la pièce et l’audience.
+
+== Versions et essais de conformité
+
+[[CAS-005]]
+*CAS-005.* Une mise en œuvre DOIT suivre les versions des autres spécifications et des normes externes que cette page énumère.
+Elle PEUT suivre une version ultérieure de la même norme quand les éléments qu’elle emploie gardent leur sens.
+Une affaire peut durer des années, et un réviseur doit savoir quel texte s’appliquait à chaque étape.
+
+[[CAS-006]]
+*CAS-006.* Une suite de conformité de cette spécification DOIT vérifier la sortie d’une mise en œuvre, selon TST-044.
+La sortie comprend les types d’affaire, les affaires, les participants et les décomptes.
+Elle comprend aussi les pièces, les tâches, les audiences et les liens.
+Elle comprend enfin les projections, les événements et les profils.
+La suite NE DOIT PAS avoir besoin du code source de la mise en œuvre.
+
+Les dossiers `model/`, `profiles/`, `vocabularies/`, `registry/` et `examples/` contiennent les premières données d’essai.
+Le script `examples/check-examples.py` les vérifie.
+
+== Parties
+
+Les règles forment onze parties, suivies de deux pages informatives.
+
+* xref:profiles.adoc[Profils juridictionnels] fixe les fichiers de profil, avec leurs sources, leurs calendriers et leurs valeurs par défaut.
+* xref:case-types.adoc[Types d’affaire] fixe le type d’affaire d’un organisme comme artefact versionné, avec son régime et ses normes de service.
+* xref:cases-and-states.adoc[Affaires et états] fixe l’affaire, ses états, son titulaire, sa fermeture, sa réouverture et ce qu’une partie voit.
+* xref:participants.adoc[Participants] fixe les rôles, la représentation, la récusation, la révision indépendante et l’accommodement.
+* xref:clocks-and-deadlines.adoc[Décomptes et échéances] fixe les décomptes, la suspension, la prolongation, l’expiration et le préavis.
+* xref:exhibits.adoc[Pièces] fixe la provenance, les versions, la communication, le caviardage, la preuve retenue et l’exclusion.
+* xref:tasks.adoc[Tâches] fixe la tâche, les tâches discrétionnaires, les consultations et les moteurs de flux de travail.
+* xref:hearings.adoc[Audiences] fixe l’audience, ses séances, sa publicité, ses ordonnances, ses langues et les présences.
+* xref:case-links.adoc[Liens entre affaires] fixe les révisions et les recours, les jonctions, les doublons et les révisions en lot.
+* xref:access-and-retention.adoc[Accès, confidentialité et conservation] fixe l’autorisation, les événements d’accès, la confidentialité, la préservation et la destruction.
+* xref:conformance.adoc[Interfaces, événements et conformité] fixe les interfaces, les événements, les transmissions, les statistiques et les données d’essai.
+* xref:alignment.adoc[Correspondance avec d’autres normes] est informative.
+Elle établit la correspondance avec les interfaces ZGW néerlandaises, CMMN et le service d’audiences des tribunaux anglais.
+Elle l’établit aussi avec d’autres modèles.
+* xref:questions-for-counsel.adoc[Questions pour les conseillers juridiques] est informative, et énumère les points juridiques qu’un avocat doit régler.
+
+== Spécifications liées
+
+Cette spécification s’appuie sur d’autres spécifications de la {abbr-fpsot}, et cite leurs règles par numéro.
+
+* La spécification sur les demandes fixe le numéro de référence selon APP-045 et APP-046.
+Elle fixe les décomptes et les calendriers selon APP-054 et APP-055.
+Elle fixe les demandes de renseignements selon APP-050 à APP-053, et la représentation selon APP-070 à APP-074.
+Elle fixe aussi la projection d’état selon APP-080 à APP-083, et les transmissions selon APP-101.
+* La spécification sur les décisions fixe le type de décision selon DEC-010 et l’enregistrement de décision selon DEC-040.
+Elle fixe l’avis et ses voies de recours selon DEC-057, et les étapes de révision selon DEC-060 à DEC-064.
+* La spécification sur les rendez-vous fixe le rendez-vous selon APT-035, qui porte l’heure et le lieu d’une audience.
+* La spécification sur les registres fixe les catégories de visibilité selon REG-070, et la trace de destruction selon REG-094.
+* La spécification sur l’identité fixe l’autorisation selon IAM-050 et IAM-051, et la représentation selon IAM-061 à IAM-064.
+* La spécification sur l’observabilité fixe l’événement d’accès selon OBS-042, et les événements d’affaires selon OBS-070 à OBS-079.
+Elle fixe la préservation de la preuve selon OBS-103.
+* La spécification sur les données signées fixe les cachets selon LOG-010 et la destruction selon LOG-081.
+* La spécification sur les vocabulaires fixe les schémas de concepts selon VOC-001 à VOC-005 et VOC-030 à VOC-037.
+Elle fixe leurs fichiers selon VOC-050 à VOC-052.
+* La spécification sur les API REST fixe l’idempotence selon API-060 à API-063, et les événements selon API-100 à API-104.
+* La spécification sur le nommage fixe les noms des champs, des événements et des codes, selon NAM-010, NAM-050 et NAM-060.
+
+Cette version cite ces versions des autres spécifications.
+
+* Demandes v0.2.0, rendez-vous v0.1.0, décisions v0.2.0, types de données v0.1.2 et modèles de données v0.1.1.
+Elle importe leurs modèles.
+Demandes v0.2.0 ajoute le genre de transmission `case` à APP-101. Le modèle importe encore demandes v0.1.1, comme le modèle des rendez-vous, et change avec lui.
+* Registres v0.1.0, frais v0.1.0, données signées v0.1.1 et identité v0.1.0.
+* Observabilité v0.1.1, vocabulaires v0.1.0, API REST v0.2.0 et essais v0.1.1.
+* Rédaction v0.2.13, nommage v0.5.2 et documentation v0.3.1.
+Elle suit leurs règles.
+
+== Exemples
+
+Le dossier `examples/` contient huit exemples synthétiques sous les profils `ca-federal` et `ca-qc`, et un profil de comparaison.
+Chaque personne, numéro, organisme et programme qu’il contient est fictif, sauf les textes de loi que citent les profils.
+
+* `license-cancellation/` contient un permis d’embarcation de plaisance que l’organisme annule après un préavis.
+Le titulaire du permis a 30 jours pour présenter ses observations.
+* `application-case/` contient une affaire qu’une demande a ouverte, et une demande de renseignements qui suspend son décompte.
+L’affaire renvoie au décompte du dossier.
+* `tribunal-hearing/` contient une audience de deux séances, avec interprétation, une ordonnance de huis clos et un enregistrement sonore.
+Il contient aussi un ajournement et une récusation.
+* `revision-case/` contient une affaire de révision liée à son affaire d’origine.
+Le membre qui a tranché l’affaire d’origine y est refusé à l’affectation.
+* `french-silence-clock/` contient un décompte dont l’expiration vaut acceptation implicite, sous un profil de comparaison.
+* `redacted-exhibit/` contient une pièce caviardée communiquée à un tiers, et une préservation qui bloque l’élimination.
+* `batch-review/` contient trois affaires qu’une version de règles fautive a touchées, chacune avec sa tâche de révision.
+Chaque affaire tranchée reçoit une nouvelle affaire de révision.
+* `stalled-case/` contient des affaires signalées en souffrance, et un changement de titulaire qui met fin à cette situation.
+L’une d’elles attend la réponse à une demande de renseignements.
+* `features/` contient les scénarios en anglais et en français.
+
+Le script `examples/test-examples.sh` vérifie que `examples/check-examples.py` rejette des copies altérées de ces fichiers.
 
 == Conformité
 
@@ -11,35 +219,30 @@ ____
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 (link:https://www.rfc-editor.org/info/rfc2119[RFC 2119], link:https://www.rfc-editor.org/info/rfc8174[RFC 8174]) when, and only when, they appear in all capitals, as shown here.
 ____
 
-Les mots clés suivent l'exigence WRT-010 de la spécification de rédaction de la {abbr-fpsot-first}.
-La version française emploie les mots clés français de l'exigence WRT-011.
+Les mots clés suivent l’exigence WRT-010 de la spécification de rédaction de la {abbr-fpsot}.
+La version française emploie les mots clés français de l’exigence WRT-011.
 
-== Exigences
+== Normes
 
-Donnez à chaque exigence une ancre avec son identifiant, juste au-dessus de son paragraphe.
-L'ancre ressemble à `+[[XYZ-001]]+`.
-L'exemple ci-dessous montre la forme. Remplacez-le par la première exigence.
-
-[[TPL-001]]
-*TPL-001.* Un énoncé normatif DOIT employer un des mots clés du {abbr-bcp-first} 14, en majuscules.
-Le mot clé donne sa force à la règle.
+Les règles résument les normes externes dans leurs propres mots et n’en reprennent aucun texte.
+Le modèle suit link:https://linkml.io/linkml/[LinkML], et les événements suivent les versions que fixe la spécification sur les API REST.
+Les schémas de concepts de `vocabularies/` suivent les versions que fixe la spécification sur les vocabulaires.
 
 == Références
-
-Donnez ici chaque source externe que cite cette page, avec la même adresse que son lien dans le texte.
-Chaque entrée donne le titre, l'éditeur, la version, la date et une copie archivée.
 
 === Références normatives
 
 * link:https://www.rfc-editor.org/info/rfc2119[RFC 2119, Key words for use in RFCs to Indicate Requirement Levels], IETF, BCP 14, 1997-03. link:https://web.archive.org/web/20261103005705/https://www.rfc-editor.org/info/rfc2119/[Copie archivée]
 * link:https://www.rfc-editor.org/info/rfc8174[RFC 8174, Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words], IETF, BCP 14, 2017-05. link:https://web.archive.org/web/20261103005743/https://www.rfc-editor.org/info/rfc8174/[Copie archivée]
 
-== Historique du document
+=== Références informatives
 
-Ajoutez une ligne pour chaque version qui modifie cette page.
+* link:https://linkml.io/linkml/[Documentation de LinkML], Linked Data Modeling Language. link:https://web.archive.org/web/20261107221213/https://linkml.io/linkml/[Copie archivée]
+
+== Historique du document
 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.1.0 |2026-11-03 |Première version.
+|0.1.0 |Non publiée |Première version.
 |===

@@ -1,0 +1,90 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme case-confidentiality-order-kinds of the FPSOT case specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; case-confidentiality-order-kinds.jsonld and case-confidentiality-order-kinds.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/anonymized-publication> a skos:Concept ;
+    skos:definition "A publication leaves out what would identify a person."@en,
+        "Une publication omet ce qui permettrait d’identifier une personne."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-confidentiality-order-kinds> ;
+    skos:notation "anonymized-publication" ;
+    skos:prefLabel "Anonymized publication"@en,
+        "Publication anonymisée"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-confidentiality-order-kinds> .
+
+<https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/in-camera> a skos:Concept ;
+    skos:definition "A hearing or part of it takes place without the public."@en,
+        "Une audience ou une partie de celle-ci se tient sans le public."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-confidentiality-order-kinds> ;
+    skos:notation "in-camera" ;
+    skos:prefLabel "In camera"@en,
+        "Huis clos"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-confidentiality-order-kinds> .
+
+<https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/non-broadcast> a skos:Concept ;
+    skos:definition "Nobody may broadcast what the order names."@en,
+        "Personne ne peut diffuser ce que l’ordonnance désigne."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-confidentiality-order-kinds> ;
+    skos:notation "non-broadcast" ;
+    skos:prefLabel "Non-broadcast"@en,
+        "Non-diffusion"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-confidentiality-order-kinds> .
+
+<https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/non-disclosure> a skos:Concept ;
+    skos:definition "Some participants may not receive what the order names."@en,
+        "Certains participants ne peuvent recevoir ce que l’ordonnance désigne."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-confidentiality-order-kinds> ;
+    skos:notation "non-disclosure" ;
+    skos:prefLabel "Non-disclosure"@en,
+        "Non-divulgation"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-confidentiality-order-kinds> .
+
+<https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/non-publication> a skos:Concept ;
+    skos:definition "Nobody may publish what the order names."@en,
+        "Personne ne peut publier ce que l’ordonnance désigne."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-confidentiality-order-kinds> ;
+    skos:notation "non-publication" ;
+    skos:prefLabel "Non-publication"@en,
+        "Non-publication"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-confidentiality-order-kinds> .
+
+<https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/restricted-record> a skos:Concept ;
+    skos:definition "Access to the record or to part of it is restricted."@en,
+        "L’accès au dossier ou à une partie de celui-ci est restreint."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-confidentiality-order-kinds> ;
+    skos:notation "restricted-record" ;
+    skos:prefLabel "Restricted record"@en,
+        "Dossier à accès restreint"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-confidentiality-order-kinds> .
+
+<https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/sealed-exhibit> a skos:Concept ;
+    skos:definition "An exhibit stays sealed."@en,
+        "Une pièce reste scellée."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-confidentiality-order-kinds> ;
+    skos:notation "sealed-exhibit" ;
+    skos:prefLabel "Sealed exhibit"@en,
+        "Pièce scellée"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-confidentiality-order-kinds> .
+
+<https://fpsot.org/vocabularies/case-confidentiality-order-kinds> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-08"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "What a confidentiality order of a case restricts (CAS-094)."@en,
+        "Ce que restreint une ordonnance de confidentialité d’une affaire (CAS-094)."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/anonymized-publication>,
+        <https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/in-camera>,
+        <https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/non-broadcast>,
+        <https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/non-disclosure>,
+        <https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/non-publication>,
+        <https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/restricted-record>,
+        <https://fpsot.org/vocabularies/case-confidentiality-order-kinds/concepts/sealed-exhibit> ;
+    skos:prefLabel "Kinds of confidentiality orders"@en,
+        "Genres d’ordonnances de confidentialité"@fr ;
+    skos:scopeNote "Open list: a minor release can add concepts."@en,
+        "Liste ouverte : une version mineure peut ajouter des concepts."@fr .
+

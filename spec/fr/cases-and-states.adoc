@@ -1,0 +1,227 @@
+= Affaires et états
+include::_fpsot-terms.adoc[]
+
+En 2023, le vérificateur général du Canada a relevé des demandes de réfugiés qui attendaient 15 à 20 mois.
+Ce délai précédait même leur premier examen.
+L’enquête néerlandaise sur les allocations de garde d’enfants a constaté que des oppositions restaient longtemps sans suite.
+
+Un dossier perdu dans un système moderne est rarement un objet perdu.
+C’est une affaire sans titulaire, sans prochaine tâche et sans décompte en cours.
+Cette page fixe l’affaire, ses états, son titulaire, sa fermeture et sa réouverture.
+Elle fixe aussi ce qu’une partie en voit.
+
+image::../../diagrams/case-lifecycle-fr.svg["Diagramme d’états d’une affaire : une affaire s’ouvre, passe en traitement, peut être suspendue puis reprise, attend une décision, n’est tranchée que par un enregistrement de décision, et se ferme avec un motif codé et un avis; une affaire fermée peut rouvrir avec un motif, et garde sa fermeture antérieure. Le tableau de CAS-032 énumère chaque transition."]
+
+== L’affaire
+
+[[CAS-030]]
+*CAS-030.* Chaque affaire DOIT être une donnée de la classe `Case` de `model/case.yaml`.
+Elle DOIT contenir son identifiant selon DMO-021, son type d’affaire avec sa version, et son numéro de référence.
+Elle DOIT nommer l’organisme qui la traite et les parties qu’elle concerne.
+Elle DOIT aussi contenir sa cause d’ouverture, l’instant de son ouverture, son état et son historique.
+La cause d’ouverture DOIT être `application`, `own-motion`, `referral`, `appeal`, `review-request` ou `complaint`.
+
+Une affaire porte sur un seul objet d’une ou de plusieurs parties nommées.
+CAS-105 interdit une affaire qui représente un groupe sans noms.
+
+[[CAS-031]]
+*CAS-031.* L’état (`state`) d’une affaire DOIT être une de ces six valeurs.
+Un type d’affaire PEUT ajouter des sous-états, et chaque sous-état DOIT se ranger sous un seul état de base.
+
+[cols="1,3",options="header"]
+|===
+|État |Sens
+|`open` |L’organisme a reçu ou lancé l’affaire, et personne ne la traite encore.
+|`in-progress` |Le personnel traite l’affaire.
+|`suspended` |Le traitement s’est arrêté pour un motif consigné, selon CAS-062.
+|`awaiting-decision` |Le dossier est prêt, et l’affaire attend une décision.
+|`decided` |Un enregistrement de décision selon DEC-040 a tranché l’affaire, selon CAS-033.
+|`closed` |L’affaire a pris fin avec un motif codé, selon CAS-034. Elle reste en lecture seule.
+|===
+
+Un jalon comme `file-complete` n’est pas un état.
+CAS-039 le consigne comme un fait daté.
+
+[[CAS-032]]
+*CAS-032.* Une affaire NE DOIT passer que par les transitions de ce tableau.
+Son type d’affaire peut n’en permettre qu’une partie.
+Chaque transition DOIT ajouter une entrée à `stateHistory`, avec le nouvel état, l’instant et un code de motif.
+L’entrée DOIT aussi nommer la partie agissante, selon APP-071.
+
+[cols="1,3",options="header"]
+|===
+|De |Vers
+|Aucun |`open`
+|`open` |`in-progress`, `suspended`, `awaiting-decision`, `closed`
+|`in-progress` |`suspended`, `awaiting-decision`, `closed`
+|`suspended` |`in-progress`, `closed`
+|`awaiting-decision` |`decided`, `in-progress`, `closed`
+|`decided` |`closed`
+|`closed` |`in-progress`, seulement par une réouverture selon CAS-035
+|===
+
+L’historique garde qui a changé l’état de l’affaire et pourquoi, y compris un fournisseur ou un service interne.
+Dans les appels liés à la Poste anglaise, la cour a constaté qu’un fournisseur pouvait modifier en secret des données.
+
+[[CAS-033]]
+*CAS-033.* Une affaire NE DOIT PAS passer à `decided` autrement que sur un enregistrement de décision selon DEC-040.
+APP-032 fait de même pour un dossier.
+La transition DOIT nommer cet enregistrement, et copier son genre de résultat et son issue, selon DEC-024.
+Un résultat `referred` NE DOIT PAS faire passer une affaire à `decided`, car une personne doit encore trancher, selon DEC-061.
+L’affaire DOIT lier chaque enregistrement dans `decisionLinks`.
+Elle NE DOIT PAS en garder le résultat au-delà de ces codes, ni les motifs.
+
+Le service de décision est responsable de la décision.
+L’affaire sait seulement qu’une décision existe, de quel genre, et sur quelles pièces elle s’appuie.
+
+== Fermeture et réouverture
+
+[[CAS-034]]
+*CAS-034.* Un passage à `closed` DOIT porter un motif de fermeture du schéma `case-closure-reasons`.
+Les motifs sont `decided`, `withdrawn`, `abandoned`, `agreement`, `no-further-action`, `merged` et `entered-in-error`.
+Le passage DOIT aussi nommer l’avis aux parties, comme pièce, sauf si le motif est `entered-in-error`.
+Le motif `decided` DOIT suivre un passage à `decided`.
+Une affaire fermée reste en lecture seule : aucune tâche n’y commence et aucune décision ne s’y lie avant une réouverture.
+L’affaire DOIT garder chaque fermeture dans `closures`.
+
+Le Civil Resolution Tribunal de la Colombie-Britannique publie chaque mois ses fermetures par motif.
+Un motif codé rend ce compte possible, et un texte libre jamais.
+
+[[CAS-035]]
+*CAS-035.* Une réouverture DOIT être un passage de `closed` à `in-progress`, avec son acteur et un code de motif.
+Elle DOIT garder la fermeture qu’elle termine, avec l’instant et le motif de la réouverture.
+Une réouverture NE DOIT PAS modifier ni supprimer un enregistrement de décision, selon DEC-043.
+
+Le service français Démarche Numérique a une transition qui renvoie un dossier tranché en instruction.
+Une révision ou un recours est une nouvelle affaire selon CAS-101, jamais une réouverture.
+
+== Numéro de référence
+
+[[CAS-036]]
+*CAS-036.* Chaque affaire DOIT avoir son propre numéro de référence selon APP-045 et APP-046, sans préfixe.
+La page ou le message qui l’affiche DOIT dire qu’il s’agit du numéro de l’affaire.
+Une affaire qu’une demande a ouverte DOIT porter le numéro de cette demande comme lien.
+Elle NE DOIT PAS remplacer ce numéro par le sien.
+
+La spécification sur les rendez-vous fait de même pour un rendez-vous, selon APT-039.
+Une personne qui détient le numéro d’une demande retrouve encore l’affaire que celle-ci a ouverte.
+
+== Titulaire
+
+[[CAS-037]]
+*CAS-037.* Chaque affaire qui n’est pas fermée DOIT avoir, en tout temps, un seul titulaire.
+Le titulaire est une personne nommée, ou une file nommée d’une unité nommée.
+Chaque changement de titulaire DOIT être une entrée de `ownerHistory`, avec l’instant, l’acteur et un code de motif.
+
+Le titulaire répond de l’affaire, pendant que les tâches de CAS-080 portent le travail.
+Le vérificateur général a relevé des charges de travail confiées à des bureaux sans vérifier leur capacité.
+Un titulaire consigné permet à un organisme de rendre compte de son arriéré par unité.
+
+[[CAS-038]]
+*CAS-038.* Une affaire qui n’est pas fermée DOIT porter le signalement `stalled` quand rien ne la fait avancer.
+Rien ne fait avancer une affaire dans chacune de ces situations.
+
+* Elle n’a aucune tâche ouverte, et aucun décompte de l’affaire n’est en cours ni suspendu.
+* Aucun acte sur l’affaire n’a eu lieu pendant plus longtemps que la durée que fixe son type d’affaire.
+* Chacune de ses tâches ouvertes a dépassé l’échéance de son décompte.
+* Un de ses décomptes reste suspendu pour une demande ou une tâche dont le délai de réponse a pris fin.
+
+Un acte est un passage de l’affaire ou d’une tâche, un changement d’un décompte ou une nouvelle pièce.
+
+La pose et la levée du signalement DOIVENT chacune être un événement selon CAS-121.
+Le service DOIT lever le signalement quand aucune de ces situations ne vaut plus.
+Une affaire PEUT aussi porter le signalement `urgent`, avec un motif.
+
+Une affaire en souffrance n’est pas une erreur de données.
+C’est une affaire que rien ne fait avancer, et le signalement la rend visible à son titulaire et à l’organisme.
+Une affaire peut aussi sembler active alors que personne n’y touche.
+Une tâche reste ouverte des mois, ou la partie ne répond jamais à une demande.
+Les trois dernières situations repèrent une telle affaire.
+
+[[CAS-039]]
+*CAS-039.* Une affaire DEVRAIT consigner ses jalons comme des faits datés, à part de ses états.
+`file-complete` et `hearing-held` en sont des exemples.
+Une affaire DOIT consigner l’instant du premier acte du personnel sur elle.
+
+Le délai avant la première action est l’attente que le vérificateur général a mesurée.
+Un jalon permet à une norme de service de commencer à un événement, selon CAS-024.
+
+== Demandes et ce qu’une partie voit
+
+[[CAS-040]]
+*CAS-040.* Un dossier de demande transmis DOIT ouvrir au plus une affaire.
+L’affaire DOIT nommer le dossier et son numéro de référence.
+Le dossier DOIT consigner l’affaire comme transmission du genre `case`.
+Demandes v0.2.0 ajoute ce genre à APP-101.
+Jusqu’à sa décision, la demande reste le canal d’état de la personne, selon APP-080 à APP-083.
+Les événements de l’affaire DOIVENT alimenter cette projection, comme une audience que l’organisme a fixée.
+
+Un décompte que le dossier contient DOIT rester sur le dossier comme donnée de référence, selon APP-054.
+L’affaire DOIT y renvoyer par le dossier et le code du décompte, et NE DOIT PAS en garder de copie.
+Un décompte que seule l’affaire a, comme un délai pour répondre à un préavis, appartient à l’affaire.
+Le type d’affaire marque chaque décompte que le dossier contient.
+
+Une demande de renseignements dans une telle affaire DOIT être un `InformationRequest` de APP-050 à APP-053 sur le dossier.
+Dans une affaire qu’aucune demande n’a ouverte, une demande de renseignements est une tâche selon CAS-083.
+
+La personne voit alors un seul état pour un seul objet, du premier brouillon jusqu’à la décision.
+Deux données pour un seul délai divergeraient.
+La projection tire sa date prévue du dossier, selon APP-083.
+
+[[CAS-041]]
+*CAS-041.* Une affaire qu’aucune demande n’a ouverte DOIT avoir sa propre projection d’état pour ses parties.
+La projection DOIT être un `CaseStatusProjection`, avec une étiquette de cette liste fermée.
+APP-080 à APP-083 fixent le même modèle pour un dossier.
+
+[cols="1,1,2",options="header"]
+|===
+|État de l’affaire |Étiquette |Texte en anglais et en français
+|`open` |`received` |Received, Reçue
+|`in-progress`, `awaiting-decision` |`in-progress` |In progress, En traitement
+|`suspended` |`on-hold` |On hold, En suspens
+|`decided` |`decision-made` |Decision made, Décision rendue
+|`closed` |`closed` |Closed, Fermée
+|===
+
+Une affaire qui attend un acte de la partie DOIT afficher `action-needed`.
+Elle DOIT alors afficher ce qui est dû, pour quand et comment répondre.
+Une projection NE DOIT PAS afficher une file, un sous-état, un signalement ou un titulaire.
+Elle NE DOIT PAS afficher le nom d’un membre du personnel.
+Son étiquette NE DOIT PAS afficher l’issue d’une décision.
+Elle DOIT afficher le numéro de l’affaire et l’organisme qui la traite.
+
+La décision parvient à la partie dans son avis, selon DEC-057.
+
+[[CAS-042]]
+*CAS-042.* Une partie DOIT pouvoir soumettre une pièce à une affaire ouverte par tout canal de l’affaire.
+La partie DOIT aussi pouvoir changer ainsi ses coordonnées.
+Le service DOIT consigner la réception de chaque pièce, avec son instant, selon CAS-076.
+L’admission au dossier est un acte distinct.
+Un organisme qui a clos son dossier pour le délibéré PEUT écarter la pièce selon CAS-078.
+
+Une interface utilisateur DEVRAIT montrer à la partie les étapes de son affaire et ses échéances.
+Elle DEVRAIT aussi lui montrer les pièces qui lui sont communiquées.
+Un service DEVRAIT exporter les données d’une partie sur sa propre affaire, dans un format documenté et structuré.
+L’exportation omet ce que CAS-073 retient à l’égard de cette partie.
+
+La Défenseure des droits a constaté qu’un téléservice national ne permettait pas de corriger ni de compléter une demande déposée.
+La personne n’avait alors d’autre voie qu’une réclamation.
+
+== Références
+
+=== Références informatives
+
+* link:https://www.canada.ca/en/auditor-general/our-work/audit-reports/parl-oag-202310-09-e.html[Report 9, Processing Applications for Permanent Residence, Immigration, Refugees and Citizenship Canada], Bureau du vérificateur général du Canada, 2023-10. link:https://web.archive.org/web/20261124012305/https://www.canada.ca/en/auditor-general/our-work/audit-reports/parl-oag-202310-09-e.html[Copie archivée]
+* link:https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Unprecedented injustice, report of the parliamentary inquiry into childcare benefits], Chambre des représentants des Pays-Bas, 2020-12-17, page 63. link:https://web.archive.org/web/20261118002331/https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Copie archivée]
+* link:https://www.judiciary.uk/wp-content/uploads/2022/07/Hamilton-Others-v-Post-Office-judgment-230421.pdf[Hamilton and others v Post Office Limited, 2021 EWCA Crim 577], Cour d’appel d’Angleterre et du pays de Galles, 2021-04-23, paragraphe 16. link:https://web.archive.org/web/20260525100521/https://www.judiciary.uk/wp-content/uploads/2022/07/Hamilton-Others-v-Post-Office-judgment-230421.pdf[Copie archivée]
+* link:https://civilresolutionbc.ca/blog/crt-key-statistics-october-2025/[CRT key statistics, October 2025], Civil Resolution Tribunal de la Colombie-Britannique. link:https://web.archive.org/web/20260412054002/https://civilresolutionbc.ca/blog/crt-key-statistics-october-2025/[Copie archivée]
+* link:https://raw.githubusercontent.com/demarche-numerique/demarche.numerique.gouv.fr/a6a704511abc93ff71591187a049f2ea81bad8d8/app/models/dossier.rb[Démarche Numérique, dossier.rb], révision a6a7045.
+* link:https://defenseurdesdroits.fr/sites/default/files/2024-12/ddd_rapport_ANEF_20241127.pdf[Rapport sur l’administration numérique pour les étrangers en France], Défenseur des droits, 2024-11-27, recommandations 4-b à 4-f. link:https://web.archive.org/web/20261202150948/https://www.defenseurdesdroits.fr/sites/default/files/2024-12/ddd_rapport_ANEF_20241127.pdf[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

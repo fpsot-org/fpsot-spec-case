@@ -1,0 +1,8 @@
+uri,code,labelEn,labelFr,definitionEn,definitionFr,broader,deprecated,replacedBy
+https://fpsot.org/vocabularies/case-suspension-reasons/concepts/accommodation,accommodation,Accommodation,Accommodement,An accommodation of a participant needs more time.,Un accommodement d’un participant demande plus de temps.,,false,
+https://fpsot.org/vocabularies/case-suspension-reasons/concepts/consultation-pending,consultation-pending,Consultation pending,Consultation en cours,The body waits for an opinion that it asked for.,L’organisme attend un avis qu’il a demandé.,,false,
+https://fpsot.org/vocabularies/case-suspension-reasons/concepts/hearing-pending,hearing-pending,Hearing pending,Audience en attente,The clock waits for a hearing.,Le décompte attend une audience.,,false,
+https://fpsot.org/vocabularies/case-suspension-reasons/concepts/information-requested,information-requested,Information requested,Renseignements demandés,The body asked a participant for information.,L’organisme a demandé des renseignements à un participant.,,false,
+https://fpsot.org/vocabularies/case-suspension-reasons/concepts/order,order,Order,Ordonnance,An order of a body or a court suspended the clock.,Une ordonnance d’un organisme ou d’un tribunal a suspendu le décompte.,,false,
+https://fpsot.org/vocabularies/case-suspension-reasons/concepts/party-request,party-request,Party request,Demande d’une partie,A party asked for the suspension.,Une partie a demandé la suspension.,,false,
+https://fpsot.org/vocabularies/case-suspension-reasons/concepts/related-case-pending,related-case-pending,Related case pending,Affaire liée en cours,The clock waits for an event in a linked case.,Le décompte attend un événement d’une affaire liée.,,false,

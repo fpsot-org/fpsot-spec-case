@@ -1,0 +1,120 @@
+= Audiences
+include::_fpsot-terms.adoc[]
+
+Les interfaces néerlandaises de traitement des affaires ne contiennent aucune audience.
+Le service d’audiences des tribunaux anglais distingue la demande, l’inscription au rôle et ce qui s’est passé.
+Il consigne chaque journée, chaque partie et la présence de cette partie.
+
+Au Québec, le tribunal administratif siège en public et conserve un enregistrement sonore des débats.
+Il peut siéger à huis clos pour préserver l’ordre public.
+Cette page garde dans l’affaire ce qui se passe à une audience.
+L’heure et le lieu restent des rendez-vous de la spécification sur les rendez-vous.
+
+== L’audience
+
+[[CAS-090]]
+*CAS-090.* Chaque audience DOIT être un `Hearing` de `model/case.yaml`, qui nomme les affaires qu’elle entend.
+Elle contient son genre, son statut, son mode, sa publicité, ses séances et ses langues.
+Le statut DOIT être `requested`, `scheduled`, `postponed`, `adjourned`, `held` ou `cancelled`.
+Le type d’affaire DOIT nommer une politique d’audience de ses profils, selon CAS-092.
+Les membres d’une formation DOIVENT être des participants au rôle `member` ou `decision-maker`.
+
+Une audience PEUT entendre plusieurs affaires, comme quand un tribunal joint des affaires qui soulèvent les mêmes questions.
+Chaque affaire garde ses propres pièces, sa visibilité et ses décomptes.
+
+[[CAS-091]]
+*CAS-091.* Chaque séance qui prend une salle, une formation ou un point de service virtuel DOIT être un rendez-vous.
+Ce rendez-vous suit APT-035.
+La séance DOIT nommer le rendez-vous, et PEUT copier son instant, que fixe APT-027.
+Une audience par écrit n’a besoin d’aucun rendez-vous.
+Cette version n’exige aucune modification de la spécification sur les rendez-vous.
+
+APT-032 prend alors la salle, les membres et l’interprète en une seule étape atomique.
+APT-095 avise chaque personne quand l’organisme déplace ou annule une séance.
+
+== Mode et publicité
+
+[[CAS-092]]
+*CAS-092.* Le mode d’une audience DOIT être un mode que permet la politique d’audience du profil.
+Les modes viennent du schéma `case-hearing-formats` : `in-person`, `video`, `telephone`, `written` et `hybrid`.
+Quand la politique nomme le rôle qui choisit le mode, l’audience DOIT consigner le participant qui l’a choisi.
+Quand l’organisme fixe un autre mode, il DOIT consigner cette dérogation avec son motif, son auteur et son instant.
+
+Le Tribunal de la sécurité sociale du Canada laisse l’appelant choisir le mode.
+Il peut en fixer un autre pour une audience complète et équitable, ou pour la sécurité ou la santé.
+Il le peut aussi en des circonstances exceptionnelles.
+
+[[CAS-093]]
+*CAS-093.* Une audience DOIT prendre la publicité que sa politique donne par défaut.
+Une audience NE DOIT PAS être privée là où la politique rend les audiences publiques.
+L’exception est une ordonnance de huis clos qui la couvre.
+Une audience NE DOIT PAS être publique là où la politique rend les audiences privées.
+L’exception est une décision consignée qui l’ouvre.
+
+La Commission de l’immigration et du statut de réfugié tient ses procédures sur les réfugiés à huis clos par défaut.
+Elle tient la plupart des autres en public.
+La valeur par défaut est une donnée du profil, et l’exception est une donnée de l’affaire.
+
+[[CAS-094]]
+*CAS-094.* Chaque ordonnance de confidentialité DOIT être un `ConfidentialityOrder`, avec son genre, sa portée et son motif.
+Elle DOIT aussi indiquer qui l’a rendue et quand.
+Son genre vient du schéma `case-confidentiality-order-kinds`, et son motif vient du profil.
+Sa portée est l’affaire entière, une audience, une pièce ou l’identité d’un participant.
+Quand la politique le prévoit, la décision DOIT mentionner chaque ordonnance, et l’ordonnance DOIT nommer cet enregistrement de décision.
+
+Au Québec, la décision doit mentionner chaque ordonnance de huis clos ou de non-publication.
+Le service de décision garde le texte, et l’ordonnance nomme l’enregistrement.
+
+== Langues, présence et enregistrements
+
+[[CAS-095]]
+*CAS-095.* Une audience DOIT consigner ses langues, et chaque interprétation pour un participant.
+Une interprétation contient les deux langues, le moment de la demande et le fait qu’elle a eu lieu ou non.
+Quand elle a eu lieu, elle DOIT nommer l’interprète comme participant.
+
+Devant un organisme fédéral qui exerce des fonctions judiciaires, chaque partie peut employer l’une ou l’autre langue officielle.
+Elle obtient l’interprétation sur demande.
+Au Québec, toute personne peut employer le français ou l’anglais devant les tribunaux.
+La question de savoir si cela vise les tribunaux administratifs relève des conseillers juridiques.
+
+[[CAS-096]]
+*CAS-096.* Chaque séance tenue DOIT consigner, pour chaque participant qui devait y assister, `present`, `absent` ou `excused`.
+Une absence NE DOIT PAS avoir d’effet propre.
+Tout effet qui suit une absence DOIT être une décision selon DEC-040.
+
+APT-042 consigne une non-présentation à un rendez-vous.
+Une audience diffère, car la loi peut permettre à l’organisme de procéder sans la partie.
+Ce choix est une décision.
+
+[[CAS-097]]
+*CAS-097.* Chaque remise ou ajournement DOIT consigner la séance, l’instant et la personne qui l’a demandé.
+Il DOIT aussi consigner le code de motif et la personne qui a décidé.
+Quand une nouvelle séance la remplace, l’ajournement DOIT nommer cette séance.
+
+[[CAS-098]]
+*CAS-098.* Un enregistrement, une transcription ou le procès-verbal d’une audience DOIVENT être des pièces, avec leurs condensés.
+Quand la politique exige un enregistrement, une audience tenue DOIT nommer son enregistrement ou sa transcription.
+
+Les règles du Tribunal administratif du Québec conservent les débats sur un enregistrement sonore.
+Le procès-verbal nomme la personne qui l’a fait.
+Ces règles sont _à vérifier_, car leur page n’indique aucune date de mise à jour.
+
+== Références
+
+=== Références informatives
+
+* link:https://raw.githubusercontent.com/hmcts/hmc-cft-hearing-service/265310cb47e3617d432aba77956262f7e3de96d9/src/main/java/uk/gov/hmcts/reform/hmc/model/hearingactuals/HearingActual.java[Hearing management service, HearingActual.java], HM Courts and Tribunals Service, commit 265310c.
+* link:https://laws-lois.justice.gc.ca/eng/regulations/SOR-2022-255/FullText.html[Règlement de 2022 sur le Tribunal de la sécurité sociale, DORS/2022-255], article 2, à jour au 2026-11-12. link:https://web.archive.org/web/20260510212049/https://laws-lois.justice.gc.ca/eng/regulations/SOR-2022-255/FullText.html[Copie archivée du 2026-05-10, antérieure au texte lu]
+* link:https://laws-lois.justice.gc.ca/eng/acts/I-2.5/FullText.html[Loi sur l’immigration et la protection des réfugiés, L.C. 2001, ch. 27], article 166, à jour au 2026-11-12. link:https://web.archive.org/web/20261201043459/https://laws-lois.justice.gc.ca/eng/acts/i-2.5/FullText.html[Copie archivée]
+* link:https://laws-lois.justice.gc.ca/eng/acts/O-3.01/FullText.html[Loi sur les langues officielles, L.R.C. 1985, ch. 31 (4e suppl.)], articles 3, 14 et 15, à jour au 2026-11-12. link:https://web.archive.org/web/20261204033516/https://laws-lois.justice.gc.ca/eng/acts/o-3.01/FullText.html[Copie archivée]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Loi sur la justice administrative, RLRQ, c. J-3], articles 10, 118, 131 et 151, à jour au 2026-10-15. link:https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Copie archivée du 2025-11-07, antérieure au texte lu]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11[Charte de la langue française, RLRQ, c. C-11], article 7, à jour au 2026-10-15. link:https://web.archive.org/web/20261104193630/https://www.legisquebec.gouv.qc.ca/fr/document/lc/C-11[Copie archivée]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/rc/J-3,%20r.%203[Règles de procédure du Tribunal administratif du Québec, RLRQ, c. J-3, r. 3], articles 31 et 32, à vérifier. link:https://web.archive.org/web/20251012114839/https://www.legisquebec.gouv.qc.ca/fr/document/rc/J-3,%20r.%203[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

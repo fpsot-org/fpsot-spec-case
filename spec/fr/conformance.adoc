@@ -1,0 +1,132 @@
+= Interfaces, événements et conformité
+include::_fpsot-terms.adoc[]
+
+Un organisme peut changer de produit de traitement des affaires, de moteur ou de portail, et garder ses affaires.
+Cette page fixe l’interface d’un service de traitement des affaires, ses événements et ses transmissions à d’autres spécifications.
+Elle fixe aussi les statistiques et les données d’essai qui les prouvent.
+
+== Interfaces
+
+[[CAS-120]]
+*CAS-120.* Une interface DOIT créer chaque affaire et chaque passage d’état avec `POST`.
+Il en va de même pour chaque lien, pièce, tâche et audience.
+Elle DOIT accepter un `Idempotency-Key` sur chacun, selon API-060 à API-063.
+Une modification d’une affaire DOIT porter `If-Match` avec sa dernière étiquette d’entité, selon API-008 et API-009.
+Une fermeture, un retrait ou la fin d’un lien DOIT être une nouvelle donnée, jamais un `DELETE`.
+Une recherche sur des renseignements personnels DOIT employer `POST`, selon API-049.
+
+Une fermeture consignée comme donnée garde son instant, son auteur et son motif.
+Un `DELETE` effacerait cette trace.
+
+== Événements
+
+[[CAS-121]]
+*CAS-121.* Le service DOIT envoyer les événements de ce tableau comme CloudEvents, selon API-100 à API-104.
+Les données de chaque type DOIVENT suivre son schéma JSON dans `registry/events/`, selon API-103.
+Le `subject` de chaque événement DOIT être l’identifiant de l’affaire.
+
+Les données DOIVENT contenir seulement des identifiants, des codes et des instants.
+Elles NE DOIVENT PAS contenir d’identifiant de partie, de numéro de référence, de nom ou d’adresse.
+Elles NE DOIVENT PAS contenir de nom d’employé ni l’issue d’une décision.
+
+Les données de chaque événement DOIVENT nommer son auteur par un identifiant opaque selon OBS-092.
+Elles DOIVENT aussi donner le rôle de l’auteur, selon APP-071.
+Chaque événement DOIT aussi être un événement d’affaires selon OBS-070, dont l’objet principal est l’affaire, selon OBS-079.
+L’événement d’affaires DOIT porter le même auteur dans `org.fpsot.actor.id` et `org.fpsot.actor.role`, les attributs d’OBS-027.
+
+[cols="2,3",options="header"]
+|===
+|Type |Quand
+|`org.fpsot.case.case.changed` |Une affaire s’ouvre, passe à un autre état ou passe à une autre version de son type d’affaire, selon CAS-023 et CAS-032.
+|`org.fpsot.case.case.flagged` |Un signalement est posé ou levé, selon CAS-038.
+|`org.fpsot.case.owner.changed` |Le titulaire de l’affaire change, selon CAS-037.
+|`org.fpsot.case.participant.changed` |Un participant se joint à l’affaire, ou son rôle change ou prend fin, selon CAS-050 à CAS-053.
+|`org.fpsot.case.assignment.refused` |Le service refuse de donner un rôle dans l’affaire à une personne, selon CAS-055 et CAS-056.
+|`org.fpsot.case.recusal.changed` |Une récusation est déclarée, demandée ou tranchée, selon CAS-054.
+|`org.fpsot.case.accommodation.changed` |Un accommodement est demandé ou tranché, selon CAS-057.
+|`org.fpsot.case.clock.changed` |Un décompte commence, s’arrête, est suspendu, reprend ou reçoit une nouvelle date, selon CAS-060 à CAS-064.
+|`org.fpsot.case.clock.expired` |Un décompte expire, avec l’effet de son profil, selon CAS-065.
+|`org.fpsot.case.notice-of-intent.changed` |Un préavis est envoyé, reçoit une réponse ou fait l’objet d’une renonciation, selon CAS-066.
+|`org.fpsot.case.exhibit.changed` |Une pièce est ajoutée, reçoit une version ou une version dérivée, ou quelqu’un la communique, l’écarte ou la promeut.
+|`org.fpsot.case.task.changed` |Une tâche s’ouvre ou change d’état, selon CAS-080.
+|`org.fpsot.case.hearing.changed` |Une audience ou une de ses séances change de statut, selon CAS-090 et CAS-097.
+|`org.fpsot.case.order.changed` |Une ordonnance de confidentialité est rendue, modifiée ou levée, selon CAS-094.
+|`org.fpsot.case.case-link.created` |Un lien vers une autre affaire apparaît, selon CAS-100.
+|`org.fpsot.case.case-link.ended` |Un lien ultérieur met fin à un lien, qui reste consigné, selon CAS-100.
+|`org.fpsot.case.batch-review.opened` |Une révision en lot trouve l’affaire et ouvre sa tâche de révision, selon CAS-106.
+|`org.fpsot.case.decision.linked` |Un enregistrement de décision est lié à l’affaire, selon CAS-033.
+|`org.fpsot.case.hold.changed` |Une préservation est placée ou levée, selon CAS-115.
+|===
+
+Un consommateur lit l’affaire par son identifiant, avec sa propre autorité.
+Une exportation pour l’exploration de processus suit OBS-086 et OBS-087.
+Elle lie l’affaire, la demande, le rendez-vous et l’enregistrement de décision.
+
+== Transmissions
+
+[[CAS-122]]
+*CAS-122.* Un service de traitement des affaires DOIT transmettre chaque donnée à la spécification qui en est responsable.
+Une décision va au service de décision selon DEC-040, et des frais vont à une demande de paiement selon FEE-040.
+Une remise repose sur son propre enregistrement de décision, selon FEE-064.
+
+Une séance va à un rendez-vous selon APT-035.
+Une ordonnance d’un tribunal qui modifie un registre va à une déclaration selon REG-028.
+Le service de traitement des affaires NE DOIT PAS fixer le résultat d’une décision.
+Il NE DOIT PAS non plus fixer le statut de paiement d’une demande de paiement ni le statut d’un rendez-vous.
+
+== Statistiques
+
+[[CAS-123]]
+*CAS-123.* Un {term-deploying-body} DEVRAIT publier ces indicateurs pour chaque type d’affaire, au moins chaque trimestre.
+
+* Les entrées de nouvelles affaires.
+* Les fermetures, par motif de fermeture.
+* Le nombre d’affaires ouvertes, et leur âge.
+* Le temps entre l’ouverture et le premier acte du personnel.
+* La part des affaires qui respectent chaque norme de service de CAS-024.
+
+Les événements d’affaires de OBS-070 à OBS-079 portent les données, et un service ne conserve rien de nouveau pour eux.
+Le Tribunal de la sécurité sociale du Canada publie ses normes chaque trimestre.
+Le Civil Resolution Tribunal de la Colombie-Britannique publie chaque mois ses fermetures par motif.
+
+== Données d’essai
+
+[[CAS-124]]
+*CAS-124.* Une suite de conformité DOIT contenir un type d’affaire, les affaires, leurs participants et leurs décomptes.
+Elle DOIT aussi contenir les pièces, les tâches, les audiences et les liens.
+Elle DOIT aussi contenir des scénarios en anglais et en français, selon TST-020 à TST-036.
+Chaque scénario DOIT indiquer ses dates, ses états et ses numéros.
+Un producteur DEVRAIT vérifier chaque événement selon le schéma de son type, selon TST-043.
+
+Le dossier `examples/` contient les premières données d’essai de ce genre.
+Le script `examples/test-examples.sh` vérifie que la vérification rejette des copies altérées.
+
+[[CAS-125]]
+*CAS-125.* Les données d’essai, les exemples et les essais DOIVENT employer seulement des données synthétiques, selon TST-050.
+Les personnes, les comptes, les numéros et les organismes DOIVENT être fictifs.
+Les domaines DOIVENT être ceux que les normes réservent à la documentation.
+
+[[CAS-126]]
+*CAS-126.* Un service PEUT offrir un adaptateur vers les interfaces néerlandaises ZGW.
+Il PEUT aussi en offrir un vers le bloc de construction Workflow de GovStack.
+Un tel adaptateur DOIT faire correspondre chaque exigence qu’il déclare à une règle de cette spécification.
+
+[[CAS-127]]
+*CAS-127.* Un service ou une interface utilisateur qui en remplace un autre DOIT réussir la même suite, selon TST-045.
+
+Un organisme peut alors changer de fournisseur sans modifier ses affaires.
+
+== Références
+
+=== Références informatives
+
+* link:https://www.sst-tss.gc.ca/en/our-work-our-people/service-standards-results[Service standards results], Tribunal de la sécurité sociale du Canada, lu le 2026-12-07. link:https://web.archive.org/web/20260713151712/https://www.sst-tss.gc.ca/en/our-work-our-people/service-standards-results[Copie archivée du 2026-07-13, antérieure au texte lu]
+* link:https://civilresolutionbc.ca/blog/crt-key-statistics-october-2025/[CRT key statistics, October 2025], Civil Resolution Tribunal de la Colombie-Britannique. link:https://web.archive.org/web/20260412054002/https://civilresolutionbc.ca/blog/crt-key-statistics-october-2025/[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

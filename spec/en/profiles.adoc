@@ -1,0 +1,113 @@
+= Jurisdiction profiles
+include::_fpsot-terms.adoc[]
+
+The three jurisdictions that the research compared share the mechanics of a case and split on every legal value.
+Federal law counts a time limit to the next day that is not a holiday, and Saturday is not one.
+Québec rolls to the next working day, and whether Saturday is one is a question for counsel.
+France turns the silence of a body into an acceptance after two months.
+The research could not read that text at its source.
+
+No single rule could serve all of them.
+This page therefore keeps each legal value and each legal rule in a jurisdiction profile, apart from the core rules.
+A profile states the practice of {abbr-fpsot-first}, and it is not legal advice.
+
+== Profile files
+
+[[CAS-010]]
+*CAS-010.* Each {term-deploying-body} MUST name the profiles whose law applies to each of its case types.
+Each profile MUST be a file of the class `CaseProfile` of `model/case.yaml`, in the folder `profiles/`.
+Each profile MUST list its sources, and mark each one read or `to-be-verified`.
+APP-010 asks the same of a profile of applications.
+A source that the research read MUST state the date of the text in force.
+
+[cols="2,3,4",options="header"]
+|===
+|Profile |Applies to |Content of this release
+|`core` |Every case |The defaults of CAS-014, and the four visibility classes of REG-070 as the scheme of confidentiality.
+|`ca-federal` |Cases of federal bodies of Canada |The national calendar by reference, the regimes that the research read, the deemed refusal of an access request and the judicial remedy otherwise, representation under the immigration act, hearing policies and the federal security categories.
+|`ca-qc` |Cases of Québec public bodies |The calendar by reference, both regimes of the Loi sur la justice administrative, independent revision, the deemed refusal of an access request, representation and the hearings of a tribunal.
+|===
+
+A French profile does not exist in this release.
+The file `jurisdictions/fr.yaml` describes France as a comparison.
+One example holds a comparison profile, marked `comparisonOnly`, so that a fixture can show a deemed acceptance.
+A comparison profile MUST NOT sit in `profiles/`, and no body may name it.
+
+== Sources, dates and versions
+
+[[CAS-011]]
+*CAS-011.* Each rule and each value of a profile MUST cite one of the sources of that profile.
+Each profile MUST have its own version number under Semantic Versioning 2.0.0, apart from the version of this specification.
+A release that removes or relaxes a value of the same profile MUST take a new major version.
+
+A profile changes when a law changes.
+The rules of this specification then stay the same.
+A body takes the new release of the profile on the date that the law sets.
+
+== No law in the core
+
+[[CAS-012]]
+*CAS-012.* A case service MUST take each legal value from a profile, and MUST NOT hard-code one.
+The legal values are these.
+
+* The calendars and the counting rules, under APP-012 and APP-055.
+* The procedural regimes, with the steps that each one asks for.
+* The effect of the expiry of a clock, and the rules on notices of extension.
+* Who may act for a party, and when a designated representative must act.
+* The publicity of a hearing by default, its formats, who chooses the format, and whether a recording must exist.
+* The scheme of confidentiality levels, the grounds of confidentiality orders and the bases of redactions.
+
+A profile MUST point to each calendar of a profile of the applications specification by reference.
+The reference names that profile, its release and the code of the calendar.
+It links to the file at a pinned commit.
+A case profile MUST NOT copy the holidays of a calendar.
+A profile MUST NOT relax a MUST of the core rules.
+
+A calendar lives in one place, so a new holiday reaches applications, appointments and cases in one release.
+
+== Missing values
+
+[[CAS-013]]
+*CAS-013.* A rule may need a value that neither the profile, the case type nor `core` gives for a date.
+An example is a deadline past the end of the calendar of its profile.
+Another is a calendar that its profile marks incomplete, or a period in months on a calendar that counts days.
+
+The service MUST NOT then compute the date.
+It MUST refer the deadline to a person, with a code that names the missing value, under APP-013.
+The person sets the date, and the clock records the referral, the person and the instant.
+The service MUST NOT assume a value.
+
+The federal calendar of the applications specification holds the national holidays only.
+A deadline on it is therefore a missing value, and a person sets it.
+This release thus computes no federal deadline: a person sets each one.
+The example `examples/license-cancellation/` shows such a referral.
+
+== Defaults
+
+[[CAS-014]]
+*CAS-014.* Each case service MUST also follow the `core` profile, which sets these defaults.
+Each case type MUST name `core` among its profiles.
+
+* The expiry of a clock has no effect of its own, under CAS-065.
+* An exhibit is in the class `agency`, until a recorded change widens its class, under CAS-073.
+* The scheme of confidentiality is the four visibility classes of REG-070, under CAS-113.
+* A possible duplicate raises a warning, and nothing merges two cases on its own, under CAS-104.
+* A working note is not an exhibit, under CAS-077.
+
+The `core` profile holds no source, no calendar, no regime and no hearing policy.
+These defaults state the practice of {abbr-fpsot}, not a law.
+A case type MAY choose a narrower visibility or a higher confidentiality level, and states each choice as data.
+
+== References
+
+=== Informative
+
+* link:https://semver.org/spec/v2.0.0.html[Semantic Versioning 2.0.0], Tom Preston-Werner. link:https://web.archive.org/web/20261101110429/https://semver.org/spec/v2.0.0.html[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |Unreleased |First version.
+|===

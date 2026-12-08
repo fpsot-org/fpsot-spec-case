@@ -1,0 +1,85 @@
+= Tâches
+include::_fpsot-terms.adoc[]
+
+Un outil néerlandais de traitement des affaires municipales suit un modèle générique.
+Ce modèle a deux étapes, deux jalons et environ cinq tâches humaines.
+Le service français Démarche Numérique demande des avis d’experts dans un dossier, et garde qui a suivi le dossier.
+Selon CMMN, un agent peut ajouter une tâche discrétionnaire en cours d’exécution.
+Aucun d’eux n’a besoin d’un moteur complet pour garder la trace du travail.
+Cette page fixe la tâche comme une donnée légère que tout moteur peut piloter.
+
+== La tâche
+
+[[CAS-080]]
+*CAS-080.* Chaque travail sur une affaire DOIT être une `CaseTask` de `model/case.yaml`.
+Elle contient un code de type qu’énumère son type d’affaire, et une personne affectée par rôle ou par nom.
+Elle contient aussi son état, son historique et, une fois terminée, un code de résultat.
+L’état DOIT être `open`, `in-progress`, `completed` ou `cancelled`.
+Une tâche PEUT nommer un décompte de l’affaire, de portée `task`, comme échéance.
+
+[[CAS-081]]
+*CAS-081.* Une tâche NE DOIT PAS trancher le fond d’une affaire.
+Son résultat est un code du travail fait, jamais une décision.
+Quand une tâche mène à une décision, le service de décision la consigne selon DEC-040.
+L’affaire la lie ensuite selon CAS-033.
+
+Une tâche qui « approuve » une demande cacherait une décision hors de l’enregistrement de décision.
+DEC-061 et DEC-064 ne pourraient alors pas s’y appliquer.
+
+[[CAS-082]]
+*CAS-082.* Le personnel PEUT ajouter en tout temps une tâche d’un type que le type d’affaire marque comme discrétionnaire.
+Le personnel NE DOIT PAS ajouter une tâche d’un type que le type d’affaire n’énumère pas.
+Chaque nouvelle tâche DOIT consigner qui l’a ajoutée.
+
+== Consultations et demandes
+
+[[CAS-083]]
+*CAS-083.* Une demande d’avis à une autre unité ou à un expert DEVRAIT être une tâche d’un type de consultation.
+Une telle tâche DOIT consigner l’avis reçu comme pièce quand elle se termine.
+Un service DEVRAIT consigner une seule fois chaque demande de documents à une partie, avec sa date et son échéance.
+
+L’enquête néerlandaise a constaté que des parents devaient envoyer les mêmes documents encore et encore.
+Une donnée par demande rend visible une demande répétée.
+
+Dans une affaire qu’aucune demande n’a ouverte, une demande de renseignements DOIT être une `CaseTask`.
+Son type DOIT être un type que le type d’affaire marque comme demande de renseignements.
+Le service DOIT confier la tâche au rôle du participant visé.
+La tâche DOIT nommer comme décompte d’échéance un décompte que doit ce participant.
+
+La demande DOIT être une pièce, communiquée à ce participant à l’ouverture de la tâche.
+La réponse DOIT être une pièce, que la tâche nomme quand elle se termine.
+La tâche DOIT respecter les obligations d’avis et de décompte d’APP-050 à APP-053.
+Une suspension de cause `request` DOIT nommer cette tâche, selon CAS-062.
+
+La demande de renseignements d’APP-050 exige un dossier de demande.
+Une affaire ouverte d’office ou sur recours n’en a pas.
+Une version ultérieure de la spécification sur les demandes pourrait permettre à cette demande de nommer une affaire.
+Une version ultérieure de cette spécification la reprendrait alors.
+
+== Moteurs
+
+[[CAS-084]]
+*CAS-084.* Un moteur de flux de travail PEUT piloter les tâches d’une affaire.
+Ce moteur suit une notation de processus ou d’affaires.
+Une tâche PEUT alors nommer la tâche du moteur comme référence externe.
+Les données de l’affaire DOIVENT rester lisibles et complètes sans le moteur.
+
+Un organisme peut alors changer de moteur sans perdre une affaire.
+OBS-076 permet aux événements d’affaires de nommer le modèle de processus d’un moteur {abbr-bpmn-first}.
+
+== Références
+
+=== Références informatives
+
+* link:https://raw.githubusercontent.com/infonl/dimpact-zaakafhandelcomponent/d57f0e9eef0a2f72a644631593f4a7e281f4361a/docs/development/cmmn.md[Zaakafhandelcomponent, cmmn.md], INFO.nl pour Dimpact, commit d57f0e9.
+* link:https://raw.githubusercontent.com/demarche-numerique/demarche.numerique.gouv.fr/a6a704511abc93ff71591187a049f2ea81bad8d8/app/models/dossier.rb[Démarche Numérique, dossier.rb], commit a6a7045.
+* link:https://www.omg.org/spec/CMMN/1.1/PDF[Case Management Model and Notation 1.1], Object Management Group, formal/16-12-01, 2016-12, section 5.4.9. link:https://web.archive.org/web/20261019010702/https://www.omg.org/spec/CMMN/1.1/PDF[Copie archivée]
+* link:https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Unprecedented injustice, report of the parliamentary inquiry into childcare benefits], Chambre des représentants des Pays-Bas, 2020-12-17, page 63. link:https://web.archive.org/web/20261118002331/https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

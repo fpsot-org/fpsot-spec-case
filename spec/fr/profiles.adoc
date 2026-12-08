@@ -1,0 +1,119 @@
+= Profils juridictionnels
+include::_fpsot-terms.adoc[]
+
+Les trois administrations que la recherche a comparées partagent la mécanique d’une affaire.
+Elles divergent sur chaque valeur juridique.
+La loi fédérale reporte un délai au jour suivant qui n’est pas férié, et le samedi ne l’est pas.
+Le Québec reporte au jour ouvrable suivant, et savoir si le samedi en est un relève des conseillers juridiques.
+La France fait du silence d’un organisme une acceptation après deux mois.
+La recherche n’a pas pu lire ce texte à sa source.
+
+Aucune règle unique ne pourrait servir les trois.
+Cette page garde donc chaque valeur et chaque règle juridiques dans un profil juridictionnel.
+Ce profil reste à part des règles de base.
+Un profil énonce la pratique de la {abbr-fpsot-first}, et il ne constitue pas un avis juridique.
+
+== Fichiers de profil
+
+[[CAS-010]]
+*CAS-010.* Chaque {term-deploying-body} DOIT nommer les profils dont la loi s’applique à chacun de ses types d’affaire.
+Chaque profil DOIT être un fichier de la classe `CaseProfile` de `model/case.yaml`, dans le dossier `profiles/`.
+Chaque profil DOIT énumérer ses sources, et marquer chacune comme lue ou `to-be-verified`.
+APP-010 exige la même chose d’un profil de demandes.
+Une source que la recherche a lue DOIT indiquer la date du texte en vigueur.
+
+[cols="2,3,4",options="header"]
+|===
+|Profil |S’applique à |Contenu de cette version
+|`core` |Toute affaire |Les valeurs par défaut de CAS-014, et les quatre catégories de visibilité de REG-070 comme schéma de confidentialité.
+|`ca-federal` |Affaires des organismes fédéraux du Canada |Le calendrier national par référence, les régimes que la recherche a lus, le refus implicite d’une demande d’accès et le recours judiciaire dans les autres cas, la représentation selon la loi sur l’immigration, les politiques d’audience et les catégories de sécurité fédérales.
+|`ca-qc` |Affaires des organismes publics du Québec |Le calendrier par référence, les deux régimes de la Loi sur la justice administrative, la révision indépendante, le refus implicite d’une demande d’accès, la représentation et les audiences d’un tribunal.
+|===
+
+Aucun profil français n’existe dans cette version.
+Le fichier `jurisdictions/fr.yaml` décrit la France à titre de comparaison.
+Un exemple contient un profil de comparaison, marqué `comparisonOnly`, pour qu’une donnée d’essai montre une acceptation implicite.
+Un profil de comparaison NE DOIT PAS figurer dans `profiles/`, et aucun organisme ne peut le nommer.
+
+== Sources, dates et versions
+
+[[CAS-011]]
+*CAS-011.* Chaque règle et chaque valeur d’un profil DOIT citer une des sources de ce profil.
+Chaque profil DOIT avoir son propre numéro de version selon Semantic Versioning 2.0.0, distinct de celui de cette spécification.
+Une version qui retire ou assouplit une valeur du même profil DOIT prendre une nouvelle version majeure.
+
+Un profil change quand une loi change.
+Les règles de cette spécification restent alors les mêmes.
+Un organisme adopte la nouvelle version du profil à la date que fixe la loi.
+
+== Aucune loi dans la base
+
+[[CAS-012]]
+*CAS-012.* Un service de traitement des affaires DOIT prendre chaque valeur juridique d’un profil.
+Il NE DOIT PAS en coder une en dur.
+Les valeurs juridiques sont les suivantes.
+
+* Les calendriers et les règles de calcul, selon APP-012 et APP-055.
+* Les régimes procéduraux, avec les étapes que chacun exige.
+* L’effet de l’expiration d’un décompte, et les règles sur les avis de prolongation.
+* Qui peut agir pour une partie, et quand un représentant désigné doit agir.
+* La publicité d’une audience par défaut, ses modes, qui choisit le mode, et si un enregistrement doit exister.
+* Le schéma des niveaux de confidentialité, les motifs des ordonnances de confidentialité et les motifs de caviardage.
+
+Un profil DOIT désigner par référence chaque calendrier d’un profil de la spécification sur les demandes.
+La référence nomme ce profil, sa version et le code du calendrier.
+Elle pointe vers le fichier à une révision figée.
+Un profil d’affaires NE DOIT PAS copier les jours fériés d’un calendrier.
+Un profil NE DOIT PAS assouplir une exigence DOIT des règles de base.
+
+Un calendrier vit en un seul endroit.
+Un nouveau jour férié atteint donc les demandes, les rendez-vous et les affaires en une seule version.
+
+== Valeurs manquantes
+
+[[CAS-013]]
+*CAS-013.* Une règle peut avoir besoin d’une valeur qu’aucun profil, type d’affaire ou `core` ne donne pour une date.
+Un exemple est une échéance au-delà de la fin du calendrier de son profil.
+Un autre est un calendrier que son profil marque incomplet.
+Un troisième est une période en mois sur un calendrier qui compte des jours.
+
+Le service NE DOIT PAS alors calculer la date.
+Il DOIT renvoyer l’échéance à une personne, avec un code qui nomme la valeur manquante, selon APP-013.
+La personne fixe la date, et le décompte consigne le renvoi, la personne et l’instant.
+Le service NE DOIT PAS présumer une valeur.
+
+Le calendrier fédéral de la spécification sur les demandes ne contient que les jours fériés nationaux.
+Une échéance sur ce calendrier est donc une valeur manquante, et une personne la fixe.
+Cette version ne calcule donc aucune échéance fédérale : une personne fixe chacune.
+L’exemple `examples/license-cancellation/` montre un tel renvoi.
+
+== Valeurs par défaut
+
+[[CAS-014]]
+*CAS-014.* Chaque service de traitement des affaires DOIT aussi suivre le profil `core`, qui fixe ces valeurs par défaut.
+Chaque type d’affaire DOIT nommer `core` parmi ses profils.
+
+* L’expiration d’un décompte n’a pas d’effet propre, selon CAS-065.
+* Une pièce est dans la catégorie `agency`, jusqu’à ce qu’un changement consigné élargisse sa catégorie, selon CAS-073.
+* Le schéma de confidentialité est formé des quatre catégories de visibilité de REG-070, selon CAS-113.
+* Un doublon possible soulève un avertissement, et rien ne joint deux affaires de lui-même, selon CAS-104.
+* Une note de travail n’est pas une pièce, selon CAS-077.
+
+Le profil `core` ne contient aucune source, aucun calendrier, aucun régime ni aucune politique d’audience.
+Ces valeurs par défaut énoncent la pratique de la {abbr-fpsot}, et non une loi.
+Un type d’affaire PEUT choisir une visibilité plus étroite ou un niveau de confidentialité plus élevé.
+Il déclare chaque choix en données.
+
+== Références
+
+=== Références informatives
+
+* link:https://semver.org/spec/v2.0.0.html[Semantic Versioning 2.0.0], Tom Preston-Werner. link:https://web.archive.org/web/20261101110429/https://semver.org/spec/v2.0.0.html[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

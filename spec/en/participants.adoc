@@ -1,0 +1,141 @@
+= Participants
+include::_fpsot-terms.adoc[]
+
+The Dutch inquiry into childcare benefits found that objections went back to the person who made the first assessment.
+In Baker, the Supreme Court of Canada held that the rules on bias also reach officers who recommend.
+The Privacy Commissioner found staff of the tax agency who read files of taxpayers out of curiosity.
+Each of these failures is a question that structured roles can answer.
+This page sets the participants of a case and their roles.
+It also sets the representation, the recusal, the independent review and the accommodation.
+
+== Participants and roles
+
+[[CAS-050]]
+*CAS-050.* Each role of a party or of a staff member in a case MUST be a `CaseParticipant` of `model/case.yaml`.
+It holds the case, the role code and a period under DMO-023, as DMO-043 asks.
+A party MUST be a `Party` under DMO-040.
+A staff member MUST be the account of a person, by an opaque id under IAM-057.
+A service MUST NOT delete a participant when its period ends, under DMO-051 and DMO-052.
+
+The authority to act still comes from the authorization engine, under IAM-050, and never from a row of participants.
+The row tells the access monitor of CAS-111 who has a role on the case.
+
+[[CAS-051]]
+*CAS-051.* Each role code MUST come from the concept scheme `case-participant-roles`, which follows VOC-001 to VOC-005.
+Each case type MUST list the roles that its cases use.
+
+[cols="1,3",options="header"]
+|===
+|Role |Meaning
+|`applicant` |The party who asked for the matter.
+|`respondent` |The party who answers what the body or another party raises against it.
+|`interested-party` |A party whose own interest the outcome affects.
+|`third-party` |A person or a body whose information or rights the case touches, without being a party.
+|`intervener` |A person or a body that the body lets take part to give its view.
+|`representative` |A person who acts for a party, under CAS-052.
+|`designated-representative` |A person whom the body designates for a party who cannot take part alone, under CAS-053.
+|`handler` |A staff member who handles the substance.
+|`recommending-officer` |A staff member who drafts or recommends the decision.
+|`decision-maker` |The person who makes the decision that ends the matter.
+|`reviewer` |A staff member who reviews a decision or a recommendation.
+|`adviser` |A staff member or an expert of the body who gives an opinion.
+|`member` |A member of a tribunal or a panel who hears and decides.
+|`interpreter` |A person who interprets for a participant.
+|`witness` |A person who gives evidence of facts.
+|`expert` |A person who gives an expert opinion.
+|`observer` |A person whom the law or the body lets attend without taking part.
+|===
+
+The scheme splits the handler from the decision-maker, as the Dutch interfaces do.
+That split lets a body check independence and dual review from the case data.
+
+== Representation
+
+[[CAS-052]]
+*CAS-052.* A representative MUST name the participant for whom it acts, and the basis on which it acts.
+The basis is a representation under IAM-061, a statutory basis or an appointment, with its legal source.
+The participant MUST state its category and the scope of its acts.
+An act of a representative MUST follow APP-070 to APP-074 and IAM-064.
+A participant SHOULD record whether someone pays the representative, and when someone checked the credential.
+
+When the case type names a representation rule of its profiles, the category MUST be one that the rule allows.
+A paid representative MUST hold a category that the rule allows for pay.
+
+Who may act for pay is a matter of law.
+The federal immigration act lists the members who may represent a person for consideration.
+The Québec act on the bar keeps pleading before a quasi-judicial body for lawyers, with listed exceptions.
+
+[[CAS-053]]
+*CAS-053.* A profile MAY require a designated representative for a party, on grounds such as being a minor.
+When the case type names such a rule, a participant who meets a ground MUST have a designated representative.
+That representative MUST hold the role before each step that the rule names: a hearing session, a decision, or both.
+
+The federal immigration act asks for a designated representative for a minor, or a person unable to understand the proceedings.
+
+== Recusal and independence
+
+[[CAS-054]]
+*CAS-054.* A case MUST record each recusal in a `Recusal`.
+It holds the person, the ground code, the kind and the instant.
+The kind is `declared` when the person declares it, and `requested` when a party asks for it.
+A request MUST name the participant who asked, and its outcome with who decided it and when.
+A declaration takes effect at once.
+
+The Québec administrative tribunal asks its members to declare a cause for recusal in writing on the file.
+A party may also ask for a recusal before the decision.
+
+[[CAS-055]]
+*CAS-055.* The authorization policy MUST deny each act on a case by a person whose recusal took effect, under IAM-050.
+Assignment MUST refuse such a person, and record the refusal with its ground.
+A person whose recusal took effect MUST NOT keep a staff role on the case.
+
+[[CAS-056]]
+*CAS-056.* A case that reviews, reconsiders or revises a decision MUST check independence when its regime rule asks for it.
+Assignment MUST then refuse each person who took part in the decision under review.
+Taking part covers every staff role in the earlier case: handler, recommending officer, adviser, reviewer, decision-maker and member.
+It also covers each person whom the decision record under challenge names, under DEC-040.
+It covers each reviewer of its review steps too, under DEC-062.
+The link to the earlier case MUST name those persons, as that record gives them.
+
+The check MUST block the assignment, and MUST NOT only warn.
+The authorization policy MUST also deny each act of such a person on the review case, under IAM-050.
+CAS-055 sets the same for a recused person.
+The case MUST record each refused assignment, with the case of the decision under review.
+
+An interpreter or an observer of the earlier case did not take part in its decision.
+Whether a profile may narrow the list to the officers whose role is significant is a question for counsel.
+DEC-064 keeps dual review in the decisions specification.
+The Québec tribunal revises a decision for a defect of substance or procedure, and not with the same members.
+The Dutch inquiry shows what follows when an objection goes back to the first assessor.
+
+== Accommodation
+
+[[CAS-057]]
+*CAS-057.* A case MUST record each request of a participant for an accommodation in an `AccommodationRequest`.
+It holds the category of the need, the measure, the outcome with its reason, who decided and when.
+It also names each clock that the measure affects.
+The record MUST NOT hold a diagnosis or a condition.
+Notices and tasks SHOULD respect the contact preference and the measures that the case records.
+
+The Protecteur du citoyen reported that an agent called a deaf applicant twice by telephone, knowing her disability.
+A recorded measure such as written contact only lets the service see such a call before it happens.
+
+== References
+
+=== Informative
+
+* link:https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/1717/index.do[Baker v. Canada (Minister of Citizenship and Immigration), 1999 2 SCR 817], Supreme Court of Canada, 1999-07-09, paragraphs 45 and 46. link:https://web.archive.org/web/20261119172457/https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/1717/index.do[Archived copy]
+* link:https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Unprecedented injustice, report of the parliamentary inquiry into childcare benefits], House of Representatives of the Netherlands, 2020-12-17, page 23. link:https://web.archive.org/web/20261118002331/https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Archived copy]
+* link:https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-federal-institutions/2009-10/pa_200910_01/[Investigation into unauthorized access to taxpayer information at the Canada Revenue Agency], Office of the Privacy Commissioner of Canada, 2009-10. link:https://web.archive.org/web/20211004194057/https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-federal-institutions/2009-10/pa_200910_01/[Archived copy]
+* link:https://laws-lois.justice.gc.ca/eng/acts/I-2.5/FullText.html[Immigration and Refugee Protection Act, S.C. 2001, c. 27], sections 91 and 167, current to 2026-11-12. link:https://web.archive.org/web/20261201043459/https://laws-lois.justice.gc.ca/eng/acts/i-2.5/FullText.html[Archived copy]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1[Loi sur le Barreau, RLRQ, c. B-1], articles 128 and 129, current to 2026-10-15. link:https://web.archive.org/web/20260524032216/https://www.legisquebec.gouv.qc.ca/fr/document/lc/B-1/[Archived copy of 2026-05-24, older than the text read]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Loi sur la justice administrative, RLRQ, c. J-3], articles 143, 144 and 154, current to 2026-10-15. link:https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Archived copy of 2025-11-07, older than the text read]
+* link:https://www.quebec.ca/nouvelles/actualites/details/rapport-annuel-2024-2025-du-protecteur-du-citoyen-communique-n-1-ministeres-et-organismes-porter-une-ecoute-attentive-et-constante-aux-besoins-des-citoyens-est-un-devoir-incontournable-pour-letat-66167[Rapport annuel 2024-2025 du Protecteur du citoyen, communiqué no 1], Gouvernement du Québec, 2025-10-02. link:https://web.archive.org/web/20260506073516/https://www.quebec.ca/nouvelles/actualites/details/rapport-annuel-2024-2025-du-protecteur-du-citoyen-communique-n-1-ministeres-et-organismes-porter-une-ecoute-attentive-et-constante-aux-besoins-des-citoyens-est-un-devoir-incontournable-pour-letat-66167[Archived copy]
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |Unreleased |First version.
+|===

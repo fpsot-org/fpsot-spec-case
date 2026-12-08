@@ -1,0 +1,157 @@
+= Alignment with other standards
+include::_fpsot-terms.adoc[]
+
+This page is informative, and it sets no rule.
+No neutral and maintained standard covers the case of a public body as a whole.
+Each source below fits one part, so this specification maps to them and claims conformance to none.
+The products on this page are examples only, and no rule requires one of them.
+
+== Dutch ZGW interfaces
+
+The Dutch municipalities share a family of interfaces for case-oriented work, called ZGW.
+The research read the release of September 2026 in its repository, at commit ab62b31 of 2026-11-23.
+It holds Zaken 1.8.0, Catalogi 1.4.0, Documenten 1.8.0 and Besluiten 1.1.0, under the license EUPL-1.2.
+This page names their fields as facts, and copies none of their descriptions.
+
+Their split matches the split of {abbr-fpsot-first}.
+Catalogi holds the case types, Zaken the cases, Documenten the documents and Besluiten the decisions.
+ZGW has no task, no hearing and no deadline as a resource.
+A suspension holds a flag and a reason, with no dates, and an extension holds one duration.
+
+[cols="2,3",options="header"]
+|===
+|ZGW |This specification
+|`Zaak` |`Case`
+|`identificatie` |`reference`, under APP-045
+|`zaaktype` |`caseType` and `caseTypeVersion`
+|`registratiedatum`, `startdatum` |`openedAt`
+|`einddatum` |The instant of the last closure, in `closures`
+|`uiterlijkeEinddatumAfdoening` |The deadline of a statutory clock
+|`einddatumGepland` |The deadline of a service standard clock
+|`opschorting` with `indicatie` and `reden` |`Suspension`, with dates, a cause and a notice
+|`verlenging` with `reden` and `duur` |`Extension`, with a legal source, the dates and a notice
+|`vertrouwelijkheidaanduiding` |`confidentialityLevel`
+|`archiefnominatie`, `archiefactiedatum` |`retention.finalDisposition`, `retention.eligibleOn`
+|`hoofdzaak`, `deelzaken` |Links of the kind `part-of`
+|`relevanteAndereZaken` with `aardRelatie` `vervolg` |A link of the kind `follow-up-of`
+|`aardRelatie` `onderwerp`, `bijdrage` |A link of the kind `related`
+|`kenmerken` |`externalIdentifiers`
+|`Status` |An entry of `stateHistory`
+|`Resultaat` |A closure reason, and a decision link
+|`Rol` |`CaseParticipant`
+|`ZaakInformatieObject`, `EnkelvoudigInformatieObject` |`Exhibit` and its versions
+|`versie`, `integriteit` |`versions[].version`, `versions[].digest`, with SHA-256 only
+|`tonenAanInitiator` |The disclosures of an exhibit
+|`Besluit` |`DecisionRecord` of the decisions specification
+|`ZaakType` `concept` |A case type in the status `draft`
+|`doorlooptijd`, `servicenorm` |A statutory clock, and a service standard
+|`opschortingEnAanhoudingMogelijk`, `verlengingMogelijk`, `verlengingstermijn` |`suspensionAllowed`, `extensionAllowed`, `maxExtensionDays`
+|===
+
+The generic role codes of ZGW map to the roles of CAS-051 as close matches.
+
+[cols="1,1",options="header"]
+|===
+|ZGW `omschrijvingGeneriek` |Role
+|`initiator`, `mede_initiator` |`applicant`
+|`belanghebbende` |`interested-party`
+|`behandelaar` |`handler`
+|`beslisser` |`decision-maker`
+|`adviseur` |`adviser`
+|`zaakcoordinator` |The owner of CAS-037
+|`klantcontacter` |No role: a contact point is not a participant
+|===
+
+ZGW uses eight levels of confidentiality.
+They map to the four classes of the `core` scheme as close matches, under VOC-041.
+
+[cols="2,1",options="header"]
+|===
+|ZGW |Core class
+|`openbaar` |`public`
+|`beperkt_openbaar`, `zaakvertrouwelijk` |`parties`
+|`intern` |`agency`
+|`vertrouwelijk`, `confidentieel`, `geheim`, `zeer_geheim` |`restricted`
+|===
+
+== CMMN 1.1
+
+The Object Management Group published Case Management Model and Notation 1.1 in December 2016, and lists no later version.
+This specification borrows five of its ideas as data, and none of its notation.
+
+[cols="2,3",options="header"]
+|===
+|CMMN 1.1 |This specification
+|Case, with one case file |`Case`, with its exhibits
+|Case file item |`Exhibit`
+|Case role |A role of CAS-051
+|Milestone |`Milestone`, under CAS-039
+|Discretionary item of a planning table |A discretionary task type, under CAS-082
+|Human task |`CaseTask`
+|State `Suspended` |`suspended`
+|State `Closed`, in which the case file is read-only |`closed`, under CAS-034
+|Transition `re-activate` |A reopening, under CAS-035
+|Sentries, plan item controls, expressions |Not taken: they are behavior of an engine
+|===
+
+== Hearings and case links of the English courts
+
+HM Courts and Tribunals Service publishes its hearing service and its case data store under the MIT license.
+The research read them at commits 265310c and 6444816.
+
+[cols="2,3",options="header"]
+|===
+|HMCTS |This specification
+|`HearingDetails` |`Hearing`
+|`hearingChannels` |`format`
+|`privateHearingRequiredFlag` |`publicity`
+|`HearingDaySchedule` |`HearingSession`, with an appointment booking
+|`actualDayParties` with `didNotAttendFlag` |`Attendance` with `absent`
+|`HearingStatus` `ADJOURNED` |`adjourned`, with an `Adjournment`
+|`PanelPreference` `EXCLUDE` |A refused assignment, under CAS-055
+|`CaseLink` with `reasons` |`CaseLink` with its kind and its reason
+|===
+
+== Other models
+
+* OASIS published Electronic Court Filing 5.01 in 2023, as a committee specification for filing with courts.
+Court filing is out of scope.
+Its participant role codes are close to the roles of CAS-051.
+Its scheduling operations are close to the bookings of APT-035.
+* The Core Criterion and Core Evidence Vocabulary 2.2.0 of SEMIC defines `Evidence` and `EvidenceType`.
+They are close to the exhibit and its kind.
+* The Workflow building block of GovStack, version 1.0.1, controls a process engine.
+A task of such an engine is the external reference of CAS-084, and CAS-126 allows an adapter.
+* Démarche Numérique, the French service for online procedures, keeps the states of a file in processing.
+Its state `sans_suite` matches the closure reason `no-further-action`.
+Its move back into processing matches a reopening.
+Its opinions from experts match the tasks of CAS-083.
+* British Columbia links the case systems of its justice sector through an integration on Quarkus and Camel.
+It connects systems of court cases and of evidence, and holds no model of its own to map.
+
+== References
+
+=== Informative
+
+* link:https://raw.githubusercontent.com/VNG-Realisatie/gemma-zaken/ab62b315fc901a04b5806b47131757de3cf74ea7/docs/standaard/zaken/zrc/1.8.x/1.8.0/openapi.yaml[Zaken API 1.8.0, openapi.yaml], VNG Realisatie, commit ab62b31, 2026-11-23.
+* link:https://raw.githubusercontent.com/VNG-Realisatie/gemma-zaken/ab62b315fc901a04b5806b47131757de3cf74ea7/docs/standaard/catalogi/ztc/1.4.x/1.4.0/openapi.yaml[Catalogi API 1.4.0, openapi.yaml], VNG Realisatie, commit ab62b31, 2026-11-23.
+* link:https://raw.githubusercontent.com/VNG-Realisatie/gemma-zaken/ab62b315fc901a04b5806b47131757de3cf74ea7/docs/standaard/documenten/drc/1.8.x/1.8.0/openapi.yaml[Documenten API 1.8.0, openapi.yaml], VNG Realisatie, commit ab62b31, 2026-11-23.
+* link:https://raw.githubusercontent.com/VNG-Realisatie/gemma-zaken/ab62b315fc901a04b5806b47131757de3cf74ea7/docs/standaard/besluiten/brc/1.1.0/openapi.yaml[Besluiten API 1.1.0, openapi.yaml], VNG Realisatie, commit ab62b31, 2026-11-23.
+* link:https://www.omg.org/spec/CMMN/1.1/PDF[Case Management Model and Notation 1.1], Object Management Group, formal/16-12-01, 2016-12. link:https://web.archive.org/web/20261019010702/https://www.omg.org/spec/CMMN/1.1/PDF[Archived copy]
+* link:https://raw.githubusercontent.com/hmcts/hmc-cft-hearing-service/265310cb47e3617d432aba77956262f7e3de96d9/src/main/java/uk/gov/hmcts/reform/hmc/model/HearingDetails.java[Hearing management service, HearingDetails.java], HM Courts and Tribunals Service, commit 265310c.
+* link:https://raw.githubusercontent.com/hmcts/hmc-cft-hearing-service/265310cb47e3617d432aba77956262f7e3de96d9/src/main/java/uk/gov/hmcts/reform/hmc/model/hearingactuals/HearingActual.java[Hearing management service, HearingActual.java], HM Courts and Tribunals Service, commit 265310c.
+* link:https://raw.githubusercontent.com/hmcts/hmc-cft-hearing-service/265310cb47e3617d432aba77956262f7e3de96d9/src/main/java/uk/gov/hmcts/reform/hmc/domain/model/enums/HearingStatus.java[Hearing management service, HearingStatus.java], HM Courts and Tribunals Service, commit 265310c.
+* link:https://raw.githubusercontent.com/hmcts/ccd-data-store-api/6444816cee31a13691f09cf67207abbddd109e94/src/main/java/uk/gov/hmcts/ccd/domain/model/caselinking/CaseLink.java[Core case data store, CaseLink.java], HM Courts and Tribunals Service, commit 6444816.
+* link:https://docs.oasis-open.org/legalxml-courtfiling/ecf/v5.01/cs01/ecf-v5.01-cs01.html[Electronic Court Filing Version 5.01], OASIS, Committee Specification 01, 2023-09-29. link:https://web.archive.org/web/20260929200658/https://docs.oasis-open.org/legalxml-courtfiling/ecf/v5.01/cs01/ecf-v5.01-cs01.html[Archived copy]
+* link:https://raw.githubusercontent.com/SEMICeu/CCCEV/06510cbec372aec30ab3f2de530e080c41dcfc1c/releases/2.2.0/voc/cccev-ap.ttl[Core Criterion and Core Evidence Vocabulary 2.2.0, cccev-ap.ttl], SEMIC, commit 06510cb, 2026-05-12.
+* link:https://specs.govstack.global/workflow/workflow-1.0.1/[Workflow Building Block, version 1.0.1], GovStack. link:https://web.archive.org/web/20260128020611/https://specs.govstack.global/workflow/workflow-1.0.1[Archived copy]
+* link:https://raw.githubusercontent.com/demarche-numerique/demarche.numerique.gouv.fr/a6a704511abc93ff71591187a049f2ea81bad8d8/app/models/dossier.rb[Démarche Numérique, dossier.rb], commit a6a7045.
+* link:https://raw.githubusercontent.com/bcgov/jpss-jade-ccm/bf14d2a4bf38fbdf82f2c7808ff8cb1eaf284276/README.md[JADE Court Case Management integration, README.md], Government of British Columbia, commit bf14d2a.
+
+== Document history
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Change
+|0.1.0 |Unreleased |First version.
+|===

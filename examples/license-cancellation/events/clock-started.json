@@ -1,0 +1,21 @@
+{
+  "specversion": "1.0",
+  "id": "019d2a01-0e00-7000-8000-000000000001",
+  "source": "/v1/cases",
+  "type": "org.fpsot.case.clock.changed",
+  "time": "2026-11-02T15:00:00Z",
+  "datacontenttype": "application/json",
+  "subject": "019d2a01-0300-7000-8000-000000000001",
+  "dataschema": "https://fpsot.org/schemas/case/events/org.fpsot.case.clock.changed.schema.json",
+  "data": {
+    "caseId": "019d2a01-0300-7000-8000-000000000001",
+    "clockCode": "representations",
+    "change": "started",
+    "at": "2026-11-02T15:00:00Z",
+    "deadline": "2026-12-02",
+    "actor": {
+      "actorId": "staff-licensing-0412",
+      "role": "staff"
+    }
+  }
+}

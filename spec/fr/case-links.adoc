@@ -1,0 +1,90 @@
+= Liens entre affaires
+include::_fpsot-terms.adoc[]
+
+Les interfaces néerlandaises lient une affaire à son affaire mère, à sa suite et aux affaires liées.
+Le service d’audiences des tribunaux anglais lie les affaires avec un motif.
+La spécification sur les décisions répond déjà à une révision par un nouvel enregistrement de décision.
+Cet enregistrement nomme le précédent, selon DEC-043.
+L’enquête néerlandaise sur les allocations de garde d’enfants a relevé une approche « de groupe ».
+Elle remplaçait la situation de chaque famille.
+
+Cette page fixe le lien typé entre affaires et la révision comme nouvelle affaire.
+Elle fixe aussi les jonctions, les doublons et les révisions en lot.
+
+== Liens
+
+[[CAS-100]]
+*CAS-100.* Chaque relation entre deux affaires DOIT être un `CaseLink`, avec un genre du schéma `case-link-kinds`.
+Les genres sont `review-of`, `reconsideration-of`, `appeal-of`, `revision-of`, `judicial-review-of` et `referred-back-from`.
+Les autres genres sont `follow-up-of`, `part-of`, `merged-into`, `split-from`, `duplicate-of` et `related`.
+Un lien DOIT consigner qui l’a créé et quand.
+Un service NE DOIT PAS supprimer un lien : un lien ultérieur y met fin, et le nomme.
+
+[[CAS-101]]
+*CAS-101.* Une révision, un réexamen, un recours ou une révision ou révocation DOIT être une nouvelle affaire.
+Son lien DOIT nommer l’affaire antérieure et l’enregistrement de décision contesté.
+La nouvelle affaire NE DOIT PAS rouvrir l’affaire antérieure, ni modifier ses données.
+
+APP-032 interdit déjà qu’une révision rouvre un dossier de demande.
+L’affaire antérieure garde sa fermeture, et la nouvelle affaire tient ses propres décomptes, son titulaire et ses participants.
+
+[[CAS-102]]
+*CAS-102.* Un lien vers une affaire d’un autre organisme DOIT la nommer par un identifiant externe et son schéma.
+La valeur DOIT garder la forme exacte que lui donne son émetteur, selon DAT-066.
+Un numéro de dossier de tribunal et un ECLI en sont des exemples.
+Cette version ne définit aucun paquet pour transférer une affaire entre organismes.
+
+== Jonctions et doublons
+
+[[CAS-103]]
+*CAS-103.* Quand une affaire reprend l’objet d’une autre, cette autre affaire DOIT être fermée avec le motif `merged`.
+Elle DOIT être liée à l’affaire qui l’a reprise, avec le genre `merged-into`, et rester accessible.
+Une affaire qui reprend une partie de l’objet d’une autre DOIT y être liée avec le genre `split-from`.
+
+[[CAS-104]]
+*CAS-104.* Un service DEVRAIT signaler une deuxième affaire ouverte du même type pour la même partie et le même objet.
+La partie vient de DMO-040.
+Le service NE DOIT PAS joindre, fermer ou refuser cette affaire de lui-même.
+Un service NE DOIT PAS joindre deux affaires sans la décision d’une personne.
+APP-095 fixe la même règle pour les dossiers.
+
+== Groupes et révisions en lot
+
+[[CAS-105]]
+*CAS-105.* Une affaire NE DOIT PAS représenter un groupe de parties sans noms.
+Une action sur plusieurs affaires DOIT créer un événement, une donnée et un avis par affaire.
+
+[[CAS-106]]
+*CAS-106.* Un service DEVRAIT trouver chaque affaire que touche une version de règles fautive.
+Il DEVRAIT faire de même pour un type de décision ou un défaut.
+Il DEVRAIT ensuite ouvrir une tâche de révision pour chaque affaire trouvée.
+Un `BatchReview` nomme chaque affaire trouvée, chaque nouvelle affaire de révision et chaque tâche.
+
+Une révision en lot NE DOIT PAS rouvrir une affaire qu’un enregistrement de décision a tranchée.
+Pour une telle affaire, elle DOIT ouvrir une nouvelle affaire d’un genre de révision selon CAS-101.
+Cette affaire DOIT être liée à l’affaire tranchée et à l’enregistrement de la décision en cause.
+La tâche de révision va alors sur cette nouvelle affaire.
+Pour une affaire qu’aucun enregistrement de décision n’a tranchée, la tâche de révision DOIT aller sur l’affaire elle-même.
+Une affaire fermée de ce genre se rouvre selon CAS-035.
+
+La révision de chaque affaire reste individuelle, de sorte que chaque partie reçoit sa propre donnée et son propre avis.
+Une affaire tranchée garde sa décision, sa fermeture et son état.
+La partie voit une nouvelle affaire qui nomme la décision en cause.
+La Poste en Angleterre a exigé une telle correction à grande échelle.
+
+== Références
+
+=== Références informatives
+
+* link:https://raw.githubusercontent.com/VNG-Realisatie/gemma-zaken/ab62b315fc901a04b5806b47131757de3cf74ea7/docs/standaard/zaken/zrc/1.8.x/1.8.0/openapi.yaml[Zaken API 1.8.0, openapi.yaml], VNG Realisatie, commit ab62b31, 2026-11-23.
+* link:https://raw.githubusercontent.com/hmcts/ccd-data-store-api/6444816cee31a13691f09cf67207abbddd109e94/src/main/java/uk/gov/hmcts/ccd/domain/model/caselinking/CaseLink.java[Core case data store, CaseLink.java], HM Courts and Tribunals Service, commit 6444816.
+* link:https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Unprecedented injustice, rapport de l’enquête parlementaire sur les allocations de garde d’enfants], Chambre des représentants des Pays-Bas, 2020-12-17. link:https://web.archive.org/web/20261118002331/https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Copie archivée]
+* link:https://www.judiciary.uk/wp-content/uploads/2022/07/Hamilton-Others-v-Post-Office-judgment-230421.pdf[Hamilton and others v Post Office Limited, 2021 EWCA Crim 577], Cour d’appel d’Angleterre et du pays de Galles, 2021-04-23. link:https://web.archive.org/web/20260525100521/https://www.judiciary.uk/wp-content/uploads/2022/07/Hamilton-Others-v-Post-Office-judgment-230421.pdf[Copie archivée]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

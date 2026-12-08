@@ -1,0 +1,20 @@
+{
+  "specversion": "1.0",
+  "id": "019d2a05-0e00-7000-8000-000000000001",
+  "source": "/v1/cases",
+  "type": "org.fpsot.case.clock.expired",
+  "time": "2026-11-07T23:00:00Z",
+  "datacontenttype": "application/json",
+  "subject": "019d2a05-0300-7000-8000-000000000001",
+  "dataschema": "https://fpsot.org/schemas/case/events/org.fpsot.case.clock.expired.schema.json",
+  "data": {
+    "caseId": "019d2a05-0300-7000-8000-000000000001",
+    "clockCode": "silence",
+    "expiryEffect": "deemed-acceptance",
+    "expiredAt": "2026-11-07T23:00:00Z",
+    "actor": {
+      "actorId": "svc-case",
+      "role": "service"
+    }
+  }
+}

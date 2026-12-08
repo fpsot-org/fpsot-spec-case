@@ -1,0 +1,21 @@
+{
+  "specversion": "1.0",
+  "id": "019d2a03-0e00-7000-8000-000000000002",
+  "source": "/v1/cases",
+  "type": "org.fpsot.case.hearing.changed",
+  "time": "2026-11-12T19:00:00Z",
+  "datacontenttype": "application/json",
+  "subject": "019d2a03-0300-7000-8000-000000000001",
+  "dataschema": "https://fpsot.org/schemas/case/events/org.fpsot.case.hearing.changed.schema.json",
+  "data": {
+    "caseId": "019d2a03-0300-7000-8000-000000000001",
+    "hearingId": "019d2a03-0900-7000-8000-000000000001",
+    "sessionId": "019d2a03-0910-7000-8000-000000000002",
+    "to": "held",
+    "at": "2026-11-12T19:00:00Z",
+    "actor": {
+      "actorId": "membre-0158",
+      "role": "staff"
+    }
+  }
+}

@@ -1,0 +1,140 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme case-link-kinds of the FPSOT case specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; case-link-kinds.jsonld and case-link-kinds.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/case-link-kinds/concepts/appeal-of> a skos:Concept ;
+    skos:definition "This case is an appeal against a decision of the other case."@en,
+        "Cette affaire est un recours contre une décision de l’autre affaire."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-link-kinds> ;
+    skos:notation "appeal-of" ;
+    skos:prefLabel "Appeal of"@en,
+        "Recours contre"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-link-kinds> .
+
+<https://fpsot.org/vocabularies/case-link-kinds/concepts/duplicate-of> a skos:Concept ;
+    skos:definition "This case handles the same matter for the same party as the other one."@en,
+        "Cette affaire traite le même objet pour la même partie que l’autre."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-link-kinds> ;
+    skos:notation "duplicate-of" ;
+    skos:prefLabel "Duplicate of"@en,
+        "Doublon de"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-link-kinds> .
+
+<https://fpsot.org/vocabularies/case-link-kinds/concepts/follow-up-of> a skos:Concept ;
+    skos:definition "The other case gave rise to this one."@en,
+        "L’autre affaire a donné lieu à celle-ci."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-link-kinds> ;
+    skos:notation "follow-up-of" ;
+    skos:prefLabel "Follow-up of"@en,
+        "Suite de"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-link-kinds> .
+
+<https://fpsot.org/vocabularies/case-link-kinds/concepts/judicial-review-of> a skos:Concept ;
+    skos:definition "A court reviews a decision of the other case."@en,
+        "Un tribunal judiciaire contrôle une décision de l’autre affaire."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-link-kinds> ;
+    skos:notation "judicial-review-of" ;
+    skos:prefLabel "Judicial review of"@en,
+        "Contrôle judiciaire de"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-link-kinds> .
+
+<https://fpsot.org/vocabularies/case-link-kinds/concepts/merged-into> a skos:Concept ;
+    skos:definition "The other case took over the matter of this one."@en,
+        "L’autre affaire a repris l’objet de celle-ci."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-link-kinds> ;
+    skos:notation "merged-into" ;
+    skos:prefLabel "Merged into"@en,
+        "Jointe à"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-link-kinds> .
+
+<https://fpsot.org/vocabularies/case-link-kinds/concepts/part-of> a skos:Concept ;
+    skos:definition "This case handles one part of the matter of the other case."@en,
+        "Cette affaire traite une partie de l’objet de l’autre affaire."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-link-kinds> ;
+    skos:notation "part-of" ;
+    skos:prefLabel "Part of"@en,
+        "Partie de"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-link-kinds> .
+
+<https://fpsot.org/vocabularies/case-link-kinds/concepts/reconsideration-of> a skos:Concept ;
+    skos:definition "This case reconsiders a decision of the other case."@en,
+        "Cette affaire réexamine une décision de l’autre affaire."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-link-kinds> ;
+    skos:notation "reconsideration-of" ;
+    skos:prefLabel "Reconsideration of"@en,
+        "Réexamen de"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-link-kinds> .
+
+<https://fpsot.org/vocabularies/case-link-kinds/concepts/referred-back-from> a skos:Concept ;
+    skos:definition "A court or a tribunal sent the matter back from the other case."@en,
+        "Un tribunal a renvoyé l’affaire à partir de l’autre affaire."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-link-kinds> ;
+    skos:notation "referred-back-from" ;
+    skos:prefLabel "Referred back from"@en,
+        "Renvoyée par"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-link-kinds> .
+
+<https://fpsot.org/vocabularies/case-link-kinds/concepts/related> a skos:Concept ;
+    skos:definition "The other case bears on this one in another way."@en,
+        "L’autre affaire se rapporte à celle-ci d’une autre façon."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-link-kinds> ;
+    skos:notation "related" ;
+    skos:prefLabel "Related"@en,
+        "Liée"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-link-kinds> .
+
+<https://fpsot.org/vocabularies/case-link-kinds/concepts/review-of> a skos:Concept ;
+    skos:definition "This case reviews a decision of the other case."@en,
+        "Cette affaire révise une décision de l’autre affaire."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-link-kinds> ;
+    skos:notation "review-of" ;
+    skos:prefLabel "Review of"@en,
+        "Révision de"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-link-kinds> .
+
+<https://fpsot.org/vocabularies/case-link-kinds/concepts/revision-of> a skos:Concept ;
+    skos:definition "This case revises or revokes a decision that the same tribunal made in the other case."@en,
+        "Cette affaire révise ou révoque une décision que le même tribunal a prise dans l’autre affaire."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-link-kinds> ;
+    skos:notation "revision-of" ;
+    skos:prefLabel "Revision of"@en,
+        "Révision ou révocation de"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-link-kinds> .
+
+<https://fpsot.org/vocabularies/case-link-kinds/concepts/split-from> a skos:Concept ;
+    skos:definition "This case took over part of the matter of the other one."@en,
+        "Cette affaire a repris une partie de l’objet de l’autre."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-link-kinds> ;
+    skos:notation "split-from" ;
+    skos:prefLabel "Split from"@en,
+        "Détachée de"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-link-kinds> .
+
+<https://fpsot.org/vocabularies/case-link-kinds> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-08"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "How one case relates to another case (CAS-100)."@en,
+        "Comment une affaire se rattache à une autre (CAS-100)."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/case-link-kinds/concepts/appeal-of>,
+        <https://fpsot.org/vocabularies/case-link-kinds/concepts/duplicate-of>,
+        <https://fpsot.org/vocabularies/case-link-kinds/concepts/follow-up-of>,
+        <https://fpsot.org/vocabularies/case-link-kinds/concepts/judicial-review-of>,
+        <https://fpsot.org/vocabularies/case-link-kinds/concepts/merged-into>,
+        <https://fpsot.org/vocabularies/case-link-kinds/concepts/part-of>,
+        <https://fpsot.org/vocabularies/case-link-kinds/concepts/reconsideration-of>,
+        <https://fpsot.org/vocabularies/case-link-kinds/concepts/referred-back-from>,
+        <https://fpsot.org/vocabularies/case-link-kinds/concepts/related>,
+        <https://fpsot.org/vocabularies/case-link-kinds/concepts/review-of>,
+        <https://fpsot.org/vocabularies/case-link-kinds/concepts/revision-of>,
+        <https://fpsot.org/vocabularies/case-link-kinds/concepts/split-from> ;
+    skos:prefLabel "Kinds of links between cases"@en,
+        "Genres de liens entre affaires"@fr ;
+    skos:scopeNote "Closed list: a minor release cannot add concepts, since the rules of the case specification name each one."@en,
+        "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur le traitement des affaires nomment chacun d’eux."@fr .
+

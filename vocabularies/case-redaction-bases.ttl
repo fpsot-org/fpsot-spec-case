@@ -1,0 +1,90 @@
+# SPDX-License-Identifier: Community-Spec-1.0
+# Concept scheme case-redaction-bases of the FPSOT case specification, release 0.1.0 (VOC-050, VOC-051).
+# This Turtle file is the source; case-redaction-bases.jsonld and case-redaction-bases.csv are generated from it with check-scheme.py.
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://fpsot.org/vocabularies/case-redaction-bases/concepts/deliberative> a skos:Concept ;
+    skos:definition "The part is an opinion or a draft that the law protects while the decision is prepared."@en,
+        "La partie est un avis ou un brouillon que la loi protège pendant la préparation de la décision."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-redaction-bases> ;
+    skos:notation "deliberative" ;
+    skos:prefLabel "Deliberative"@en,
+        "Délibération"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-redaction-bases> .
+
+<https://fpsot.org/vocabularies/case-redaction-bases/concepts/ongoing-investigation> a skos:Concept ;
+    skos:definition "Disclosure of the part could harm an investigation."@en,
+        "La divulgation de la partie pourrait nuire à une enquête."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-redaction-bases> ;
+    skos:notation "ongoing-investigation" ;
+    skos:prefLabel "Ongoing investigation"@en,
+        "Enquête en cours"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-redaction-bases> .
+
+<https://fpsot.org/vocabularies/case-redaction-bases/concepts/order> a skos:Concept ;
+    skos:definition "A confidentiality order covers the part."@en,
+        "Une ordonnance de confidentialité couvre la partie."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-redaction-bases> ;
+    skos:notation "order" ;
+    skos:prefLabel "Order"@en,
+        "Ordonnance"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-redaction-bases> .
+
+<https://fpsot.org/vocabularies/case-redaction-bases/concepts/privileged> a skos:Concept ;
+    skos:definition "The part is covered by professional secrecy or legal privilege."@en,
+        "La partie est couverte par le secret professionnel."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-redaction-bases> ;
+    skos:notation "privileged" ;
+    skos:prefLabel "Privileged"@en,
+        "Protégé par le secret professionnel"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-redaction-bases> .
+
+<https://fpsot.org/vocabularies/case-redaction-bases/concepts/security> a skos:Concept ;
+    skos:definition "Disclosure of the part could harm security."@en,
+        "La divulgation de la partie pourrait nuire à la sécurité."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-redaction-bases> ;
+    skos:notation "security" ;
+    skos:prefLabel "Security"@en,
+        "Sécurité"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-redaction-bases> .
+
+<https://fpsot.org/vocabularies/case-redaction-bases/concepts/third-party-business-information> a skos:Concept ;
+    skos:definition "The part holds confidential business information of someone else."@en,
+        "La partie contient un renseignement d’affaires confidentiel d’une autre personne."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-redaction-bases> ;
+    skos:notation "third-party-business-information" ;
+    skos:prefLabel "Business information of a third party"@en,
+        "Renseignement d’affaires d’un tiers"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-redaction-bases> .
+
+<https://fpsot.org/vocabularies/case-redaction-bases/concepts/third-party-personal-information> a skos:Concept ;
+    skos:definition "The part holds personal information about someone else."@en,
+        "La partie contient un renseignement personnel sur une autre personne."@fr ;
+    skos:inScheme <https://fpsot.org/vocabularies/case-redaction-bases> ;
+    skos:notation "third-party-personal-information" ;
+    skos:prefLabel "Personal information of a third party"@en,
+        "Renseignement personnel d’un tiers"@fr ;
+    skos:topConceptOf <https://fpsot.org/vocabularies/case-redaction-bases> .
+
+<https://fpsot.org/vocabularies/case-redaction-bases> a skos:ConceptScheme ;
+    dct:license <https://spdx.org/licenses/Community-Spec-1.0> ;
+    dct:modified "2026-12-08"^^xsd:date ;
+    dct:publisher <https://fpsot.org/> ;
+    owl:versionInfo "0.1.0" ;
+    skos:definition "The kinds of grounds on which a body removes part of an exhibit; each profile names the provisions behind each one (CAS-074)."@en,
+        "Genres de motifs pour lesquels un organisme retire une partie d’une pièce; chaque profil nomme les dispositions qui fondent chacun (CAS-074)."@fr ;
+    skos:hasTopConcept <https://fpsot.org/vocabularies/case-redaction-bases/concepts/deliberative>,
+        <https://fpsot.org/vocabularies/case-redaction-bases/concepts/ongoing-investigation>,
+        <https://fpsot.org/vocabularies/case-redaction-bases/concepts/order>,
+        <https://fpsot.org/vocabularies/case-redaction-bases/concepts/privileged>,
+        <https://fpsot.org/vocabularies/case-redaction-bases/concepts/security>,
+        <https://fpsot.org/vocabularies/case-redaction-bases/concepts/third-party-business-information>,
+        <https://fpsot.org/vocabularies/case-redaction-bases/concepts/third-party-personal-information> ;
+    skos:prefLabel "Redaction bases"@en,
+        "Motifs de caviardage"@fr ;
+    skos:scopeNote "Open list: a minor release can add concepts."@en,
+        "Liste ouverte : une version mineure peut ajouter des concepts."@fr .
+

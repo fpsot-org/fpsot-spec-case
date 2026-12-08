@@ -1,0 +1,135 @@
+= Pièces
+include::_fpsot-terms.adoc[]
+
+Dans les appels de la Poste britannique, la poursuite traitait comme une preuve l’écart d’un système peu fiable.
+Le fournisseur tenait des registres d’erreurs connues, et personne ne les a communiqués aux personnes accusées.
+Aux Pays-Bas, des parents qui ont enfin reçu leur dossier en ont trouvé la plupart des pages noircies.
+Le Tribunal administratif du Québec ne peut retenir qu’une preuve que les parties ont pu commenter.
+Cette page fixe la pièce comme une référence.
+Elle contient sa provenance, ses versions, ses versions dérivées et un journal de chaque communication.
+
+== La pièce
+
+[[CAS-070]]
+*CAS-070.* Chaque document d’une affaire DOIT être une `Exhibit` de `model/case.yaml`, avec un numéro unique dans son affaire.
+Son genre DOIT être un de ceux qu’énumère son type d’affaire.
+Le service de traitement des affaires DOIT garder des références, pas les octets.
+Chaque version DOIT donner l’adresse des octets dans le dépôt de documents, un condensé SHA-256 et un type de média.
+Une version NE DOIT PAS changer une fois enregistrée, comme APP-064 le fixe pour une pièce jointe.
+Les versions DOIVENT se compter à partir de 1, et une nouvelle version NE DOIT PAS écraser une plus ancienne.
+
+Le condensé suit APP-062, et l’algorithme est toujours SHA-256.
+Un dépôt de documents et un cachet selon LOG-010 sont hors de cette spécification.
+
+[[CAS-071]]
+*CAS-071.* Chaque pièce DOIT consigner sa provenance : qui l’a fournie, par quel canal selon APP-091, et quand.
+Quand un système a produit la pièce, sa provenance DOIT nommer ce système et sa version.
+Elle DEVRAIT aussi pointer vers la liste des défauts connus de cette version.
+
+Une sortie de machine est une preuve qu’une partie peut contester, et non un fait que fixe le système.
+Dans les appels de la Poste britannique, le fournisseur pouvait modifier les données des bureaux.
+Personne n’a communiqué ses journaux d’erreurs.
+
+[[CAS-072]]
+*CAS-072.* Quand une pièce jointe d’une demande devient une pièce, celle-ci DOIT la nommer.
+Elle DOIT aussi nommer sa version et son condensé.
+La pièce NE DOIT PAS contenir une copie que quelqu’un a téléversée de nouveau.
+
+Une seule chaîne d’intégrité court alors de la réception de la demande jusqu’à la décision.
+
+== Communication et caviardage
+
+[[CAS-073]]
+*CAS-073.* Chaque pièce DOIT avoir une catégorie de visibilité de REG-070 : `public`, `parties`, `agency` ou `restricted`.
+Chaque communication à un participant DOIT être une entrée de la pièce.
+Elle contient le participant, l’instant, le canal et l’acteur.
+Une communication d’une version dérivée DOIT nommer cette version dérivée.
+
+Une communication NE DOIT PAS donner à un participant une pièce dont la catégorie n’atteint pas son rôle.
+La catégorie `public` atteint toute personne.
+La catégorie `parties` atteint les parties, les intervenants, ceux qui agissent pour eux, et le personnel.
+Les parties sont ici la personne demanderesse, la partie intimée et chaque partie intéressée.
+La catégorie `agency` atteint le personnel, et la catégorie `restricted` n’atteint que les rôles que nomme le type d’affaire.
+
+Une version dérivée PEUT porter une catégorie plus large que sa pièce, comme une copie caviardée.
+Sa communication suit alors cette catégorie.
+Une décision consignée PEUT aussi permettre qu’une version dérivée parvienne à un participant hors de sa catégorie.
+Une décision sur une demande d’accès en est un exemple, et la communication DOIT alors nommer la décision.
+Un service DOIT consigner chaque changement de la catégorie d’une pièce, selon CAS-112.
+
+Le journal répond à la première question d’une partie : que détenait l’organisme, et quand l’ai-je vu?
+
+[[CAS-074]]
+*CAS-074.* Une copie caviardée DOIT être une nouvelle version dérivée, liée à sa version.
+Elle a sa propre adresse et son propre condensé.
+La version dérivée NE DOIT PAS remplacer son original, qui reste dans la pièce.
+Chaque caviardage DOIT donner sa place dans le document, son auteur, son instant et son motif.
+Le motif DOIT venir du schéma `case-redaction-bases`, et le type d’affaire DOIT le permettre selon ses profils.
+Quand une copie caviardée existe, un service NE DOIT PAS communiquer l’original à un tiers ou à un observateur.
+
+La loi fédérale sur l’accès demande à un organisme de communiquer chaque partie d’un document qu’il peut prélever.
+La loi québécoise sur l’accès donne accès après que l’organisme a extrait uniquement les renseignements protégés.
+
+[[CAS-075]]
+*CAS-075.* Une pièce sur laquelle s’appuie une décision DOIT parvenir à chaque partie touchée.
+Elle DOIT lui parvenir avant que la décision soit liée à l’affaire.
+Les parties touchées sont la personne demanderesse, la partie intimée et chaque partie intéressée.
+La pièce parvient à une partie par une communication consignée, ou parce que cette partie ou son représentant l’a fournie.
+Un service NE DOIT PAS retenir une pièce à l’égard d’une partie touchée sans une ordonnance consignée de CAS-094.
+
+La liste des pièces sur lesquelles la décision s’appuie DOIT venir des faits d’entrée de l’enregistrement de décision, selon DEC-042.
+Elle NE DOIT PAS venir d’un choix fait au moment où quelqu’un lie la décision.
+
+Quand un préavis précède la décision, la pièce DOIT aussi parvenir à chaque destinataire à temps pour y répondre.
+Il en va de même pour chaque partie touchée quand la règle de régime permet de commenter la preuve.
+Un délai de réponse compte ici quand la partie le doit et qu’il a pris fin avant la décision.
+Une pièce parvient à temps à la partie quand elle arrive avant le début d’un tel délai.
+Elle arrive aussi à temps quand elle arrive avant une séance tenue d’une audience de l’affaire.
+
+Une communication une minute avant la décision ne donne à une partie aucune possibilité de commenter.
+
+[[CAS-076]]
+*CAS-076.* Chaque mémoire et chaque ensemble d’observations d’un participant DOIT être une pièce, avec son instant de réception.
+Un lien de décision DOIT pouvoir le nommer parmi les pièces sur lesquelles la décision s’appuie.
+
+La Cour suprême du Canada lit les motifs à la lumière de la preuve et des observations soumises au décideur.
+Un réviseur peut alors reconstituer ce dont disposait la personne qui a décidé.
+
+== Notes et exclusion
+
+[[CAS-077]]
+*CAS-077.* Une note de travail du personnel DEVRAIT être une `WorkingNote`, et non une pièce.
+Une note NE DOIT PAS parvenir à un participant hors du personnel, sauf si quelqu’un la promeut en pièce.
+Une promotion DOIT être un événement, avec son instant, et la pièce DOIT nommer la note.
+
+Au Québec, le droit d’accès ne vise pas les notes personnelles ni les brouillons.
+La France garde les documents préparatoires fermés jusqu’à la décision.
+Les deux règles sont des données du profil, et la séparation entre notes et pièces les rend possibles.
+
+[[CAS-078]]
+*CAS-078.* Un organisme PEUT marquer une pièce comme écartée, avec l’instant, l’acteur et un code de motif.
+La pièce DOIT rester au dossier.
+Une décision NE DOIT PAS s’appuyer sur une pièce écartée.
+
+Au Québec, un organisme qui tranche des litiges doit rejeter une preuve obtenue en violation des droits fondamentaux.
+La question de savoir si un logiciel doit garder une telle preuve au dossier relève des conseillers juridiques.
+
+== Références
+
+=== Références informatives
+
+* link:https://www.judiciary.uk/wp-content/uploads/2022/07/Hamilton-Others-v-Post-Office-judgment-230421.pdf[Hamilton and others v Post Office Limited, 2021 EWCA Crim 577], Cour d’appel d’Angleterre et du pays de Galles, 2021-04-23, paragraphes 15 à 18 et 137. link:https://web.archive.org/web/20260525100521/https://www.judiciary.uk/wp-content/uploads/2022/07/Hamilton-Others-v-Post-Office-judgment-230421.pdf[Copie archivée]
+* link:https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Unprecedented injustice, report of the parliamentary inquiry into childcare benefits], Chambre des représentants des Pays-Bas, 2020-12-17. link:https://web.archive.org/web/20261118002331/https://www.houseofrepresentatives.nl/sites/default/files/atoms/files/verslag_pok_definitief-en-gb.docx.pdf[Copie archivée]
+* link:https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/18078/index.do[Canada (Ministre de la Citoyenneté et de l’Immigration) c. Vavilov, 2019 CSC 65], Cour suprême du Canada, 2019-12-19, paragraphe 94. link:https://web.archive.org/web/20261102165922/https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/18078/index.do[Copie archivée]
+* link:https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html[Loi sur l’accès à l’information, L.R.C. 1985, ch. A-1], article 25, à jour au 2026-11-12. link:https://web.archive.org/web/20261202161843/https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html[Copie archivée]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Loi sur l’accès aux documents des organismes publics et sur la protection des renseignements personnels, RLRQ, c. A-2.1], articles 9 et 14, à jour au 2026-10-15. link:https://web.archive.org/web/20261007185511/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Copie archivée du 2026-10-07, antérieure au texte lu]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Loi sur la justice administrative, RLRQ, c. J-3], articles 11 et 142, à jour au 2026-10-15. link:https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Copie archivée du 2025-11-07, antérieure au texte lu]
+* link:https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000031366350/[Code des relations entre le public et l’administration], article L311-2, à vérifier. link:https://web.archive.org/web/20251226184302/https://codes.droit.org/PDF/Code%20des%20relations%20entre%20le%20public%20et%20l%27administration.pdf[Copie archivée d’une reproduction]
+
+== Historique du document
+
+[cols="1,1,4",options="header"]
+|===
+|Version |Date |Changement
+|0.1.0 |Non publiée |Première version.
+|===

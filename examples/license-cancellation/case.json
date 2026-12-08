@@ -1,0 +1,680 @@
+{
+  "caseTypes": [
+    {
+      "code": "pleasure-craft-license-cancellation",
+      "version": "1.0.0",
+      "status": "active",
+      "title": {
+        "en": "Cancellation of a pleasure craft license",
+        "fr": "Annulation d’un permis d’embarcation de plaisance"
+      },
+      "deployingBodyPartyId": "019d2a01-0100-7000-8000-000000000001",
+      "profiles": [
+        {
+          "code": "core",
+          "version": "0.1.0"
+        },
+        {
+          "code": "ca-federal",
+          "version": "0.1.0"
+        }
+      ],
+      "regime": "administrative",
+      "regimeRule": "pleasure-craft-license-cancellation",
+      "roles": [
+        "respondent",
+        "representative",
+        "handler",
+        "decision-maker",
+        "reviewer"
+      ],
+      "exhibitKinds": [
+        "report",
+        "register-extract",
+        "notice",
+        "submission",
+        "decision-notice"
+      ],
+      "taskTypes": [
+        {
+          "code": "verify-report",
+          "discretionary": false
+        },
+        {
+          "code": "legal-opinion",
+          "discretionary": true,
+          "consultation": true
+        }
+      ],
+      "clocks": [
+        {
+          "code": "representations",
+          "kind": "statutory",
+          "scope": "case",
+          "owedBy": "participant",
+          "owedByRole": "respondent",
+          "periodDays": 30,
+          "startEvent": "notice-of-intent-sent",
+          "stopEvent": "representations-period-ended",
+          "legalSource": {
+            "uri": "https://gazette.gc.ca/rp-pr/p2/2025/2025-12-31/html/sor-dors272-eng.html",
+            "otherLanguageUris": [
+              "https://gazette.gc.ca/rp-pr/p2/2025/2025-12-31/html/sor-dors272-fra.html"
+            ]
+          },
+          "calendar": "ca-federal-national",
+          "expiryEffectRule": "none",
+          "suspensionAllowed": false,
+          "extensionAllowed": false
+        }
+      ],
+      "decisionTypes": [
+        {
+          "code": "pleasure-craft-license-cancellation",
+          "version": "1.0.0",
+          "fullGrantOutcomes": [
+            "not-cancelled"
+          ]
+        }
+      ],
+      "hearingPolicy": "written-representations",
+      "redactionBases": [
+        "third-party-personal-information"
+      ],
+      "confidentialityLevel": "protected-b",
+      "retentionClass": "license-case",
+      "retentionScheduleRef": "example-disposition-authority-2026-001",
+      "serviceStandards": [
+        {
+          "code": "decision-after-representations",
+          "startEvent": "representations-period-ended",
+          "stopEvent": "decision-linked",
+          "target": "P30D",
+          "targetPercent": 80
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "019d2a01-0300-7000-8000-000000000001",
+      "reference": "7KQ2-M9PX-X",
+      "caseType": "pleasure-craft-license-cancellation",
+      "caseTypeVersion": "1.0.0",
+      "handlingBodyPartyId": "019d2a01-0100-7000-8000-000000000001",
+      "subjectPartyIds": [
+        "019d2a01-0200-7000-8000-000000000001"
+      ],
+      "openingCause": "own-motion",
+      "openedAt": "2026-10-26T14:00:00Z",
+      "state": "closed",
+      "stateHistory": [
+        {
+          "state": "open",
+          "at": "2026-10-26T14:00:00Z",
+          "actor": {
+            "actorId": "staff-enforcement-0931",
+            "role": "staff",
+            "subjectPartyId": "019d2a01-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a01-0200-7000-8000-000000000002",
+            "authorityCheckedAt": "2026-10-26T14:00:00Z"
+          },
+          "reason": "report-received"
+        },
+        {
+          "state": "in-progress",
+          "at": "2026-10-27T13:00:00Z",
+          "actor": {
+            "actorId": "staff-licensing-0412",
+            "role": "staff",
+            "subjectPartyId": "019d2a01-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a01-0200-7000-8000-000000000003",
+            "authorityCheckedAt": "2026-11-02T15:00:00Z"
+          },
+          "reason": "handling-started"
+        },
+        {
+          "state": "awaiting-decision",
+          "at": "2026-12-03T14:00:00Z",
+          "actor": {
+            "actorId": "staff-licensing-0412",
+            "role": "staff",
+            "subjectPartyId": "019d2a01-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a01-0200-7000-8000-000000000003",
+            "authorityCheckedAt": "2026-11-02T15:00:00Z"
+          },
+          "reason": "representations-period-ended"
+        },
+        {
+          "state": "decided",
+          "at": "2026-12-04T15:00:00Z",
+          "actor": {
+            "actorId": "staff-licensing-0077",
+            "role": "staff",
+            "subjectPartyId": "019d2a01-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a01-0200-7000-8000-000000000004",
+            "authorityCheckedAt": "2026-12-04T15:00:00Z"
+          },
+          "reason": "decision-linked",
+          "decisionRecordId": "019d2a01-0dec-7000-8000-000000000001",
+          "resultKind": "decided",
+          "outcome": "cancelled"
+        },
+        {
+          "state": "closed",
+          "at": "2026-12-04T16:00:00Z",
+          "actor": {
+            "actorId": "staff-licensing-0077",
+            "role": "staff",
+            "subjectPartyId": "019d2a01-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a01-0200-7000-8000-000000000004",
+            "authorityCheckedAt": "2026-12-04T15:00:00Z"
+          },
+          "reason": "decision-notified",
+          "closureReason": "decided",
+          "noticeExhibitId": "019d2a01-0700-7000-8000-000000000005"
+        }
+      ],
+      "ownerHistory": [
+        {
+          "owner": {
+            "kind": "queue",
+            "queueCode": "license-review",
+            "unitPartyId": "019d2a01-0100-7000-8000-000000000002"
+          },
+          "at": "2026-10-26T14:00:00Z",
+          "actor": {
+            "actorId": "svc-case",
+            "role": "service",
+            "subjectPartyId": "019d2a01-0200-7000-8000-000000000001",
+            "assurance": "verified"
+          },
+          "reason": "new-case"
+        },
+        {
+          "owner": {
+            "kind": "person",
+            "actorId": "staff-licensing-0412"
+          },
+          "at": "2026-10-27T13:00:00Z",
+          "actor": {
+            "actorId": "staff-licensing-0412",
+            "role": "staff",
+            "subjectPartyId": "019d2a01-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a01-0200-7000-8000-000000000003",
+            "authorityCheckedAt": "2026-11-02T15:00:00Z"
+          },
+          "reason": "taken-from-queue"
+        }
+      ],
+      "milestones": [
+        {
+          "code": "notice-of-intent-sent",
+          "at": "2026-11-02T15:00:00Z"
+        },
+        {
+          "code": "representations-received",
+          "at": "2026-11-20T18:30:00Z"
+        }
+      ],
+      "firstActionAt": "2026-10-27T13:00:00Z",
+      "closures": [
+        {
+          "at": "2026-12-04T16:00:00Z",
+          "reason": "decided",
+          "noticeExhibitId": "019d2a01-0700-7000-8000-000000000005",
+          "decisionRecordId": "019d2a01-0dec-7000-8000-000000000001"
+        }
+      ],
+      "confidentialityLevel": "protected-b",
+      "clocks": [
+        {
+          "code": "representations",
+          "scope": "case",
+          "owedBy": "participant",
+          "owedByParticipantId": "019d2a01-0500-7000-8000-000000000001",
+          "expiryEffect": "none",
+          "history": {
+            "code": "representations",
+            "changes": [
+              {
+                "change": "started",
+                "at": "2026-11-02T15:00:00Z"
+              },
+              {
+                "change": "stopped",
+                "at": "2026-12-03T05:00:00Z"
+              }
+            ]
+          },
+          "deadline": {
+            "date": "2026-12-02",
+            "recordedAt": "2026-11-02T15:00:00Z",
+            "referral": {
+              "code": "calendar-incomplete",
+              "referredAt": "2026-11-02T15:00:00Z",
+              "setBy": {
+                "actorId": "staff-licensing-0412",
+                "role": "staff",
+                "subjectPartyId": "019d2a01-0200-7000-8000-000000000001",
+                "assurance": "verified",
+                "actingPartyId": "019d2a01-0200-7000-8000-000000000003",
+                "authorityCheckedAt": "2026-11-02T15:00:00Z"
+              },
+              "setAt": "2026-11-02T15:20:00Z"
+            }
+          },
+          "expiry": {
+            "at": "2026-12-03T05:00:00Z",
+            "effect": "none",
+            "eventId": "019d2a01-0e00-7000-8000-000000000002"
+          }
+        }
+      ],
+      "decisionLinks": [
+        {
+          "decisionRecordId": "019d2a01-0dec-7000-8000-000000000001",
+          "decisionType": "pleasure-craft-license-cancellation",
+          "linkedAt": "2026-12-04T15:00:00Z",
+          "linkedBy": {
+            "actorId": "staff-licensing-0077",
+            "role": "staff",
+            "subjectPartyId": "019d2a01-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a01-0200-7000-8000-000000000004",
+            "authorityCheckedAt": "2026-12-04T15:00:00Z"
+          },
+          "resultKind": "decided",
+          "outcome": "cancelled",
+          "reliedOnExhibitIds": [
+            "019d2a01-0700-7000-8000-000000000001",
+            "019d2a01-0700-7000-8000-000000000002",
+            "019d2a01-0700-7000-8000-000000000004"
+          ],
+          "recourseDeadline": "2027-01-04"
+        }
+      ],
+      "retention": {
+        "retentionClass": "license-case",
+        "scheduleRef": "example-disposition-authority-2026-001",
+        "closedAt": "2026-12-04T16:00:00Z",
+        "lastDocumentDate": "2026-12-04",
+        "finalDisposition": "destroy"
+      },
+      "createdAt": "2026-10-26T14:00:00Z",
+      "updatedAt": "2026-12-04T16:00:00Z"
+    }
+  ],
+  "participants": [
+    {
+      "id": "019d2a01-0500-7000-8000-000000000001",
+      "caseId": "019d2a01-0300-7000-8000-000000000001",
+      "role": "respondent",
+      "partyId": "019d2a01-0200-7000-8000-000000000001",
+      "validity": {
+        "start": "2026-10-26T14:00:00Z"
+      },
+      "assurance": "verified",
+      "language": "en",
+      "contactPreference": "post",
+      "createdAt": "2026-10-26T14:00:00Z",
+      "updatedAt": "2026-10-26T14:00:00Z"
+    },
+    {
+      "id": "019d2a01-0500-7000-8000-000000000002",
+      "caseId": "019d2a01-0300-7000-8000-000000000001",
+      "role": "handler",
+      "actorId": "staff-licensing-0412",
+      "validity": {
+        "start": "2026-10-27T13:00:00Z"
+      },
+      "createdAt": "2026-10-27T13:00:00Z",
+      "updatedAt": "2026-10-27T13:00:00Z"
+    },
+    {
+      "id": "019d2a01-0500-7000-8000-000000000003",
+      "caseId": "019d2a01-0300-7000-8000-000000000001",
+      "role": "decision-maker",
+      "actorId": "staff-licensing-0077",
+      "validity": {
+        "start": "2026-12-03T14:00:00Z"
+      },
+      "createdAt": "2026-12-03T14:00:00Z",
+      "updatedAt": "2026-12-03T14:00:00Z"
+    }
+  ],
+  "noticesOfIntent": [
+    {
+      "id": "019d2a01-0600-7000-8000-000000000001",
+      "caseId": "019d2a01-0300-7000-8000-000000000001",
+      "addresseeParticipantIds": [
+        "019d2a01-0500-7000-8000-000000000001"
+      ],
+      "grounds": [
+        "false-information-on-application"
+      ],
+      "noticeExhibitId": "019d2a01-0700-7000-8000-000000000003",
+      "complaintExhibitIds": [
+        "019d2a01-0700-7000-8000-000000000001"
+      ],
+      "sentAt": "2026-11-02T15:00:00Z",
+      "responseClockCode": "representations",
+      "responseExhibitIds": [
+        "019d2a01-0700-7000-8000-000000000004"
+      ],
+      "regimeRule": "pleasure-craft-license-cancellation",
+      "createdAt": "2026-11-02T15:00:00Z",
+      "updatedAt": "2026-11-20T18:30:00Z"
+    }
+  ],
+  "exhibits": [
+    {
+      "id": "019d2a01-0700-7000-8000-000000000001",
+      "caseId": "019d2a01-0300-7000-8000-000000000001",
+      "number": "E-1",
+      "kind": "report",
+      "versions": [
+        {
+          "version": 1,
+          "documentUri": "https://documents.example.org/store/019d2a01-07a0-7000-8000-000000000001",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "711753c2ef0e4ea689d05e28130cec4155227d7aefb0a229ac741a91e863a3ed"
+          },
+          "mediaType": "application/pdf",
+          "registeredAt": "2026-10-26T14:00:00Z"
+        }
+      ],
+      "provenance": {
+        "producedBy": "person",
+        "suppliedBy": {
+          "actorId": "staff-enforcement-0931",
+          "role": "staff",
+          "subjectPartyId": "019d2a01-0200-7000-8000-000000000001",
+          "assurance": "verified",
+          "actingPartyId": "019d2a01-0200-7000-8000-000000000002",
+          "authorityCheckedAt": "2026-10-26T14:00:00Z"
+        },
+        "channel": "email",
+        "receivedAt": "2026-10-26T14:00:00Z"
+      },
+      "visibility": "parties",
+      "createdAt": "2026-10-26T14:00:00Z",
+      "updatedAt": "2026-10-26T14:00:00Z",
+      "disclosures": [
+        {
+          "participantId": "019d2a01-0500-7000-8000-000000000001",
+          "at": "2026-11-02T15:00:00Z",
+          "channel": "paper",
+          "by": {
+            "actorId": "staff-licensing-0412",
+            "role": "staff",
+            "subjectPartyId": "019d2a01-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a01-0200-7000-8000-000000000003",
+            "authorityCheckedAt": "2026-11-02T15:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "019d2a01-0700-7000-8000-000000000002",
+      "caseId": "019d2a01-0300-7000-8000-000000000001",
+      "number": "E-2",
+      "kind": "register-extract",
+      "versions": [
+        {
+          "version": 1,
+          "documentUri": "https://documents.example.org/store/019d2a01-07a0-7000-8000-000000000002",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "ae9a92bf6f7c83d40ff439b70ea5feace419a2a60f3e56d6ecba8cf96d0a3500"
+          },
+          "mediaType": "application/pdf",
+          "registeredAt": "2026-10-27T13:10:00Z"
+        }
+      ],
+      "provenance": {
+        "producedBy": "system",
+        "suppliedBy": {
+          "actorId": "svc-case",
+          "role": "service",
+          "subjectPartyId": "019d2a01-0200-7000-8000-000000000001",
+          "assurance": "verified"
+        },
+        "channel": "digital",
+        "receivedAt": "2026-10-27T13:10:00Z",
+        "system": "Example pleasure craft license register",
+        "systemVersion": "4.2.1",
+        "knownIssuesRef": "https://register.example.org/known-issues/4.2.1"
+      },
+      "visibility": "parties",
+      "createdAt": "2026-10-27T13:10:00Z",
+      "updatedAt": "2026-10-27T13:10:00Z",
+      "disclosures": [
+        {
+          "participantId": "019d2a01-0500-7000-8000-000000000001",
+          "at": "2026-11-02T15:00:00Z",
+          "channel": "paper",
+          "by": {
+            "actorId": "staff-licensing-0412",
+            "role": "staff",
+            "subjectPartyId": "019d2a01-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a01-0200-7000-8000-000000000003",
+            "authorityCheckedAt": "2026-11-02T15:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "019d2a01-0700-7000-8000-000000000003",
+      "caseId": "019d2a01-0300-7000-8000-000000000001",
+      "number": "E-3",
+      "kind": "notice",
+      "versions": [
+        {
+          "version": 1,
+          "documentUri": "https://documents.example.org/store/019d2a01-07a0-7000-8000-000000000003",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "21f0a0610a354b4989f3686d5c57fc9ceb379c0b527b1d27b1acad1f809dfec8"
+          },
+          "mediaType": "application/pdf",
+          "registeredAt": "2026-11-02T15:00:00Z"
+        }
+      ],
+      "provenance": {
+        "producedBy": "person",
+        "suppliedBy": {
+          "actorId": "staff-licensing-0412",
+          "role": "staff",
+          "subjectPartyId": "019d2a01-0200-7000-8000-000000000001",
+          "assurance": "verified",
+          "actingPartyId": "019d2a01-0200-7000-8000-000000000003",
+          "authorityCheckedAt": "2026-11-02T15:00:00Z"
+        },
+        "channel": "paper",
+        "receivedAt": "2026-11-02T15:00:00Z"
+      },
+      "visibility": "parties",
+      "createdAt": "2026-11-02T15:00:00Z",
+      "updatedAt": "2026-11-02T15:00:00Z",
+      "disclosures": [
+        {
+          "participantId": "019d2a01-0500-7000-8000-000000000001",
+          "at": "2026-11-02T15:00:00Z",
+          "channel": "paper",
+          "by": {
+            "actorId": "staff-licensing-0412",
+            "role": "staff",
+            "subjectPartyId": "019d2a01-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a01-0200-7000-8000-000000000003",
+            "authorityCheckedAt": "2026-11-02T15:00:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "019d2a01-0700-7000-8000-000000000004",
+      "caseId": "019d2a01-0300-7000-8000-000000000001",
+      "number": "E-4",
+      "kind": "submission",
+      "versions": [
+        {
+          "version": 1,
+          "documentUri": "https://documents.example.org/store/019d2a01-07a0-7000-8000-000000000004",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "3041d93b26d38f134a811e6df37359266820d7b251af5e6239614e1906bb2828"
+          },
+          "mediaType": "application/pdf",
+          "registeredAt": "2026-11-20T18:30:00Z"
+        }
+      ],
+      "provenance": {
+        "producedBy": "person",
+        "suppliedBy": {
+          "actorId": "acct-100201",
+          "role": "applicant",
+          "subjectPartyId": "019d2a01-0200-7000-8000-000000000001",
+          "assurance": "verified",
+          "actingPartyId": "019d2a01-0200-7000-8000-000000000001",
+          "authorityCheckedAt": "2026-11-20T18:30:00Z"
+        },
+        "channel": "email",
+        "receivedAt": "2026-11-20T18:30:00Z",
+        "suppliedByParticipantId": "019d2a01-0500-7000-8000-000000000001"
+      },
+      "visibility": "parties",
+      "createdAt": "2026-11-20T18:30:00Z",
+      "updatedAt": "2026-11-20T18:30:00Z"
+    },
+    {
+      "id": "019d2a01-0700-7000-8000-000000000005",
+      "caseId": "019d2a01-0300-7000-8000-000000000001",
+      "number": "E-5",
+      "kind": "decision-notice",
+      "versions": [
+        {
+          "version": 1,
+          "documentUri": "https://documents.example.org/store/019d2a01-07a0-7000-8000-000000000005",
+          "digest": {
+            "algorithm": "sha-256",
+            "value": "dc00234a55569ee04cafc19e635a4c8c0050848ed1ecdf0035c5b8ca7e8bcd82"
+          },
+          "mediaType": "application/pdf",
+          "registeredAt": "2026-12-04T16:00:00Z"
+        }
+      ],
+      "provenance": {
+        "producedBy": "person",
+        "suppliedBy": {
+          "actorId": "staff-licensing-0077",
+          "role": "staff",
+          "subjectPartyId": "019d2a01-0200-7000-8000-000000000001",
+          "assurance": "verified",
+          "actingPartyId": "019d2a01-0200-7000-8000-000000000004",
+          "authorityCheckedAt": "2026-12-04T15:00:00Z"
+        },
+        "channel": "paper",
+        "receivedAt": "2026-12-04T16:00:00Z"
+      },
+      "visibility": "parties",
+      "createdAt": "2026-12-04T16:00:00Z",
+      "updatedAt": "2026-12-04T16:00:00Z",
+      "disclosures": [
+        {
+          "participantId": "019d2a01-0500-7000-8000-000000000001",
+          "at": "2026-12-04T16:00:00Z",
+          "channel": "paper",
+          "by": {
+            "actorId": "staff-licensing-0077",
+            "role": "staff",
+            "subjectPartyId": "019d2a01-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a01-0200-7000-8000-000000000004",
+            "authorityCheckedAt": "2026-12-04T15:00:00Z"
+          }
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "019d2a01-0800-7000-8000-000000000001",
+      "caseId": "019d2a01-0300-7000-8000-000000000001",
+      "type": "verify-report",
+      "assigneeRole": "handler",
+      "assigneeActorId": "staff-licensing-0412",
+      "state": "completed",
+      "stateHistory": [
+        {
+          "state": "open",
+          "at": "2026-10-27T13:00:00Z",
+          "actor": {
+            "actorId": "staff-licensing-0412",
+            "role": "staff",
+            "subjectPartyId": "019d2a01-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a01-0200-7000-8000-000000000003",
+            "authorityCheckedAt": "2026-11-02T15:00:00Z"
+          },
+          "reason": "case-plan"
+        },
+        {
+          "state": "completed",
+          "at": "2026-10-30T17:00:00Z",
+          "actor": {
+            "actorId": "staff-licensing-0412",
+            "role": "staff",
+            "subjectPartyId": "019d2a01-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "actingPartyId": "019d2a01-0200-7000-8000-000000000003",
+            "authorityCheckedAt": "2026-11-02T15:00:00Z"
+          },
+          "reason": "report-checked"
+        }
+      ],
+      "outcome": "report-confirmed",
+      "addedBy": {
+        "actorId": "staff-licensing-0412",
+        "role": "staff",
+        "subjectPartyId": "019d2a01-0200-7000-8000-000000000001",
+        "assurance": "verified",
+        "actingPartyId": "019d2a01-0200-7000-8000-000000000003",
+        "authorityCheckedAt": "2026-11-02T15:00:00Z"
+      },
+      "createdAt": "2026-10-27T13:00:00Z",
+      "updatedAt": "2026-10-30T17:00:00Z"
+    }
+  ],
+  "statusProjections": [
+    {
+      "caseId": "019d2a01-0300-7000-8000-000000000001",
+      "reference": "7KQ2-M9PX-X",
+      "label": "closed",
+      "since": "2026-12-04T16:00:00Z",
+      "handlingBodyPartyId": "019d2a01-0100-7000-8000-000000000001",
+      "updatedAt": "2026-12-04T16:00:00Z"
+    }
+  ],
+  "accessEvents": [
+    {
+      "id": "019d2a01-0acc-7000-8000-000000000001",
+      "caseId": "019d2a01-0300-7000-8000-000000000001",
+      "exhibitId": "019d2a01-0700-7000-8000-000000000002",
+      "actorId": "staff-licensing-0412",
+      "at": "2026-10-27T13:15:00Z",
+      "purpose": "case-handling",
+      "holdsRoleOnCase": true
+    }
+  ]
+}

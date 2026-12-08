@@ -1,0 +1,465 @@
+{
+  "@context": {
+    "dct": "http://purl.org/dc/terms/",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "https://fpsot.org/vocabularies/case-link-kinds",
+      "@type": "skos:ConceptScheme",
+      "dct:license": {
+        "@id": "https://spdx.org/licenses/Community-Spec-1.0"
+      },
+      "dct:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-08"
+      },
+      "dct:publisher": {
+        "@id": "https://fpsot.org/"
+      },
+      "owl:versionInfo": "0.1.0",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "How one case relates to another case (CAS-100)."
+        },
+        {
+          "@language": "fr",
+          "@value": "Comment une affaire se rattache à une autre (CAS-100)."
+        }
+      ],
+      "skos:hasTopConcept": [
+        {
+          "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/appeal-of"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/duplicate-of"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/follow-up-of"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/judicial-review-of"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/merged-into"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/part-of"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/reconsideration-of"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/referred-back-from"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/related"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/review-of"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/revision-of"
+        },
+        {
+          "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/split-from"
+        }
+      ],
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Kinds of links between cases"
+        },
+        {
+          "@language": "fr",
+          "@value": "Genres de liens entre affaires"
+        }
+      ],
+      "skos:scopeNote": [
+        {
+          "@language": "en",
+          "@value": "Closed list: a minor release cannot add concepts, since the rules of the case specification name each one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Liste fermée : une version mineure ne peut pas ajouter de concepts, puisque les règles de la spécification sur le traitement des affaires nomment chacun d’eux."
+        }
+      ]
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/appeal-of",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "This case is an appeal against a decision of the other case."
+        },
+        {
+          "@language": "fr",
+          "@value": "Cette affaire est un recours contre une décision de l’autre affaire."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      },
+      "skos:notation": "appeal-of",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Appeal of"
+        },
+        {
+          "@language": "fr",
+          "@value": "Recours contre"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/duplicate-of",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "This case handles the same matter for the same party as the other one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Cette affaire traite le même objet pour la même partie que l’autre."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      },
+      "skos:notation": "duplicate-of",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Duplicate of"
+        },
+        {
+          "@language": "fr",
+          "@value": "Doublon de"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/follow-up-of",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The other case gave rise to this one."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’autre affaire a donné lieu à celle-ci."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      },
+      "skos:notation": "follow-up-of",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Follow-up of"
+        },
+        {
+          "@language": "fr",
+          "@value": "Suite de"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/judicial-review-of",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A court reviews a decision of the other case."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un tribunal judiciaire contrôle une décision de l’autre affaire."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      },
+      "skos:notation": "judicial-review-of",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Judicial review of"
+        },
+        {
+          "@language": "fr",
+          "@value": "Contrôle judiciaire de"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/merged-into",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The other case took over the matter of this one."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’autre affaire a repris l’objet de celle-ci."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      },
+      "skos:notation": "merged-into",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Merged into"
+        },
+        {
+          "@language": "fr",
+          "@value": "Jointe à"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/part-of",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "This case handles one part of the matter of the other case."
+        },
+        {
+          "@language": "fr",
+          "@value": "Cette affaire traite une partie de l’objet de l’autre affaire."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      },
+      "skos:notation": "part-of",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Part of"
+        },
+        {
+          "@language": "fr",
+          "@value": "Partie de"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/reconsideration-of",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "This case reconsiders a decision of the other case."
+        },
+        {
+          "@language": "fr",
+          "@value": "Cette affaire réexamine une décision de l’autre affaire."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      },
+      "skos:notation": "reconsideration-of",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Reconsideration of"
+        },
+        {
+          "@language": "fr",
+          "@value": "Réexamen de"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/referred-back-from",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "A court or a tribunal sent the matter back from the other case."
+        },
+        {
+          "@language": "fr",
+          "@value": "Un tribunal a renvoyé l’affaire à partir de l’autre affaire."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      },
+      "skos:notation": "referred-back-from",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Referred back from"
+        },
+        {
+          "@language": "fr",
+          "@value": "Renvoyée par"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/related",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "The other case bears on this one in another way."
+        },
+        {
+          "@language": "fr",
+          "@value": "L’autre affaire se rapporte à celle-ci d’une autre façon."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      },
+      "skos:notation": "related",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Related"
+        },
+        {
+          "@language": "fr",
+          "@value": "Liée"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/review-of",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "This case reviews a decision of the other case."
+        },
+        {
+          "@language": "fr",
+          "@value": "Cette affaire révise une décision de l’autre affaire."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      },
+      "skos:notation": "review-of",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Review of"
+        },
+        {
+          "@language": "fr",
+          "@value": "Révision de"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/revision-of",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "This case revises or revokes a decision that the same tribunal made in the other case."
+        },
+        {
+          "@language": "fr",
+          "@value": "Cette affaire révise ou révoque une décision que le même tribunal a prise dans l’autre affaire."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      },
+      "skos:notation": "revision-of",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Revision of"
+        },
+        {
+          "@language": "fr",
+          "@value": "Révision ou révocation de"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      }
+    },
+    {
+      "@id": "https://fpsot.org/vocabularies/case-link-kinds/concepts/split-from",
+      "@type": "skos:Concept",
+      "skos:definition": [
+        {
+          "@language": "en",
+          "@value": "This case took over part of the matter of the other one."
+        },
+        {
+          "@language": "fr",
+          "@value": "Cette affaire a repris une partie de l’objet de l’autre."
+        }
+      ],
+      "skos:inScheme": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      },
+      "skos:notation": "split-from",
+      "skos:prefLabel": [
+        {
+          "@language": "en",
+          "@value": "Split from"
+        },
+        {
+          "@language": "fr",
+          "@value": "Détachée de"
+        }
+      ],
+      "skos:topConceptOf": {
+        "@id": "https://fpsot.org/vocabularies/case-link-kinds"
+      }
+    }
+  ]
+}

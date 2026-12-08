@@ -1,15 +1,76 @@
-= Guide
-:page-type: explanation
+= Traiter les affaires selon la spécification sur le traitement des affaires
+:page-type: how-to
 include::_fpsot-terms.adoc[]
 
-Cette page explique la spécification aux personnes qui l’adoptent.
-Chaque page de guide a un seul type.
-C’est un tutoriel, un guide pratique, une référence ou une explication.
+Ce guide mène un organisme public d’un programme jusqu’à des affaires conformes.
+Chaque étape cite la règle qu’elle respecte.
+Il ne constitue pas un avis juridique.
+La page des questions pour les conseillers juridiques énumère les points qu’un avocat doit régler.
+Les fichiers de `examples/` suivent huit affaires synthétiques à travers chaque étape.
+
+== Nommer le droit applicable
+
+Trouvez le profil dont la loi s’applique à chaque type d’affaire, comme `ca-federal` ou `ca-qc`, selon CAS-010.
+Si aucun ne convient, rédigez-en un.
+Citez une source pour chaque valeur, selon CAS-011.
+Désignez par référence chaque calendrier de la spécification sur les demandes, selon CAS-012.
+Gardez chaque valeur juridique dans le profil, jamais dans le code.
+
+== Décrire le type d’affaire
+
+Décrivez chaque genre d’affaire comme un type d’affaire, avec un code et une version, selon CAS-020.
+Déclarez son régime, ses rôles, ses genres de pièces et ses tâches, selon CAS-021 et CAS-022.
+Déclarez aussi ses décomptes et ses types de décision.
+Publiez ses normes de service avec leurs événements de début et de fin, selon CAS-024.
+Le fichier `examples/license-cancellation/case.json` contient un type d’affaire qui annule un permis d’embarcation de plaisance.
+
+== Ouvrir chaque affaire et en répondre
+
+Donnez à chaque affaire son propre numéro, et gardez celui de la demande qui l’a ouverte, selon CAS-036 et CAS-040.
+Donnez à chaque affaire ouverte un seul titulaire, et consignez chaque changement de titulaire, selon CAS-037.
+Signalez une affaire que rien ne fait avancer, selon CAS-038.
+Montrez à chaque partie un état tiré d’une liste fermée, sans nom du personnel ni issue, selon CAS-041.
+
+== Faire courir les décomptes
+
+Calculez chaque échéance sur un calendrier d’un profil, selon CAS-061.
+Renvoyez-la à une personne quand une valeur manque, selon CAS-013.
+Consignez chaque suspension avec son motif, sa cause et son avis, selon CAS-062.
+Ne laissez jamais courir un décompte pendant une suspension, selon CAS-064.
+À l’expiration, émettez l’effet que donne le profil, et ne consignez jamais de décision, selon CAS-065.
+Envoyez un préavis avant une décision défavorable quand le régime l’exige, selon CAS-066.
+
+== Garder la preuve
+
+Gardez chaque pièce comme référence avec ses versions, son condensé et sa provenance, selon CAS-070 et CAS-071.
+Consignez chaque communication, et gardez chaque original à côté de sa copie caviardée, selon CAS-073 et CAS-074.
+Communiquez à chaque partie, avant la décision, chaque pièce sur laquelle la décision s’appuie, selon CAS-075.
+
+== Entendre et trancher
+
+Réservez chaque séance d’une audience par la spécification sur les rendez-vous, selon CAS-091.
+Prenez la publicité, les modes et l’enregistrement dans la politique d’audience du profil, selon CAS-092 à CAS-098.
+Refusez une personne récusée, et une personne qui a pris part à une décision en révision, selon CAS-055 et CAS-056.
+Liez chaque enregistrement de décision, et ne faites passer l’affaire à `decided` que par l’un d’eux, selon CAS-033.
+
+== Fermer, réviser et conserver
+
+Fermez chaque affaire avec un motif codé et un avis, selon CAS-034.
+Gardez chaque fermeture quand l’affaire rouvre, selon CAS-035.
+Ouvrez une nouvelle affaire pour chaque révision ou recours, liée à la décision contestée, selon CAS-101.
+Posez une préservation quand une demande ou une instance a besoin des données, selon CAS-115.
+N’éliminez rien sous une préservation, selon CAS-116.
+
+== Le prouver
+
+Envoyez les événements de CAS-121, et publiez les indicateurs de CAS-123.
+Exécutez `bash examples/test-examples.sh` sur vos propres données d’essai, selon CAS-124.
+Un fournisseur qui en remplace un autre réussit la même suite, selon CAS-127.
 
 == Historique du document
 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.1.0 |2026-11-03 |Première version.
+|0.1.0 |Non publiée |Première version.
 |===

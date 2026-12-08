@@ -1,0 +1,31 @@
+# Comparison data. The format is defined by fpsot-spec-doc (model/jurisdiction.yaml).
+# The federal acts were read at the Justice Laws Website, current to 2026-11-12, and the Baker
+# judgment at the Supreme Court of Canada. This file is informational and not legal advice.
+code: CA
+name: {en: Canada, fr: Canada}
+rows:
+  - id: CAS-065
+    text: {en: "No general federal statute turns silence into a decision, but the access acts deem a refusal when an institution misses the time limit, which opens a complaint to the commissioner. Elsewhere, the Federal Court may order a body to do what it has unreasonably delayed.", fr: "Aucune loi fédérale générale ne fait du silence une décision, mais les lois sur l’accès réputent un refus quand une institution dépasse le délai, ce qui ouvre une plainte au commissaire. Ailleurs, la Cour fédérale peut ordonner à un organisme de faire ce qu’il a tardé à faire de façon déraisonnable."}
+    status: same
+    source: {title: "Access to Information Act, R.S.C. 1985, c. A-1, subsection 10(3)", date: "2026-11-12", url: "https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html", archive: "https://web.archive.org/web/20261202161843/https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html"}
+    last_checked: "2026-12-07"
+  - id: CAS-066
+    text: {en: "The content of procedural fairness depends on the context of each decision, so no general federal duty sets a prior notice. Program statutes may set one.", fr: "Le contenu de l’équité procédurale dépend du contexte de chaque décision, de sorte qu’aucune obligation fédérale générale n’impose de préavis. Les lois de programme peuvent en imposer un."}
+    status: looser
+    source: {title: "Baker v. Canada (Minister of Citizenship and Immigration), [1999] 2 SCR 817, paragraphs 21 to 28", date: "1999-07-09", url: "https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/1717/index.do", archive: "https://web.archive.org/web/20261119172457/https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/1717/index.do"}
+    last_checked: "2026-12-07"
+  - id: CAS-056
+    text: {en: "Decisions must be free of a reasonable apprehension of bias, and the rule reaches officers who play a significant role, such as those who recommend.", fr: "Les décisions doivent être exemptes de crainte raisonnable de partialité, et la règle vise les agents qui jouent un rôle important, comme ceux qui recommandent."}
+    status: same
+    source: {title: "Baker v. Canada (Minister of Citizenship and Immigration), [1999] 2 SCR 817, paragraphs 45 and 46", date: "1999-07-09", url: "https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/1717/index.do", archive: "https://web.archive.org/web/20261119172457/https://decisions.scc-csc.ca/scc-csc/scc-csc/en/item/1717/index.do"}
+    last_checked: "2026-12-07"
+  - id: CAS-093
+    text: {en: "Proceedings of the Immigration and Refugee Board are public, with private exceptions, while its refugee divisions sit in private by default.", fr: "Les procédures de la Commission de l’immigration et du statut de réfugié sont publiques, avec des exceptions, mais ses sections des réfugiés siègent à huis clos par défaut."}
+    status: same
+    source: {title: "Immigration and Refugee Protection Act, S.C. 2001, c. 27, section 166", date: "2026-11-12", url: "https://laws-lois.justice.gc.ca/eng/acts/I-2.5/FullText.html", archive: "https://web.archive.org/web/20261201043459/https://laws-lois.justice.gc.ca/eng/acts/i-2.5/FullText.html"}
+    last_checked: "2026-12-07"
+  - id: CAS-115
+    text: {en: "Destroying, altering or hiding a record with intent to deny a right of access is an offense.", fr: "Détruire, modifier ou cacher un document dans l’intention d’entraver le droit d’accès est une infraction."}
+    status: same
+    source: {title: "Access to Information Act, R.S.C. 1985, c. A-1, section 67.1", date: "2026-11-12", url: "https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html", archive: "https://web.archive.org/web/20261202161843/https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html"}
+    last_checked: "2026-12-07"

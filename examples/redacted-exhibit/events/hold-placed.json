@@ -1,0 +1,21 @@
+{
+  "specversion": "1.0",
+  "id": "019d2a06-0e00-7000-8000-000000000001",
+  "source": "/v1/cases",
+  "type": "org.fpsot.case.hold.changed",
+  "time": "2026-11-15T14:00:00Z",
+  "datacontenttype": "application/json",
+  "subject": "019d2a06-0300-7000-8000-000000000001",
+  "dataschema": "https://fpsot.org/schemas/case/events/org.fpsot.case.hold.changed.schema.json",
+  "data": {
+    "caseId": "019d2a06-0300-7000-8000-000000000001",
+    "holdId": "019d2a06-0b10-7000-8000-000000000001",
+    "kind": "access-request",
+    "action": "placed",
+    "at": "2026-11-15T14:00:00Z",
+    "actor": {
+      "actorId": "agent-plaintes-0311",
+      "role": "staff"
+    }
+  }
+}
