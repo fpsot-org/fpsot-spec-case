@@ -155,5 +155,5 @@ Elle relie des systèmes d’affaires judiciaires et de preuves, et n’a aucun 
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.1.0 |Non publiée |Première version.
+|0.1.0 |2026-12-08 |Première version.
 |===

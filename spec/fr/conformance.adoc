@@ -128,5 +128,5 @@ Un organisme peut alors changer de fournisseur sans modifier ses affaires.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.1.0 |Non publiée |Première version.
+|0.1.0 |2026-12-08 |Première version.
 |===

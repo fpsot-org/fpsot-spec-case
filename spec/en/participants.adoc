@@ -137,5 +137,5 @@ A recorded measure such as written contact only lets the service see such a call
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.1.0 |Unreleased |First version.
+|0.1.0 |2026-12-08 |First version.
 |===

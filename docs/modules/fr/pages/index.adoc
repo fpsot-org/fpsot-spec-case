@@ -72,5 +72,5 @@ Un fournisseur qui en remplace un autre réussit la même suite, selon CAS-127.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.1.0 |Non publiée |Première version.
+|0.1.0 |2026-12-08 |Première version.
 |===
