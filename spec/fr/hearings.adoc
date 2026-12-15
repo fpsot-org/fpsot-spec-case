@@ -116,5 +116,5 @@ Ces règles sont _à vérifier_, car leur page n’indique aucune date de mise �
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.1.0 |Non publiée |Première version.
+|0.1.0 |2026-12-08 |Première version.
 |===

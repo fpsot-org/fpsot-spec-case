@@ -6,6 +6,12 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-15
+
+### Fixed
+
+- Document history: the 0.1.0 row of every page gives its release date, 2026-12-08, in place of "Unreleased".
+
 ## [0.1.0] - 2026-12-08
 
 ### Added

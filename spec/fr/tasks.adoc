@@ -81,5 +81,5 @@ OBS-076 permet aux événements d’affaires de nommer le modèle de processus d
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.1.0 |Non publiée |Première version.
+|0.1.0 |2026-12-08 |Première version.
 |===
