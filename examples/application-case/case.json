@@ -119,7 +119,7 @@
             "subjectPartyId": "019d2a02-0200-7000-8000-000000000001",
             "assurance": "verified",
             "actingPartyId": "019d2a02-0200-7000-8000-000000000002",
-            "authorityCheckedAt": "2026-10-15T14:00:00Z"
+            "authorityCheckedAt": "2026-10-06T14:00:00Z"
           },
           "reason": "handling-started"
         }
@@ -297,7 +297,7 @@
           "subjectPartyId": "019d2a02-0200-7000-8000-000000000001",
           "assurance": "verified",
           "actingPartyId": "019d2a02-0200-7000-8000-000000000001",
-          "authorityCheckedAt": "2026-10-29T15:00:00Z"
+          "authorityCheckedAt": "2026-10-02T13:00:00Z"
         },
         "channel": "digital",
         "receivedAt": "2026-10-02T13:00:00Z",
@@ -426,7 +426,7 @@
             "subjectPartyId": "019d2a02-0200-7000-8000-000000000001",
             "assurance": "verified",
             "actingPartyId": "019d2a02-0200-7000-8000-000000000002",
-            "authorityCheckedAt": "2026-10-15T14:00:00Z"
+            "authorityCheckedAt": "2026-10-06T14:00:00Z"
           },
           "reason": "case-plan"
         },
@@ -450,7 +450,7 @@
         "subjectPartyId": "019d2a02-0200-7000-8000-000000000001",
         "assurance": "verified",
         "actingPartyId": "019d2a02-0200-7000-8000-000000000002",
-        "authorityCheckedAt": "2026-10-15T14:00:00Z"
+        "authorityCheckedAt": "2026-10-06T14:00:00Z"
       },
       "createdAt": "2026-10-06T14:00:00Z",
       "updatedAt": "2026-10-29T16:00:00Z"
@@ -472,7 +472,7 @@
         "subjectPartyId": "019d2a02-0200-7000-8000-000000000001",
         "assurance": "verified",
         "actingPartyId": "019d2a02-0200-7000-8000-000000000002",
-        "authorityCheckedAt": "2026-10-15T14:00:00Z"
+        "authorityCheckedAt": "2026-10-07T13:00:00Z"
       },
       "createdAt": "2026-10-06T15:00:00Z",
       "updatedAt": "2026-10-07T13:00:00Z"

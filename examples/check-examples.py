@@ -27,8 +27,9 @@ It runs three kinds of checks, and reports every failure with the rule it breaks
   a record, never run during a suspension, end each suspension by a resume or by a stop with its
   cause, take their deadlines from a calendar of a profile or from a person after a referral, take
   only the extensions that their profile allows, and never decide on expiry, nor let the service
-  link a deemed decision; adversity follows from the result kind and the full-grant outcomes of
-  the decision type; an adverse decision follows a notice of intent when the regime asks for one,
+  link a deemed decision; a link marked deemed follows the expiry of its clock and is decided;
+  adversity follows from the result kind and the full-grant outcomes of the decision type; an
+  adverse decision follows a notice of intent when the regime asks for one,
   and relies only on exhibits that each party saw, in time to answer them where the regime gives
   that chance; exhibits keep their versions and their originals, reach only the roles that their
   class reaches, record their provenance and the system that produced them, and are never working
@@ -487,6 +488,31 @@ def check_case_types(c):
                 fail(w, f"service standard {s.get('code')} starts and stops on the same event", "CAS-024")
 
 
+# The final states of an application file under APP-030; the case closures that need the file to move
+# with them (CAS-040).
+FILE_FINAL = {"decided", "withdrawn", "closed"}
+FILE_MUST_MOVE = {"no-further-action", "agreement"}
+
+
+def check_file_move(c, case, w):
+    """A case that an application opened closes as no-further-action or agreement only when its file
+    moves with it, to closed for a reason of APP-039, to decided or to withdrawn; an agreement never
+    closes the file (CAS-040). The check runs where the example carries the file."""
+    f = next((x for x in c.doc.get("applicationFiles") or [] if x.get("id") == case.get("applicationFileId")), None)
+    if f is None:
+        return
+    for h in case.get("stateHistory") or []:
+        reason = h.get("closureReason")
+        if h.get("state") != "closed" or reason not in FILE_MUST_MOVE:
+            continue
+        then = [x.get("state") for x in f.get("stateHistory") or [] if x.get("at", "") <= h.get("at", "")]
+        state = then[-1] if then else None
+        if state not in FILE_FINAL:
+            fail(w, f"closes as {reason} at {h.get('at')} while its application file stays {state}, with no move under APP-039, APP-032 or a withdrawal", "CAS-040")
+        elif reason == "agreement" and state == "closed":
+            fail(w, "closes as agreement, and its application file is closed: an agreement ends the file by a decision or a withdrawal", "CAS-040")
+
+
 def check_cases(c):
     for case in c.cases.values():
         w = f"{c.where}: case {case.get('reference')}"
@@ -514,6 +540,7 @@ def check_cases(c):
         if case.get("confidentialityLevel") not in c.scheme(t):
             fail(w, f"has the confidentiality level {case.get('confidentialityLevel')}, which the scheme of its profiles does not hold", "CAS-113")
         check_file_clocks(c, case, t, w)
+        check_file_move(c, case, w)
         check_history(c, case, t, w)
         check_owner(c, case, w)
         check_stall(c, case, t, w)
@@ -802,6 +829,15 @@ def check_decisions(c, case, t, w):
                     fail(w, f"relies on the exhibit {e.get('number')}, which the {p.get('role')} never saw before the decision", "CAS-075")
                 elif p["id"] in answer and not any(disclosed_to(e, p["id"], s) for s in answer_windows(c, case, p["id"], at)):
                     fail(w, f"relies on the exhibit {e.get('number')}, which the {p.get('role')} could not answer before the decision", "CAS-075")
+        # A deemed record is the deemed decision of a clock that expired with a deemed effect before
+        # the link, and it is decided (CAS-065, DEC-049).
+        if d.get("deemed"):
+            expired = [k for k in case.get("clocks") or [] if deemed.get(d.get("decisionType")) == k.get("code")
+                       and (k.get("expiry") or {}).get("effect") in DEEMED_EFFECTS and (k.get("expiry") or {}).get("at", "9999") <= at]
+            if not expired:
+                fail(w, f"is marked deemed, but no clock of the case whose deemed decision type is {d.get('decisionType')} expired with a deemed effect before it", "CAS-065, DEC-049")
+            if d.get("resultKind") != "decided":
+                fail(w, f"is marked deemed with the result kind {d.get('resultKind')}, not decided", "CAS-065, DEC-049")
         # An expiry never decides: the case service neither links a decision at the expiry of a clock,
         # nor links on its own the deemed decision of a clock at any later instant (CAS-065).
         if d.get("linkedBy", {}).get("role") == "service":
@@ -1411,6 +1447,31 @@ def check_access(c):
 # Events, features, digests and domains
 
 
+# The instant of each act, by the slot that holds its acting party: the authorization engine
+# answers before the act, so authorityCheckedAt is never later (CAS-110, APP-070).
+ACT_INSTANTS = {"actor": ("at", "startedAt"), "linkedBy": ("linkedAt",), "decidedBy": ("decidedAt", "at"),
+                "setBy": ("setAt",), "by": ("at",), "author": ("at", "createdAt"), "suppliedBy": ("receivedAt",),
+                "addedBy": ("createdAt",), "orderedBy": ("orderedAt",), "createdBy": ("createdAt",),
+                "openedBy": ("openedAt",), "placedBy": ("placedAt",), "releasedBy": ("releasedAt",)}
+
+
+def check_authority_checks(c):
+    def walk(obj, path):
+        if isinstance(obj, list):
+            for i, x in enumerate(obj):
+                walk(x, f"{path}[{i}]")
+            return
+        if not isinstance(obj, dict):
+            return
+        for key, v in obj.items():
+            if key in ACT_INSTANTS and isinstance(v, dict) and v.get("authorityCheckedAt"):
+                act = next((obj[k] for k in ACT_INSTANTS[key] if isinstance(obj.get(k), str)), None)
+                if act and instant(v["authorityCheckedAt"]) > instant(act):
+                    fail(c.where, f"{path}.{key} has its authority checked at {v['authorityCheckedAt']}, after the act at {act}", "CAS-110, APP-070")
+            walk(v, f"{path}.{key}")
+    walk(c.doc, "$")
+
+
 def check_events(root, cases):
     schemas = {}
     for path in sorted(glob.glob(os.path.join(root, "registry", "events", "*.schema.json"))):
@@ -1498,6 +1559,7 @@ def main():
         check_batches(c)
         check_projections(c)
         check_access(c)
+        check_authority_checks(c)
     check_events(root, case_ids)
     check_features(root)
     check_weak_digests_and_domains(root)

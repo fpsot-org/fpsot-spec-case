@@ -18,6 +18,12 @@ Il le fait selon IAM-050 et IAM-051.
 Il DOIT vérifier chaque affaire, chaque pièce et chaque champ que nomme une requête, selon API-092.
 Il DOIT répondre `404 Not Found` pour une affaire dont l’appelant ne peut connaître l’existence, comme le conseille API-093.
 
+Un appelant ne peut connaître l’existence d’une affaire quand le moteur d’autorisation ne lui en permet aucune lecture.
+Le service DOIT répondre `403 Forbidden` à un appelant qui peut lire l’affaire, pour un acte qu’il ne peut pas faire.
+Une partie à qui sa propre affaire refuse un acte est un tel appelant.
+Chaque `ActingParty` DOIT consigner dans `authorityCheckedAt` l’instant de la vérification de son acte, selon APP-070.
+Cet instant NE DOIT PAS suivre l’acte.
+
 Une réponse `403` confirmerait l’existence d’une affaire, ce qui peut révéler qu’une personne fait affaire avec l’organisme.
 
 [[CAS-111]]
@@ -29,6 +35,10 @@ Il DOIT aussi indiquer si le lecteur tient un rôle dans l’affaire à cet inst
 
 Ce seul indicateur distingue la lecture par une personne affectée de la lecture par une personne sans rôle dans l’affaire.
 Un outil de surveillance des accès en a besoin plus que de tout autre champ.
+
+La classe `AccessEvent` du modèle des affaires est une vue de l’événement d’accès d’OBS-042.
+La spécification sur l’observabilité ne publie aucun modèle à importer.
+Son `purpose` est le code que l’événement porte dans `org.fpsot.purpose`.
 
 [[CAS-112]]
 *CAS-112.* Chaque modification d’une affaire DOIT être un événement avec son auteur.
@@ -86,5 +96,6 @@ Chaque affaire détruite DOIT laisser une trace de destruction, comme REG-094 le
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |2026-12-16 |Définit une affaire dont l’appelant ne peut connaître l’existence, dit quand une réponse `403` convient, borne l’instant de la vérification de l’autorisation (CAS-110), et présente l’événement d’accès comme une vue d’OBS-042 (CAS-111).
 |0.1.0 |2026-12-08 |Première version.
 |===

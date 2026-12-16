@@ -108,7 +108,13 @@ A case service MUST NOT create or infer a decision record because a clock expire
 It MUST NOT link one on its own for that reason, at the expiry or later.
 Where the profile gives a deemed decision, the clock MUST name the type of that decision.
 The {term-deploying-body} MUST record a deemed decision under DEC-040, and the case service MUST NOT record it.
+That record MUST set `deemed` to `true`, under DEC-049.
 The case service MUST NOT link a decision of that type on its own, whatever the instant.
+
+A decision link MUST copy the `deemed` mark of its record.
+A link marked `deemed` MUST be of the deemed decision type of a clock of the case.
+That clock MUST have expired with a deemed effect before the link.
+The result kind of the link MUST be `decided`.
 
 A case service MUST read each deadline of a recourse from the notice of the decision, under DEC-057.
 It MUST NOT compute that deadline.
@@ -158,7 +164,7 @@ The clock of one case then depends on an event of another.
 * link:https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html[Access to Information Act, R.S.C. 1985, c. A-1], sections 9 and 10, current to 2026-11-12. link:https://web.archive.org/web/20261202161843/https://laws-lois.justice.gc.ca/eng/acts/A-1/FullText.html[Archived copy]
 * link:https://laws-lois.justice.gc.ca/eng/acts/P-21/FullText.html[Privacy Act, R.S.C. 1985, c. P-21], section 16, current to 2026-11-12. link:https://web.archive.org/web/20261109115451/https://laws-lois.justice.gc.ca/eng/acts/P-21/FullText.html[Archived copy of 2026-11-09, older than the text read]
 * link:https://laws-lois.justice.gc.ca/eng/acts/F-7/FullText.html[Federal Courts Act, R.S.C. 1985, c. F-7], section 18.1, current to 2026-11-12. link:https://web.archive.org/web/20261014154333/https://laws-lois.justice.gc.ca/eng/acts/f-7/FullText.html[Archived copy of 2026-10-14, older than the text read]
-* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Loi sur l’accès aux documents des organismes publics et sur la protection des renseignements personnels, RLRQ, c. A-2.1], articles 47 and 52, current to 2026-10-15. link:https://web.archive.org/web/20261007185511/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Archived copy of 2026-10-07, older than the text read]
+* link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Loi sur l’accès aux documents des organismes publics et sur la protection des renseignements personnels, RLRQ, c. A-2.1], articles 47 and 52, current to 2026-10-15. link:https://web.archive.org/web/20260918195718/https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1[Archived copy of 2026-10-07, older than the text read]
 * link:https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Loi sur la justice administrative, RLRQ, c. J-3], articles 5 and 146, current to 2026-10-15. link:https://web.archive.org/web/20251107184238/https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3[Archived copy of 2025-11-07, older than the text read]
 * link:https://gazette.gc.ca/rp-pr/p2/2025/2025-12-31/html/sor-dors272-eng.html[Regulations Amending the Small Vessel Regulations, SOR/2025-272], Canada Gazette, Part II, 2025-12-31, section 107 of the amended regulations. link:https://web.archive.org/web/20260412123703/https://gazette.gc.ca/rp-pr/p2/2025/2025-12-31/html/sor-dors272-eng.html[Archived copy]
 * link:https://www.legifrance.gouv.fr/codes/texte_lc/LEGITEXT000031366350/[Code des relations entre le public et l’administration], articles L114-5, L121-1, L231-1, L232-3 and L411-2, to be verified. link:https://web.archive.org/web/20251226184302/https://codes.droit.org/PDF/Code%20des%20relations%20entre%20le%20public%20et%20l%27administration.pdf[Archived copy of a reproduction]
@@ -168,5 +174,6 @@ The clock of one case then depends on an event of another.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |2026-12-16 |Marks a deemed decision under DEC-049, and links it only after the expiry of its clock (CAS-065).
 |0.1.0 |2026-12-08 |First version.
 |===

@@ -6,11 +6,36 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
+### Changed (breaking)
+
+- CAS-110: the instant in `authorityCheckedAt` of each acting party must not be later than the act, under APP-070, and `examples/check-examples.py` refuses one that is. An acting party checked after its act, which the check accepted, is now refused. The fixtures of seven examples reused one acting party for acts of several dates; each now gives the instant of its own act.
+- CAS-040: when a case that an application opened closes without a decision and its file closes with it, the file moves under APP-030 and APP-039, with its own `closureReason`, never the reason of the case. While its file is open, a case closes as `no-further-action` or `agreement` only when the file moves with it: to `closed` for a reason of APP-039, to `decided` on a decision record, or to `withdrawn`; an agreement never closes the file. A ground outside APP-039, such as a matter that became moot, needs a decision record. A case service of release 0.1.0 that closed such a case and left its file open no longer conforms. An informative table shows how the reasons of `case-closure-reasons` meet the `FileClosureReason` of applications v0.3.0, in both directions.
+- CAS-110: a caller may not know of a case when the authorization engine allows it no read of that case. A caller that may read the case gets `403 Forbidden` for an act that it may not do, such as a party whose own case refuses one act. A case service of release 0.1.0 that answered `404 Not Found` to such a caller no longer conforms.
+
+### Changed
+
+- CAS-065: the deemed decision that the deploying body records sets `deemed` to `true`, under DEC-049 of decisions v0.3.0. A decision link copies that mark in the new slot `DecisionLink.deemed`, and the event `org.fpsot.case.decision.linked` carries it in the optional `deemed`. A link marked `deemed` is of the deemed decision type of a clock of the case that expired with a deemed effect before the link, and is `decided`. The link of `examples/french-silence-clock/` and its event now carry the mark.
+- CAS-111 and CAS-073: the class `AccessEvent` is a view of the access event of OBS-042, and its `purpose` is the code that the event carries in `org.fpsot.purpose`. The visibility classes of an exhibit are the shared code list `VisibilityClass` of the data types model, and REG-070 alone says what each means.
+- The model no longer defines its own `VisibilityClass`, and uses the shared definition of the data types model instead (DAT-090). The codes are the same. `JurisdictionCode`, `ProfileSource` and `LegalSource` also come from the data types model now: `ProfileSource.url` is optional, `ProfileSource.date` any non-empty text and `LegalSource` gains an optional `citation`, so every record that was valid stays valid.
+- The model imports release v0.2.0 of the data types model, release v0.3.0 of the decisions model, release v0.1.2 of the party model, release v0.3.0 of the applications model and release v0.2.0 of the appointments model; their copies replace the files in `model/imports/` unchanged.
+- The `examples` job of the continuous integration installs its tools with the action `setup-example-tools` of `fpsot-org/GitHub-Actions`, and `examples/test-examples.sh` validates the examples and the profiles against the LinkML model and checks the concept schemes with rdflib. With `FPSOT_EXAMPLE_TOOLS=required`, which that action sets, a missing LinkML, rdflib or pyshacl fails the run instead of skipping a step.
+- The pages cite applications v0.3.0, appointments v0.2.0, decisions v0.3.0, data types v0.2.0 and data models v0.1.2.
+- The model is version 0.2.0.
+
+### Added
+
+- Checks of the deemed mark of CAS-065 and of the instant of the authority check of CAS-110, with 4 broken copies in `examples/test-examples.sh`. The accepted copy of a waived notice of intent moves the authority check of its link with the link.
+- The slot `CaseContainer.applicationFiles`, which carries the application files that opened cases, as the applications service holds them. The example `examples/batch-review/` now carries the files of its three cases that applications opened: two `decided` on the decision records of their cases, and one `closed` as `inadmissible` with its basis when its case closed as `no-further-action`.
+- The check of the file move of CAS-040, with 3 broken copies and 1 accepted copy in `examples/test-examples.sh`: a case closed for no further action whose file stays open, a file closed with the reason of the case, an agreement that closes the file, and a file withdrawn when its case closes.
+
 ## [0.1.1] - 2026-12-15
 
 ### Fixed
 
 - Document history: the 0.1.0 row of every page gives its release date, 2026-12-08, in place of "Unreleased".
+- The archived copy of the Act respecting access to documents held by public bodies (A-2.1) is the capture of 2026-09-18: the later capture replays as a refused page.
 
 ## [0.1.0] - 2026-12-08
 
@@ -42,5 +67,7 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - Several archived copies of the federal and Québec texts are older than the text read, and no later copy exists; the references and the profiles say so for each one.
 - The `examples` job installs neither LinkML nor rdflib, so the continuous integration runs neither `linkml-validate` nor the checks of the concept schemes; `examples/test-examples.sh` runs both where they are installed.
 
-[Unreleased]: https://github.com/fpsot-org/fpsot-spec-case/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/fpsot-org/fpsot-spec-case/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/fpsot-org/fpsot-spec-case/compare/v0.1.1...v0.2.0
+[0.1.1]: https://github.com/fpsot-org/fpsot-spec-case/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/fpsot-org/fpsot-spec-case/releases/tag/v0.1.0

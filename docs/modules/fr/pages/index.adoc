@@ -38,6 +38,8 @@ Renvoyez-la à une personne quand une valeur manque, selon CAS-013.
 Consignez chaque suspension avec son motif, sa cause et son avis, selon CAS-062.
 Ne laissez jamais courir un décompte pendant une suspension, selon CAS-064.
 À l’expiration, émettez l’effet que donne le profil, et ne consignez jamais de décision, selon CAS-065.
+
+Quand vous liez la décision réputée que l’organisme a consignée, reprenez sa marque `deemed`, selon DEC-049.
 Envoyez un préavis avant une décision défavorable quand le régime l’exige, selon CAS-066.
 
 == Garder la preuve
@@ -56,6 +58,7 @@ Liez chaque enregistrement de décision, et ne faites passer l’affaire à `dec
 == Fermer, réviser et conserver
 
 Fermez chaque affaire avec un motif codé et un avis, selon CAS-034.
+Quand son dossier de demande est fermé avec elle, donnez au dossier son propre motif d’APP-039, selon CAS-040.
 Gardez chaque fermeture quand l’affaire rouvre, selon CAS-035.
 Ouvrez une nouvelle affaire pour chaque révision ou recours, liée à la décision contestée, selon CAS-101.
 Posez une préservation quand une demande ou une instance a besoin des données, selon CAS-115.
@@ -72,5 +75,6 @@ Un fournisseur qui en remplace un autre réussit la même suite, selon CAS-127.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |2026-12-16 |Reprend la marque `deemed` d’une décision liée, et ferme le dossier de demande avec son propre motif.
 |0.1.0 |2026-12-08 |Première version.
 |===

@@ -48,7 +48,7 @@ Other specs own dates and identifiers (DAT), parties and roles (DMO), reference 
 - Every case that is not closed has one owner: a person or a queue of a unit; each change is recorded (CAS-037).
 - Flag `stalled` when nothing moves the case: no open task and no running or suspended clock; no act for the time of the case type; every open task past its due clock; or a suspension past the time to respond of its request or task. Clear it when none holds (CAS-038).
 - Should record milestones as dated facts; must record the first act of staff (CAS-039).
-- One case per submitted file; handoff kind `case`; the application stays the status channel until its decision, fed by case events; a clock that the file holds stays on the file, and the case references it by file and code, never copies it; in-case requests for information are `InformationRequest` of the file (CAS-040).
+- One case per submitted file; handoff kind `case`; the application stays the status channel until its decision, fed by case events; a clock that the file holds stays on the file, and the case references it by file and code, never copies it; in-case requests for information are `InformationRequest` of the file; a file that closes with its case moves under APP-030 and APP-039 with its own `closureReason`, never the reason of the case; a case closes as `no-further-action` or `agreement` only when its file moves to `closed` for an APP-039 reason, `decided` or `withdrawn`, and an agreement never closes the file (CAS-040).
 - A case that no application opened has a `CaseStatusProjection` with a closed label list, `action-needed` when the party owes an act, no queue, sub-state, flag, owner, staff name or outcome (CAS-041).
 - A party can submit exhibits and change contact data through any channel; record each receipt, while admission may be refused under CAS-078; should see its steps, deadlines and disclosed exhibits, and export its data (CAS-042).
 
@@ -70,7 +70,7 @@ Other specs own dates and identifiers (DAT), parties and roles (DMO), reference 
 - Each stop is a `Suspension` with reason, cause, cause id and notice; every `suspended` and `resumed` change matches one; only when allowed; a `request` cause names the APP request of the file or the request task (CAS-062).
 - Each `Extension` has legal source, reason, decider, previous and new date, within the cap, with notice or decision record when the profile asks (CAS-063).
 - No clock runs, starts or expires during a suspension, nor stops except at its end; each ending says resumed, or stopped with its cause, never a fake resume; after a pause, record a new deadline that counts the suspended days (CAS-064).
-- On expiry, record a `ClockExpiry` and emit `clock.expired` with the effect of the profile; never create a decision, nor link one on your own, at expiry or later; the body records a deemed decision under DEC; read recourse deadlines from the notice (CAS-065).
+- On expiry, record a `ClockExpiry` and emit `clock.expired` with the effect of the profile; never create a decision, nor link one on your own, at expiry or later; the body records a deemed decision under DEC, marked `deemed` under DEC-049; a link copies that mark, follows the expiry of its clock and is `decided`; read recourse deadlines from the notice (CAS-065).
 - Derive adversity from the result kind and the full-grant outcomes of the decision type, never from a flag; when the regime asks, record a `NoticeOfIntent` with grounds, complaints and a response clock, disclose them, and link no adverse decision before that clock ends (CAS-066).
 - A clock may depend on an event of a linked case, naming the link and the event (CAS-067).
 
@@ -118,8 +118,8 @@ Other specs own dates and identifiers (DAT), parties and roles (DMO), reference 
 
 ## Access, confidentiality and retention
 
-- Ask the authorization engine on every request, deny by default, answer 404 for a hidden case (CAS-110).
-- Each read of a case or restricted exhibit by anyone but a party or its representative is an access event with purpose and whether the reader holds a role (CAS-111).
+- Ask the authorization engine on every request, deny by default, answer 404 for a case that the caller may not read and 403 for an act refused on a case it may read; record `authorityCheckedAt` no later than the act (CAS-110).
+- Each read of a case or restricted exhibit by anyone but a party or its representative is an access event with purpose (`org.fpsot.purpose`) and whether the reader holds a role; `AccessEvent` is a view of OBS-042 (CAS-111).
 - Each change, by anyone, is an event with its actor, by opaque id and role (CAS-112).
 - Each case carries a confidentiality level from the scheme of its profiles (CAS-113).
 - Record retention class, schedule rule, last closure, last document date and disposition; compute no schedule (CAS-114).
