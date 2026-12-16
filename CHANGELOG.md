@@ -33,6 +33,7 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 ### Fixed
 
 - Document history: the 0.1.0 row of every page gives its release date, 2026-12-08, in place of "Unreleased".
+- The archived copy of the Act respecting access to documents held by public bodies (A-2.1) is the capture of 2026-09-18: the later capture replays as a refused page.
 
 ## [0.1.0] - 2026-12-08
 
