@@ -183,7 +183,7 @@ Cette version cite ces versions des autres spécifications.
 
 * Demandes v0.3.0, rendez-vous v0.2.0, décisions v0.3.0, types de données v0.2.0 et modèles de données v0.1.2.
 Elle importe leurs modèles.
-Demandes v0.3.0 ajoute les motifs de fermeture d’APP-039, et décisions v0.3.0 la marque implicite de DEC-049.
+Demandes v0.3.0 ajoute les motifs de fermeture d’APP-039, et décisions v0.3.0 la marque `deemed` de DEC-049.
 * Registres v0.1.0, frais v0.1.0, données signées v0.1.1 et identité v0.1.0.
 * Observabilité v0.1.1, vocabulaires v0.1.0, API REST v0.2.0 et essais v0.1.1.
 * Rédaction v0.2.13, nommage v0.5.2 et documentation v0.3.1.

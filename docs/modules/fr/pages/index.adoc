@@ -39,7 +39,7 @@ Consignez chaque suspension avec son motif, sa cause et son avis, selon CAS-062.
 Ne laissez jamais courir un décompte pendant une suspension, selon CAS-064.
 À l’expiration, émettez l’effet que donne le profil, et ne consignez jamais de décision, selon CAS-065.
 
-Quand vous liez la décision implicite que l’organisme a consignée, reprenez sa marque `deemed`, selon DEC-049.
+Quand vous liez la décision réputée que l’organisme a consignée, reprenez sa marque `deemed`, selon DEC-049.
 Envoyez un préavis avant une décision défavorable quand le régime l’exige, selon CAS-066.
 
 == Garder la preuve
@@ -75,6 +75,6 @@ Un fournisseur qui en remplace un autre réussit la même suite, selon CAS-127.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Reprend la marque implicite d’une décision liée, et ferme le dossier de demande avec son propre motif.
+|0.2.0 |Non publiée |Reprend la marque `deemed` d’une décision liée, et ferme le dossier de demande avec son propre motif.
 |0.1.0 |2026-12-08 |Première version.
 |===
