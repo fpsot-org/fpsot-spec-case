@@ -244,6 +244,6 @@ Les schémas de concepts de `vocabularies/` suivent les versions que fixe la sp�
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Prend les définitions communes des modèles dans la spécification sur les types de données, et cite les nouvelles versions des modèles importés.
+|0.2.0 |2026-12-16 |Prend les définitions communes des modèles dans la spécification sur les types de données, et cite les nouvelles versions des modèles importés.
 |0.1.0 |2026-12-08 |Première version.
 |===

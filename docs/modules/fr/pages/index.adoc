@@ -75,6 +75,6 @@ Un fournisseur qui en remplace un autre réussit la même suite, selon CAS-127.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Reprend la marque `deemed` d’une décision liée, et ferme le dossier de demande avec son propre motif.
+|0.2.0 |2026-12-16 |Reprend la marque `deemed` d’une décision liée, et ferme le dossier de demande avec son propre motif.
 |0.1.0 |2026-12-08 |Première version.
 |===

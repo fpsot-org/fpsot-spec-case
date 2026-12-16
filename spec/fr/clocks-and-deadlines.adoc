@@ -177,6 +177,6 @@ Le décompte d’une affaire dépend alors d’un événement d’une autre.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Marque une décision réputée selon DEC-049, et ne la lie qu’après l’expiration de son décompte (CAS-065).
+|0.2.0 |2026-12-16 |Marque une décision réputée selon DEC-049, et ne la lie qu’après l’expiration de son décompte (CAS-065).
 |0.1.0 |2026-12-08 |Première version.
 |===

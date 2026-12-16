@@ -74,6 +74,6 @@ A supplier that replaces another passes the same suite, under CAS-127.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Copies the deemed mark of a linked decision, and closes the application file with its own reason.
+|0.2.0 |2026-12-16 |Copies the deemed mark of a linked decision, and closes the application file with its own reason.
 |0.1.0 |2026-12-08 |First version.
 |===

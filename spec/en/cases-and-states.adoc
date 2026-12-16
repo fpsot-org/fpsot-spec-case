@@ -245,6 +245,6 @@ The person then had no path but a complaint.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Closes the application file with its own reason of APP-039, moves the file whenever the case closes for no further action or an agreement, and shows how the two lists of reasons meet (CAS-040).
+|0.2.0 |2026-12-16 |Closes the application file with its own reason of APP-039, moves the file whenever the case closes for no further action or an agreement, and shows how the two lists of reasons meet (CAS-040).
 |0.1.0 |2026-12-08 |First version.
 |===

@@ -135,6 +135,6 @@ La question de savoir si un logiciel doit garder une telle preuve au dossier rel
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Prend les codes des catégories de visibilité dans le modèle des types de données, avec leur sens tiré de REG-070 (CAS-073).
+|0.2.0 |2026-12-16 |Prend les codes des catégories de visibilité dans le modèle des types de données, avec leur sens tiré de REG-070 (CAS-073).
 |0.1.0 |2026-12-08 |Première version.
 |===

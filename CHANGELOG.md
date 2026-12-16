@@ -6,6 +6,8 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
 ### Changed (breaking)
 
 - CAS-110: the instant in `authorityCheckedAt` of each acting party must not be later than the act, under APP-070, and `examples/check-examples.py` refuses one that is. An acting party checked after its act, which the check accepted, is now refused. The fixtures of seven examples reused one acting party for acts of several dates; each now gives the instant of its own act.
@@ -65,6 +67,7 @@ and versions follow [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.h
 - Several archived copies of the federal and Québec texts are older than the text read, and no later copy exists; the references and the profiles say so for each one.
 - The `examples` job installs neither LinkML nor rdflib, so the continuous integration runs neither `linkml-validate` nor the checks of the concept schemes; `examples/test-examples.sh` runs both where they are installed.
 
-[Unreleased]: https://github.com/fpsot-org/fpsot-spec-case/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/fpsot-org/fpsot-spec-case/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/fpsot-org/fpsot-spec-case/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/fpsot-org/fpsot-spec-case/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/fpsot-org/fpsot-spec-case/releases/tag/v0.1.0

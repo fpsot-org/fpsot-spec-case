@@ -252,6 +252,6 @@ La personne n’avait alors d’autre voie qu’une réclamation.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Ferme le dossier de demande avec son propre motif d’APP-039, et montre comment les deux listes de motifs se rejoignent (CAS-040).
+|0.2.0 |2026-12-16 |Ferme le dossier de demande avec son propre motif d’APP-039, et montre comment les deux listes de motifs se rejoignent (CAS-040).
 |0.1.0 |2026-12-08 |Première version.
 |===

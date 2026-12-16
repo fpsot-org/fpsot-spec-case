@@ -92,6 +92,6 @@ Each destroyed case MUST leave a tombstone, as REG-094 sets for a filing.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Defines a case that the caller may not know of, says when a `403` is right, bounds the instant of the authority check (CAS-110), and calls the access event a view of OBS-042 (CAS-111).
+|0.2.0 |2026-12-16 |Defines a case that the caller may not know of, says when a `403` is right, bounds the instant of the authority check (CAS-110), and calls the access event a view of OBS-042 (CAS-111).
 |0.1.0 |2026-12-08 |First version.
 |===

@@ -129,6 +129,6 @@ Whether software should keep such evidence in the record is a question for couns
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Takes the codes of the visibility classes from the data types model, with their meaning from REG-070 (CAS-073).
+|0.2.0 |2026-12-16 |Takes the codes of the visibility classes from the data types model, with their meaning from REG-070 (CAS-073).
 |0.1.0 |2026-12-08 |First version.
 |===

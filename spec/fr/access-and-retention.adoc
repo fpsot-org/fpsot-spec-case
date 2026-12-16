@@ -96,6 +96,6 @@ Chaque affaire détruite DOIT laisser une trace de destruction, comme REG-094 le
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
-|0.2.0 |Non publiée |Définit une affaire dont l’appelant ne peut connaître l’existence, dit quand une réponse `403` convient, borne l’instant de la vérification de l’autorisation (CAS-110), et présente l’événement d’accès comme une vue d’OBS-042 (CAS-111).
+|0.2.0 |2026-12-16 |Définit une affaire dont l’appelant ne peut connaître l’existence, dit quand une réponse `403` convient, borne l’instant de la vérification de l’autorisation (CAS-110), et présente l’événement d’accès comme une vue d’OBS-042 (CAS-111).
 |0.1.0 |2026-12-08 |Première version.
 |===
