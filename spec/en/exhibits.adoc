@@ -56,6 +56,10 @@ A service MUST record each change of the class of an exhibit, under CAS-112.
 
 The log answers the first question of a party: what did the body hold, and when did I see it?
 
+The model takes the codes of the classes from the list `VisibilityClass` of the data types model, under DAT-090.
+REG-070 alone says what each class means.
+This rule only says whom each class reaches in a case.
+
 [[CAS-074]]
 *CAS-074.* A redacted copy MUST be a new rendition, linked to its version, with its own address and digest.
 The rendition MUST NOT replace its original, which stays in the exhibit.
@@ -125,5 +129,6 @@ Whether software should keep such evidence in the record is a question for couns
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |Takes the codes of the visibility classes from the data types model, with their meaning from REG-070 (CAS-073).
 |0.1.0 |2026-12-08 |First version.
 |===

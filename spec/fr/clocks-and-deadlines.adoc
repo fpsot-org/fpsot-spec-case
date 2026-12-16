@@ -110,7 +110,13 @@ Le service NE DOIT PAS créer ni déduire un enregistrement de décision parce q
 Il NE DOIT PAS en lier un de lui-même pour cette raison, à l’expiration ou plus tard.
 Quand le profil prévoit une décision implicite, le décompte DOIT nommer le type de cette décision.
 L’{term-deploying-body} DOIT consigner une décision implicite selon DEC-040, et le service NE DOIT PAS la consigner.
+Cet enregistrement DOIT mettre `deemed` à `true`, selon DEC-049.
 Le service NE DOIT PAS lier de lui-même une décision de ce type, quel que soit l’instant.
+
+Un lien de décision DOIT reprendre la marque `deemed` de son enregistrement.
+Un lien marqué `deemed` DOIT être du type de décision implicite d’un décompte de l’affaire.
+Ce décompte DOIT avoir expiré avec un effet implicite avant le lien.
+Le type de résultat du lien DOIT être `decided`.
 
 Un service de traitement des affaires DOIT lire chaque délai de recours dans l’avis de la décision, selon DEC-057.
 Il NE DOIT PAS calculer ce délai.
@@ -171,5 +177,6 @@ Le décompte d’une affaire dépend alors d’un événement d’une autre.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |Non publiée |Marque une décision implicite selon DEC-049, et ne la lie qu’après l’expiration de son décompte (CAS-065).
 |0.1.0 |2026-12-08 |Première version.
 |===

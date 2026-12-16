@@ -152,7 +152,7 @@
             "subjectPartyId": "019d2a04-0200-7000-8000-000000000001",
             "assurance": "verified",
             "actingPartyId": "019d2a04-0200-7000-8000-000000000002",
-            "authorityCheckedAt": "2026-09-15T14:00:00Z"
+            "authorityCheckedAt": "2026-06-11T13:00:00Z"
           },
           "reason": "handling-started"
         },
@@ -165,7 +165,7 @@
             "subjectPartyId": "019d2a04-0200-7000-8000-000000000001",
             "assurance": "verified",
             "actingPartyId": "019d2a04-0200-7000-8000-000000000002",
-            "authorityCheckedAt": "2026-09-15T14:00:00Z"
+            "authorityCheckedAt": "2026-09-01T19:00:00Z"
           },
           "reason": "taken-under-advisement"
         },
@@ -214,7 +214,7 @@
             "subjectPartyId": "019d2a04-0200-7000-8000-000000000001",
             "assurance": "verified",
             "actingPartyId": "019d2a04-0200-7000-8000-000000000004",
-            "authorityCheckedAt": "2026-11-20T14:00:00Z"
+            "authorityCheckedAt": "2026-06-11T13:00:00Z"
           },
           "reason": "member-assigned"
         }

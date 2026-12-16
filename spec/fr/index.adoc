@@ -102,7 +102,7 @@ Elle NE DOIT PAS définir le sien.
 [cols="2,3",options="header"]
 |===
 |Élément |Responsable et règles
-|Instants, dates, durées, intervalles, fuseaux horaires, identifiants, texte multilingue |Types de données : DAT-004 à DAT-006, DAT-010, DAT-014, DAT-015, DAT-020 à DAT-024, DAT-030 à DAT-034, DAT-060 à DAT-067
+|Instants, dates, durées, intervalles, fuseaux horaires, identifiants, texte multilingue, et les définitions communes des modèles |Types de données : DAT-004 à DAT-006, DAT-010, DAT-014, DAT-015, DAT-020 à DAT-024, DAT-030 à DAT-034, DAT-060 à DAT-067, DAT-090 à DAT-098
 |Parties, rôles des parties, périodes, historique et extensions |Modèles de données : DMO-021 à DMO-023, DMO-030, DMO-031, DMO-040 à DMO-047, DMO-050 à DMO-056
 |Réception, numéros de référence, demandes de renseignements, décomptes et calendriers, pièces jointes, représentation, projection d’état, canaux et transmissions |Demandes : APP-012, APP-013, APP-030 à APP-032, APP-037, APP-045, APP-046, APP-050 à APP-057, APP-062 à APP-065, APP-070 à APP-074, APP-080 à APP-088, APP-090, APP-091, APP-095, APP-101
 |Types de décision, enregistrements de décision, sources juridiques, avis et étapes de révision |Décisions : DEC-010, DEC-024, DEC-031, DEC-040 à DEC-046, DEC-057, DEC-060 à DEC-064, DEC-071 à DEC-073
@@ -181,9 +181,9 @@ Elle fixe leurs fichiers selon VOC-050 à VOC-052.
 
 Cette version cite ces versions des autres spécifications.
 
-* Demandes v0.2.0, rendez-vous v0.1.0, décisions v0.2.0, types de données v0.1.2 et modèles de données v0.1.1.
+* Demandes v0.3.0, rendez-vous v0.2.0, décisions v0.3.0, types de données v0.2.0 et modèles de données v0.1.2.
 Elle importe leurs modèles.
-Demandes v0.2.0 ajoute le genre de transmission `case` à APP-101. Le modèle importe encore demandes v0.1.1, comme le modèle des rendez-vous, et change avec lui.
+Demandes v0.3.0 ajoute les motifs de fermeture d’APP-039, et décisions v0.3.0 la marque implicite de DEC-049.
 * Registres v0.1.0, frais v0.1.0, données signées v0.1.1 et identité v0.1.0.
 * Observabilité v0.1.1, vocabulaires v0.1.0, API REST v0.2.0 et essais v0.1.1.
 * Rédaction v0.2.13, nommage v0.5.2 et documentation v0.3.1.
@@ -244,5 +244,6 @@ Les schémas de concepts de `vocabularies/` suivent les versions que fixe la sp�
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |Non publiée |Prend les définitions communes des modèles dans la spécification sur les types de données, et cite les nouvelles versions des modèles importés.
 |0.1.0 |2026-12-08 |Première version.
 |===

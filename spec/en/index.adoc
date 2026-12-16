@@ -97,7 +97,7 @@ It MUST NOT define its own.
 [cols="2,3",options="header"]
 |===
 |Part |Owner and rules
-|Instants, dates, durations, intervals, time zones, identifiers, multilingual text |Data types: DAT-004 to DAT-006, DAT-010, DAT-014, DAT-015, DAT-020 to DAT-024, DAT-030 to DAT-034, DAT-060 to DAT-067
+|Instants, dates, durations, intervals, time zones, identifiers, multilingual text, and the shared definitions of the models |Data types: DAT-004 to DAT-006, DAT-010, DAT-014, DAT-015, DAT-020 to DAT-024, DAT-030 to DAT-034, DAT-060 to DAT-067, DAT-090 to DAT-098
 |Parties, roles of parties, periods, history and extensions |Data models: DMO-021 to DMO-023, DMO-030, DMO-031, DMO-040 to DMO-047, DMO-050 to DMO-056
 |Intake, reference numbers, requests for information, clocks and calendars, attachments, representation, status projection, channels and handoffs |Applications: APP-012, APP-013, APP-030 to APP-032, APP-037, APP-045, APP-046, APP-050 to APP-057, APP-062 to APP-065, APP-070 to APP-074, APP-080 to APP-088, APP-090, APP-091, APP-095, APP-101
 |Decision types, decision records, legal sources, notices and review steps |Decisions: DEC-010, DEC-024, DEC-031, DEC-040 to DEC-046, DEC-057, DEC-060 to DEC-064, DEC-071 to DEC-073
@@ -175,9 +175,9 @@ It sets their files under VOC-050 to VOC-052.
 
 This release cites these versions of the other specifications.
 
-* Applications v0.2.0, appointments v0.1.0, decisions v0.2.0, data types v0.1.2 and data models v0.1.1.
+* Applications v0.3.0, appointments v0.2.0, decisions v0.3.0, data types v0.2.0 and data models v0.1.2.
 It imports their models.
-Applications v0.2.0 adds the handoff kind `case` to APP-101. The model still imports applications v0.1.1, as the appointments model does, and moves with it.
+Applications v0.3.0 adds the closure reasons of APP-039, and decisions v0.3.0 the deemed mark of DEC-049.
 * Registry v0.1.0, fees v0.1.0, signed records v0.1.1 and identity v0.1.0.
 * Observability v0.1.1, vocabularies v0.1.0, RESTful API v0.2.0 and testing v0.1.1.
 * Writing v0.2.13, naming v0.5.2 and documentation v0.3.1.
@@ -235,5 +235,6 @@ The concept schemes in `vocabularies/` follow the versions that the vocabularies
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |Takes the shared definitions of the models from the data types specification, and cites the new versions of the imported models.
 |0.1.0 |2026-12-08 |First version.
 |===

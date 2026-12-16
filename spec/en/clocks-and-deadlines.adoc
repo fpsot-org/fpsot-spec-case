@@ -108,7 +108,13 @@ A case service MUST NOT create or infer a decision record because a clock expire
 It MUST NOT link one on its own for that reason, at the expiry or later.
 Where the profile gives a deemed decision, the clock MUST name the type of that decision.
 The {term-deploying-body} MUST record a deemed decision under DEC-040, and the case service MUST NOT record it.
+That record MUST set `deemed` to `true`, under DEC-049.
 The case service MUST NOT link a decision of that type on its own, whatever the instant.
+
+A decision link MUST copy the `deemed` mark of its record.
+A link marked `deemed` MUST be of the deemed decision type of a clock of the case.
+That clock MUST have expired with a deemed effect before the link.
+The result kind of the link MUST be `decided`.
 
 A case service MUST read each deadline of a recourse from the notice of the decision, under DEC-057.
 It MUST NOT compute that deadline.
@@ -168,5 +174,6 @@ The clock of one case then depends on an event of another.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |Marks a deemed decision under DEC-049, and links it only after the expiry of its clock (CAS-065).
 |0.1.0 |2026-12-08 |First version.
 |===

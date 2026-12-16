@@ -4,6 +4,10 @@
 # for the reason that its case names. Each case copies the files that the check reads,
 # breaks one rule, and expects the check to report that rule. When linkml-validate is on
 # the PATH, the examples and the profiles are also validated against the LinkML model.
+#
+# FPSOT_EXAMPLE_TOOLS=required, which the action setup-example-tools of fpsot-org/GitHub-Actions
+# sets in CI, makes a missing LinkML, rdflib or pyshacl fail the run. Without it, as on a
+# workstation, the steps that need a missing tool are skipped with a note.
 set -uo pipefail
 here=$(cd "$(dirname "$0")/.." && pwd)
 check="$here/examples/check-examples.py"
@@ -11,22 +15,32 @@ fail=0
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
+missing=""
+command -v linkml-validate >/dev/null 2>&1 || missing="$missing linkml-validate"
+python3 -c 'import rdflib' >/dev/null 2>&1 || missing="$missing rdflib"
+python3 -c 'import pyshacl' >/dev/null 2>&1 || missing="$missing pyshacl"
+if [ -n "$missing" ] && [ "${FPSOT_EXAMPLE_TOOLS:-}" = required ]; then
+  echo "FAIL: FPSOT_EXAMPLE_TOOLS=required, but these tools are missing:$missing"
+  echo "Install them with the action setup-example-tools of fpsot-org/GitHub-Actions, or unset the variable."
+  exit 1
+fi
+
 if ! python3 -I "$check" "$here"; then
   echo "FAIL: the repository itself does not pass"; fail=1
 fi
 
+# LinkML validation against the model.
 if command -v linkml-validate >/dev/null 2>&1; then
-  for f in "$here"/examples/*/case.json; do
-    if ! out=$(linkml-validate -s "$here/model/case.yaml" -C CaseContainer "$f" 2>&1); then
-      echo "FAIL: linkml-validate ${f#"$here"/}:"; echo "$out" | head -5; fail=1
+  lfail=0
+  lv() {
+    local out
+    if ! out=$(linkml-validate -s "$here/model/case.yaml" -C "$1" "$2" 2>&1); then
+      echo "FAIL: linkml-validate $1 ${2#"$here"/}:"; echo "$out" | head -5; lfail=1
     fi
-  done
-  for f in "$here"/profiles/*.yaml "$here"/examples/*/comparison-profile.yaml; do
-    if ! out=$(linkml-validate -s "$here/model/case.yaml" -C CaseProfile "$f" 2>&1); then
-      echo "FAIL: linkml-validate ${f#"$here"/}:"; echo "$out" | head -5; fail=1
-    fi
-  done
-  [ $fail -eq 0 ] && echo "ok: linkml-validate accepts the examples and the profiles"
+  }
+  for f in "$here"/examples/*/case.json; do lv CaseContainer "$f"; done
+  for f in "$here"/profiles/*.yaml "$here"/examples/*/comparison-profile.yaml; do lv CaseProfile "$f"; done
+  if [ $lfail -eq 0 ]; then echo "ok: linkml-validate accepts the examples and the profiles"; else fail=1; fi
 else
   echo "note: linkml-validate is not installed, so only the structural check runs"
 fi
@@ -341,6 +355,16 @@ case_fails extension-without-notice 'is extended without the notice that its pro
 x = {"id": "019d2a03-0660-7000-8000-000000000003", "legalSource": {"uri": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/A-2.1#se:47"}, "reason": "complex-matter", "decidedBy": d["cases"][0]["stateHistory"][2]["actor"], "decidedAt": "2026-11-20T15:00:00Z", "previousDate": "2027-02-12", "newDate": "2027-02-22"}
 k["extensions"] = [x]; k["deadlineHistory"] = [k["deadline"]]; k["deadline"] = dict(k["deadline"], date="2027-02-22", recordedAt="2026-11-20T15:00:00Z", extensionId=x["id"]); wj(TH, d)'
 
+# Consolidation round: the deemed mark of DEC-049, and the instant of the authority check.
+case_fails deemed-link-without-expiry 'is marked deemed, but no clock of the case whose deemed decision type is .* expired with a deemed effect before it \(CAS-065, DEC-049\)' \
+  'd = rj(LC); d["cases"][0]["decisionLinks"][0]["deemed"] = True; wj(LC, d)'
+case_fails deemed-link-before-expiry 'is marked deemed, but no clock of the case whose deemed decision type is demande-exemple-fr expired with a deemed effect before it \(CAS-065, DEC-049\)' \
+  'd = rj(FS); d["cases"][0]["clocks"][0]["expiry"]["at"] = "2026-11-10T09:00:01Z"; wj(FS, d)'
+case_fails deemed-link-not-decided 'is marked deemed with the result kind not-applicable, not decided \(CAS-065, DEC-049\)' \
+  'd = rj(FS); d["cases"][0]["decisionLinks"][0]["resultKind"] = "not-applicable"; wj(FS, d)'
+case_fails authority-checked-after-the-act 'stateHistory\[1\]\.actor has its authority checked at 2026-11-10T09:00:00Z, after the act at 2026-09-08T08:00:00Z \(CAS-110, APP-070\)' \
+  'd = rj(FS); d["cases"][0]["stateHistory"][1]["actor"]["authorityCheckedAt"] = "2026-11-10T09:00:00Z"; wj(FS, d)'
+
 # Accepted changes: the check does not refuse what the rules allow.
 case_passes extension-with-its-deadline \
   'd = rj(TH); k = d["cases"][0]["clocks"][0]; x = {"id": "019d2a03-0660-7000-8000-000000000002", "legalSource": {"uri": "https://www.legisquebec.gouv.qc.ca/fr/document/lc/J-3#se:146"}, "reason": "complex-matter", "decidedBy": d["cases"][0]["stateHistory"][2]["actor"], "decidedAt": "2026-11-20T15:00:00Z", "previousDate": "2027-02-12", "newDate": "2027-03-12"}
@@ -351,7 +375,7 @@ d["recusals"].append({"id": "019d2a03-0540-7000-8000-000000000002", "caseId": d[
 case_passes redacted-exhibit-to-the-complainant \
   'd = rj(RE); e = d["exhibits"][1]; e["disclosures"].append({"participantId": d["participants"][0]["id"], "at": "2026-11-18T15:00:00Z", "channel": "email", "renditionId": e["renditions"][0]["id"], "by": e["disclosures"][0]["by"]}); wj(RE, d)'
 case_passes notice-of-intent-waived \
-  'd = rj(LC); d["noticesOfIntent"][0]["waivedAt"] = "2026-11-20T18:30:00Z"; d["cases"][0]["decisionLinks"][0]["linkedAt"] = "2026-11-25T15:00:00Z"; wj(LC, d)'
+  'd = rj(LC); d["noticesOfIntent"][0]["waivedAt"] = "2026-11-20T18:30:00Z"; l = d["cases"][0]["decisionLinks"][0]; l["linkedAt"] = l["linkedBy"]["authorityCheckedAt"] = "2026-11-25T15:00:00Z"; wj(LC, d)'
 
 case_passes abandoned-while-suspended \
   'd = rj(SC); c = d["cases"][2]; a = c["stateHistory"][2]["actor"]; at = "2026-12-01T13:00:00Z"

@@ -59,6 +59,10 @@ Un service DOIT consigner chaque changement de la catégorie d’une pièce, sel
 
 Le journal répond à la première question d’une partie : que détenait l’organisme, et quand l’ai-je vu?
 
+Le modèle prend les codes des catégories dans la liste `VisibilityClass` du modèle des types de données, selon DAT-090.
+REG-070 seule dit ce que veut dire chaque catégorie.
+Cette règle dit seulement qui chaque catégorie atteint dans une affaire.
+
 [[CAS-074]]
 *CAS-074.* Une copie caviardée DOIT être une nouvelle version dérivée, liée à sa version.
 Elle a sa propre adresse et son propre condensé.
@@ -131,5 +135,6 @@ La question de savoir si un logiciel doit garder une telle preuve au dossier rel
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Changement
+|0.2.0 |Non publiée |Prend les codes des catégories de visibilité dans le modèle des types de données, avec leur sens tiré de REG-070 (CAS-073).
 |0.1.0 |2026-12-08 |Première version.
 |===

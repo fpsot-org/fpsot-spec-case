@@ -163,6 +163,30 @@ The person then sees one status for one matter, from the first draft to the deci
 Two records of one time limit would drift apart.
 The projection derives its expected date from the file, under APP-083.
 
+A case that an application opened may close without a decision, and its file with it.
+The file MUST then move under APP-030 and APP-039.
+A move of the file to `closed` MUST carry a `closureReason` of APP-039.
+The case MUST NOT write its own closure reason on the file.
+
+The two lists of reasons meet as this informative table shows.
+APP-039 keeps its own codes.
+
+[cols="1,3",options="header"]
+|===
+|Reason of the case |State and reason of the file
+|`decided` |`decided`, on the same decision record, under APP-032
+|`withdrawn` |`withdrawn`
+|`abandoned` |`closed` with `abandoned`, or with `no-response` after a request of APP-050 that nobody answered, under APP-057
+|`no-further-action` |`closed` with `inadmissible`, when the body found the application inadmissible
+|`merged` |`closed` with `duplicate`, when another file holds the same matter
+|`agreement` |No reason of APP-039: the file ends by a decision that records the agreement, or by a withdrawal
+|`entered-in-error` |No move: the file stays as it is
+|===
+
+The other way round, a file closed for `no-response` or `abandoned` closes its case as `abandoned`.
+A file closed as `inadmissible` closes it as `no-further-action`.
+A file closed as `duplicate` closes it as `merged`, under CAS-103, when the case of the other file exists.
+
 [[CAS-041]]
 *CAS-041.* A case that no application opened MUST have its own status projection for its parties.
 The projection MUST be a `CaseStatusProjection`, with a label from this closed list.
@@ -216,5 +240,6 @@ The person then had no path but a complaint.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |Closes the application file with its own reason of APP-039, and shows how the two lists of reasons meet (CAS-040).
 |0.1.0 |2026-12-08 |First version.
 |===

@@ -33,6 +33,10 @@
       ],
       "description": "The result kind of the record (DEC-024)."
     },
+    "deemed": {
+      "type": "boolean",
+      "description": "True when the record is a deemed decision that the expiry of a clock produced (DEC-049, CAS-065)."
+    },
     "linkedAt": {
       "type": "string",
       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]{1,9})?Z$",

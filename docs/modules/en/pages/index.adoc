@@ -37,6 +37,8 @@ Refer it to a person when a value is missing, under CAS-013.
 Record each suspension with its reason, its cause and its notice, under CAS-062.
 Never let a clock run during a suspension, under CAS-064.
 On expiry, emit the effect that the profile gives, and never record a decision, under CAS-065.
+
+When you link the deemed decision that the body recorded, copy its `deemed` mark, under DEC-049.
 Send a notice of intent before an adverse decision when the regime asks for one, under CAS-066.
 
 == Keep the evidence
@@ -55,6 +57,7 @@ Link each decision record, and move the case to `decided` only through one, unde
 == Close, review and keep
 
 Close each case with a coded reason and a notice, under CAS-034.
+When its application file closes with it, give the file its own reason of APP-039, under CAS-040.
 Keep each closure when the case reopens, under CAS-035.
 Open a new case for each review or appeal, linked to the decision under challenge, under CAS-101.
 Place a hold when a request or a proceeding needs the records, under CAS-115.
@@ -71,5 +74,6 @@ A supplier that replaces another passes the same suite, under CAS-127.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |Copies the deemed mark of a linked decision, and closes the application file with its own reason.
 |0.1.0 |2026-12-08 |First version.
 |===

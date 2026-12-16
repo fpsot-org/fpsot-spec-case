@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
-# The packages that examples/check-examples.py needs. Pinned with hashes;
-# CI installs with --require-hashes. The PyYAML wheel hash is for CPython 3.14 on Linux x86-64.
+# The packages that examples/check-examples.py needs, for a workstation. Pinned with hashes;
+# install with --require-hashes. The PyYAML wheel hash is for CPython 3.14 on Linux x86-64.
+# CI installs PyYAML and tzdata with LinkML, rdflib and pyshacl from the lock of the action
+# setup-example-tools of fpsot-org/GitHub-Actions instead.
 # tzdata 2026.6 holds release 2026f of the time zone database, the release that the fixtures
 # record (DAT-033); the check reads its zones from this package when it is installed.
 PyYAML==6.0.3 \

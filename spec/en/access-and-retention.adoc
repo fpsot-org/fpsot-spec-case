@@ -15,6 +15,12 @@ This page sets the authorization, the access events, the confidentiality, the ho
 It MUST check each case, each exhibit and each field that a request names, under API-092.
 It MUST answer `404 Not Found` for a case that the caller may not know of, as API-093 advises.
 
+A caller may not know of a case when the authorization engine allows it no read of that case.
+The service MUST answer `403 Forbidden` to a caller that may read the case, for an act it may not do.
+A party whose own case refuses one act is such a caller.
+Each `ActingParty` MUST record in `authorityCheckedAt` when the service checked its act, under APP-070.
+That instant MUST NOT be later than the act.
+
 A `403` would confirm that a case exists, which can itself reveal that a person deals with the body.
 
 [[CAS-111]]
@@ -26,6 +32,10 @@ It MUST also say whether the reader holds a role on the case at that instant, un
 
 That one flag separates a read by an assignee from a read by someone with no role on the case.
 A monitor of access needs it more than any other field.
+
+The class `AccessEvent` of the case model is a view of the access event of OBS-042.
+The observability specification ships no model to import.
+Its `purpose` is the code that the event carries in `org.fpsot.purpose`.
 
 [[CAS-112]]
 *CAS-112.* Each change to a case MUST be an event with its actor.
@@ -82,5 +92,6 @@ Each destroyed case MUST leave a tombstone, as REG-094 sets for a filing.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
+|0.2.0 |Unreleased |Defines a case that the caller may not know of, says when a `403` is right, bounds the instant of the authority check (CAS-110), and calls the access event a view of OBS-042 (CAS-111).
 |0.1.0 |2026-12-08 |First version.
 |===
