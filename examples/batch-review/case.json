@@ -932,5 +932,218 @@
       "handlingBodyPartyId": "019d2a07-0100-7000-8000-000000000001",
       "updatedAt": "2026-12-01T14:00:00Z"
     }
+  ],
+  "applicationFiles": [
+    {
+      "id": "019d2a07-0400-7000-8000-000000000001",
+      "service": "example-benefit-claim",
+      "reference": "4D3C-2B1A-2",
+      "formUrl": "https://forms.example.org/example-benefit-claim",
+      "formVersion": "1.0.0",
+      "subjectPartyId": "019d2a07-0200-7000-8000-000000000001",
+      "state": "decided",
+      "stateHistory": [
+        {
+          "state": "draft",
+          "at": "2026-03-21T11:00:00Z",
+          "actor": {
+            "actorId": "person-4d3c",
+            "role": "applicant",
+            "subjectPartyId": "019d2a07-0200-7000-8000-000000000001",
+            "actingPartyId": "019d2a07-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "authorityCheckedAt": "2026-03-21T11:00:00Z"
+          },
+          "reason": "draft-started"
+        },
+        {
+          "state": "submitted",
+          "at": "2026-03-21T12:00:00Z",
+          "actor": {
+            "actorId": "person-4d3c",
+            "role": "applicant",
+            "subjectPartyId": "019d2a07-0200-7000-8000-000000000001",
+            "actingPartyId": "019d2a07-0200-7000-8000-000000000001",
+            "assurance": "verified",
+            "authorityCheckedAt": "2026-03-21T12:00:00Z"
+          },
+          "reason": "applicant-submitted"
+        },
+        {
+          "state": "in-review",
+          "at": "2026-03-21T13:00:00Z",
+          "actor": {
+            "actorId": "svc-applications",
+            "role": "service",
+            "subjectPartyId": "019d2a07-0200-7000-8000-000000000001",
+            "assurance": "verified"
+          },
+          "reason": "case-opened"
+        },
+        {
+          "state": "decided",
+          "at": "2026-04-02T14:00:00Z",
+          "actor": {
+            "actorId": "svc-applications",
+            "role": "service",
+            "subjectPartyId": "019d2a07-0200-7000-8000-000000000001",
+            "assurance": "verified"
+          },
+          "reason": "decision-recorded",
+          "decisionRecordId": "019d2a07-0dec-7000-8000-000000000001",
+          "resultKind": "decided",
+          "outcome": "refused"
+        }
+      ],
+      "assurance": "verified",
+      "correspondenceLanguage": "en",
+      "languageBasis": "any-official-language",
+      "handlingBodyPartyId": "019d2a07-0100-7000-8000-000000000001",
+      "draftStartedAt": "2026-03-21T11:00:00Z",
+      "createdAt": "2026-03-21T11:00:00Z",
+      "updatedAt": "2026-04-02T14:00:00Z"
+    },
+    {
+      "id": "019d2a07-0400-7000-8000-000000000002",
+      "service": "example-benefit-claim",
+      "reference": "8H7G-6F5E-X",
+      "formUrl": "https://forms.example.org/example-benefit-claim",
+      "formVersion": "1.0.0",
+      "subjectPartyId": "019d2a07-0200-7000-8000-000000000002",
+      "state": "decided",
+      "stateHistory": [
+        {
+          "state": "draft",
+          "at": "2026-03-22T11:00:00Z",
+          "actor": {
+            "actorId": "person-8h7g",
+            "role": "applicant",
+            "subjectPartyId": "019d2a07-0200-7000-8000-000000000002",
+            "actingPartyId": "019d2a07-0200-7000-8000-000000000002",
+            "assurance": "verified",
+            "authorityCheckedAt": "2026-03-22T11:00:00Z"
+          },
+          "reason": "draft-started"
+        },
+        {
+          "state": "submitted",
+          "at": "2026-03-22T12:00:00Z",
+          "actor": {
+            "actorId": "person-8h7g",
+            "role": "applicant",
+            "subjectPartyId": "019d2a07-0200-7000-8000-000000000002",
+            "actingPartyId": "019d2a07-0200-7000-8000-000000000002",
+            "assurance": "verified",
+            "authorityCheckedAt": "2026-03-22T12:00:00Z"
+          },
+          "reason": "applicant-submitted"
+        },
+        {
+          "state": "in-review",
+          "at": "2026-03-22T13:00:00Z",
+          "actor": {
+            "actorId": "svc-applications",
+            "role": "service",
+            "subjectPartyId": "019d2a07-0200-7000-8000-000000000002",
+            "assurance": "verified"
+          },
+          "reason": "case-opened"
+        },
+        {
+          "state": "decided",
+          "at": "2026-04-03T14:00:00Z",
+          "actor": {
+            "actorId": "svc-applications",
+            "role": "service",
+            "subjectPartyId": "019d2a07-0200-7000-8000-000000000002",
+            "assurance": "verified"
+          },
+          "reason": "decision-recorded",
+          "decisionRecordId": "019d2a07-0dec-7000-8000-000000000002",
+          "resultKind": "decided",
+          "outcome": "refused"
+        }
+      ],
+      "assurance": "verified",
+      "correspondenceLanguage": "en",
+      "languageBasis": "any-official-language",
+      "handlingBodyPartyId": "019d2a07-0100-7000-8000-000000000001",
+      "draftStartedAt": "2026-03-22T11:00:00Z",
+      "createdAt": "2026-03-22T11:00:00Z",
+      "updatedAt": "2026-04-03T14:00:00Z"
+    },
+    {
+      "id": "019d2a07-0400-7000-8000-000000000003",
+      "service": "example-benefit-claim",
+      "reference": "2N1M-0K9J-W",
+      "formUrl": "https://forms.example.org/example-benefit-claim",
+      "formVersion": "1.0.0",
+      "subjectPartyId": "019d2a07-0200-7000-8000-000000000003",
+      "state": "closed",
+      "stateHistory": [
+        {
+          "state": "draft",
+          "at": "2026-03-23T11:00:00Z",
+          "actor": {
+            "actorId": "person-2n1m",
+            "role": "applicant",
+            "subjectPartyId": "019d2a07-0200-7000-8000-000000000003",
+            "actingPartyId": "019d2a07-0200-7000-8000-000000000003",
+            "assurance": "verified",
+            "authorityCheckedAt": "2026-03-23T11:00:00Z"
+          },
+          "reason": "draft-started"
+        },
+        {
+          "state": "submitted",
+          "at": "2026-03-23T12:00:00Z",
+          "actor": {
+            "actorId": "person-2n1m",
+            "role": "applicant",
+            "subjectPartyId": "019d2a07-0200-7000-8000-000000000003",
+            "actingPartyId": "019d2a07-0200-7000-8000-000000000003",
+            "assurance": "verified",
+            "authorityCheckedAt": "2026-03-23T12:00:00Z"
+          },
+          "reason": "applicant-submitted"
+        },
+        {
+          "state": "in-review",
+          "at": "2026-03-23T13:00:00Z",
+          "actor": {
+            "actorId": "svc-applications",
+            "role": "service",
+            "subjectPartyId": "019d2a07-0200-7000-8000-000000000003",
+            "assurance": "verified"
+          },
+          "reason": "case-opened"
+        },
+        {
+          "state": "closed",
+          "at": "2026-04-04T15:00:00Z",
+          "actor": {
+            "actorId": "staff-quality-0019",
+            "role": "staff",
+            "subjectPartyId": "019d2a07-0200-7000-8000-000000000003",
+            "assurance": "verified",
+            "actingPartyId": "019d2a07-0210-7000-8000-000000000001",
+            "authorityCheckedAt": "2026-04-04T15:00:00Z"
+          },
+          "reason": "closed-as-inadmissible",
+          "closureReason": "inadmissible",
+          "closureBasis": {
+            "uri": "https://www.example.org/benefit-program-rules#s3",
+            "citation": "Example benefit program rules, s. 3"
+          }
+        }
+      ],
+      "assurance": "verified",
+      "correspondenceLanguage": "en",
+      "languageBasis": "any-official-language",
+      "handlingBodyPartyId": "019d2a07-0100-7000-8000-000000000001",
+      "draftStartedAt": "2026-03-23T11:00:00Z",
+      "createdAt": "2026-03-23T11:00:00Z",
+      "updatedAt": "2026-04-04T15:00:00Z"
+    }
   ]
 }

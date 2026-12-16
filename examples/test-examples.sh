@@ -383,5 +383,17 @@ c["stateHistory"].append({"state": "closed", "at": at, "actor": a, "reason": "no
 c["state"] = "closed"; del c["owner"]; c["flags"][0]["clearedAt"] = at; c["closures"] = [{"at": at, "reason": "abandoned", "noticeExhibitId": c["stateHistory"][2]["noticeExhibitId"]}]; c["retention"]["closedAt"] = at
 k = c["clocks"][0]; x = k["suspensions"][0]; x["endedAt"] = at; x["ending"] = "clock-stopped"; x["endCause"] = "case-closed"; k["history"]["changes"].append({"change": "stopped", "at": at})
 t = d["tasks"][-1]; t["state"] = "cancelled"; t["stateHistory"].append({"state": "cancelled", "at": at, "actor": a, "reason": "case-closed"}); d["statusProjections"][0]["label"] = "closed"; wj(SC, d)'
+# A case that an application opened and that closes for no further action or an agreement moves its
+# file with it (CAS-040); the file closes with its own reason of APP-039, never the reason of the case.
+case_fails case-closed-file-left-open 'closes as no-further-action at 2026-04-04T15:00:00Z while its application file stays in-review, with no move under APP-039, APP-032 or a withdrawal \(CAS-040\)' \
+  'd = rj(BR); f = d["applicationFiles"][2]; f["stateHistory"].pop(); f["state"] = "in-review"; wj(BR, d)'
+case_fails file-closed-with-the-case-reason "no-further-action', which is not a value of FileClosureReason" \
+  'd = rj(BR); d["applicationFiles"][2]["stateHistory"][-1]["closureReason"] = "no-further-action"; wj(BR, d)'
+case_fails agreement-closes-the-file 'closes as agreement, and its application file is closed: an agreement ends the file by a decision or a withdrawal \(CAS-040\)' \
+  'd = rj(BR); h = d["cases"][2]["stateHistory"]; h[2]["closureReason"] = "agreement"; h[2]["reason"] = "agreement-reached"; d["cases"][2]["closures"][0]["reason"] = "agreement"; wj(BR, d)'
+case_passes case-closed-file-withdrawn \
+  'd = rj(BR); f = d["applicationFiles"][2]; h = f["stateHistory"][-1]; a = dict(f["stateHistory"][1]["actor"], authorityCheckedAt=h["at"])
+f["stateHistory"][-1] = {"state": "withdrawn", "at": h["at"], "actor": a, "reason": "applicant-withdrew"}; f["state"] = "withdrawn"; wj(BR, d)'
+
 [ $fail -eq 0 ] && echo "PASS: every case"
 exit $fail

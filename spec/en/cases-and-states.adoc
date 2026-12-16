@@ -168,6 +168,11 @@ The file MUST then move under APP-030 and APP-039.
 A move of the file to `closed` MUST carry a `closureReason` of APP-039.
 The case MUST NOT write its own closure reason on the file.
 
+While its file is open, a case MUST NOT close as `no-further-action` or `agreement` unless the file moves with it.
+The file then moves to `closed` for a reason of APP-039, to `decided` on a decision record, or to `withdrawn`.
+A ground outside APP-039, such as a matter that became moot, therefore needs a decision record of the body.
+An agreement never closes the file: the body records a decision, or the applicant withdraws.
+
 The two lists of reasons meet as this informative table shows.
 APP-039 keeps its own codes.
 
@@ -177,9 +182,9 @@ APP-039 keeps its own codes.
 |`decided` |`decided`, on the same decision record, under APP-032
 |`withdrawn` |`withdrawn`
 |`abandoned` |`closed` with `abandoned`, or with `no-response` after a request of APP-050 that nobody answered, under APP-057
-|`no-further-action` |`closed` with `inadmissible`, when the body found the application inadmissible
+|`no-further-action` |`closed` with `inadmissible`, when the body found the application inadmissible; otherwise `decided`, on a decision record of the body, or `withdrawn`
 |`merged` |`closed` with `duplicate`, when another file holds the same matter
-|`agreement` |No reason of APP-039: the file ends by a decision that records the agreement, or by a withdrawal
+|`agreement` |Never `closed`: `decided`, on a decision record that records the agreement, or `withdrawn`
 |`entered-in-error` |No move: the file stays as it is
 |===
 
@@ -240,6 +245,6 @@ The person then had no path but a complaint.
 [cols="1,1,4",options="header"]
 |===
 |Version |Date |Change
-|0.2.0 |Unreleased |Closes the application file with its own reason of APP-039, and shows how the two lists of reasons meet (CAS-040).
+|0.2.0 |Unreleased |Closes the application file with its own reason of APP-039, moves the file whenever the case closes for no further action or an agreement, and shows how the two lists of reasons meet (CAS-040).
 |0.1.0 |2026-12-08 |First version.
 |===

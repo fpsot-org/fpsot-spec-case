@@ -488,6 +488,31 @@ def check_case_types(c):
                 fail(w, f"service standard {s.get('code')} starts and stops on the same event", "CAS-024")
 
 
+# The final states of an application file under APP-030; the case closures that need the file to move
+# with them (CAS-040).
+FILE_FINAL = {"decided", "withdrawn", "closed"}
+FILE_MUST_MOVE = {"no-further-action", "agreement"}
+
+
+def check_file_move(c, case, w):
+    """A case that an application opened closes as no-further-action or agreement only when its file
+    moves with it, to closed for a reason of APP-039, to decided or to withdrawn; an agreement never
+    closes the file (CAS-040). The check runs where the example carries the file."""
+    f = next((x for x in c.doc.get("applicationFiles") or [] if x.get("id") == case.get("applicationFileId")), None)
+    if f is None:
+        return
+    for h in case.get("stateHistory") or []:
+        reason = h.get("closureReason")
+        if h.get("state") != "closed" or reason not in FILE_MUST_MOVE:
+            continue
+        then = [x.get("state") for x in f.get("stateHistory") or [] if x.get("at", "") <= h.get("at", "")]
+        state = then[-1] if then else None
+        if state not in FILE_FINAL:
+            fail(w, f"closes as {reason} at {h.get('at')} while its application file stays {state}, with no move under APP-039, APP-032 or a withdrawal", "CAS-040")
+        elif reason == "agreement" and state == "closed":
+            fail(w, "closes as agreement, and its application file is closed: an agreement ends the file by a decision or a withdrawal", "CAS-040")
+
+
 def check_cases(c):
     for case in c.cases.values():
         w = f"{c.where}: case {case.get('reference')}"
@@ -515,6 +540,7 @@ def check_cases(c):
         if case.get("confidentialityLevel") not in c.scheme(t):
             fail(w, f"has the confidentiality level {case.get('confidentialityLevel')}, which the scheme of its profiles does not hold", "CAS-113")
         check_file_clocks(c, case, t, w)
+        check_file_move(c, case, w)
         check_history(c, case, t, w)
         check_owner(c, case, w)
         check_stall(c, case, t, w)

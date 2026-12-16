@@ -173,6 +173,11 @@ Le dossier DOIT alors changer d’état selon APP-030 et APP-039.
 Le passage du dossier à `closed` DOIT porter un `closureReason` d’APP-039.
 L’affaire NE DOIT PAS inscrire son propre motif de fermeture sur le dossier.
 
+Une affaire NE DOIT PAS se fermer pour `no-further-action` ou `agreement` tant que son dossier reste ouvert.
+Le dossier passe alors à `closed` pour un motif d’APP-039, à `decided` sur un enregistrement de décision, ou à `withdrawn`.
+Un motif hors d’APP-039, comme une affaire devenue sans objet, exige donc un enregistrement de décision de l’organisme.
+Une entente ne ferme jamais le dossier : l’organisme consigne une décision, ou la personne retire sa demande.
+
 Les deux listes de motifs se rejoignent comme le montre ce tableau informatif.
 APP-039 garde ses propres codes.
 
@@ -182,9 +187,9 @@ APP-039 garde ses propres codes.
 |`decided` |`decided`, sur le même enregistrement de décision, selon APP-032
 |`withdrawn` |`withdrawn`
 |`abandoned` |`closed` avec `abandoned`, ou avec `no-response` après une demande d’APP-050 restée sans réponse, selon APP-057
-|`no-further-action` |`closed` avec `inadmissible`, quand l’organisme a jugé la demande irrecevable
+|`no-further-action` |`closed` avec `inadmissible`, quand l’organisme a jugé la demande irrecevable; sinon `decided`, sur un enregistrement de décision de l’organisme, ou `withdrawn`
 |`merged` |`closed` avec `duplicate`, quand un autre dossier porte sur le même objet
-|`agreement` |Aucun motif d’APP-039 : le dossier prend fin par une décision qui consigne l’entente, ou par le retrait de la demande
+|`agreement` |Jamais `closed` : `decided`, sur un enregistrement de décision qui consigne l’entente, ou `withdrawn`
 |`entered-in-error` |Aucun changement : le dossier reste tel quel
 |===
 
